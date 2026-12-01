@@ -1,10 +1,5 @@
-﻿title: DracostartDay1
----
-This is an example of a Yarn Spinner script. Write your dialogue here!
-<<jump DRACOintro>>
-===
-
-title: DRACOintro
+﻿
+title: DRACOintrostartDay1
 ---
 REEVES: Dragomir “Draco” Drift, 35.
 LENNOX: …Please tell me the name is a joke?
@@ -26,7 +21,7 @@ LENNOX: …moving on.
     LENNOX: Let's move on.
 ===
 
-title: DracoSpeakstartDay11
+title: DracoSpeakstartDay1
 ---
 //LENNOX:
 -> *Ask about them.*
@@ -60,6 +55,8 @@ title: DracoSpeakstartDay11
     LENNOX: ..however?
     DRACO: Lets just say trouble was extremely attracted to 'im.
     DRACO: He could never get away no matter how much he tried.
+
+
 ===
 
 title: DracoQuestions
@@ -79,13 +76,5 @@ title: DracoQuestions
                 DRACO: It should probably be around somewhere but don't take my word for that.
 
 <<endif>>
-===
-
-title: DracoReturn
----
-DRACO: Well look whose back!
-DRACO: To whom do I owe the pleasure?
--> *Back off.*
-    DRACO: Aw? Leaving already? That's no fun!
 ===
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
@@ -10,7 +11,7 @@ using UnityEngine.SceneManagement;
 using Yarn.Unity;
 
 public enum dayState { day1, day2, day3, gameEnd}
-public class GameController : MonoBehaviour
+public class GameController : MonoBehaviour, IDataHandler
 {
     public static GameController instance { get; set; }
     
@@ -44,10 +45,13 @@ public class GameController : MonoBehaviour
 
     public List<Collider> lockedDoors;
 
+    [Header("FOR SAVING DATA \n DRAG IN EVERY SINGLE CLUE ITEM THAT EXISTS \n OTHERWISE IT WONT GET SAVED")]
+    public List<ItemData> allItems;
+
     private void Update()
     {
-        if (!TryGetPlayerCC()) return;
-
+        //if (!TryGetPlayerCC()) return;
+        if(_playerCC == null) _playerCC = PlayerController.instance;
 
         //if (GameObject.FindGameObjectWithTag("camHolder") == null)
         //{
@@ -90,7 +94,7 @@ public class GameController : MonoBehaviour
             return true;
         }
 
-        _playerCC = FindFirstObjectByType<PlayerController>();
+        _playerCC = PlayerController.instance;
         if(_playerCC == null)
         {
             Debug.LogWarning("NO PLAYER CONTROLLER FOUND");
@@ -173,7 +177,9 @@ public class GameController : MonoBehaviour
         _loadRoomCache = FindFirstObjectByType<LoadRoom>();
         InsantiateCameraSetup();
         DisableDoors();
+        Debug.Log("player cc is " + _playerCC);
         if (_playerCC == null) _playerCC = FindFirstObjectByType<PlayerController>();
+        PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
         _playerCC.setPlayerState(PlayerController.playerState.isIdle);
         MenusManager.instance.CloseCork();
 
@@ -261,8 +267,37 @@ public class GameController : MonoBehaviour
         SceneManager.LoadScene(sceneToLoad);
     }
 
-    
+    public void SaveData(ref GameData data)
+    {
+        data.day = currentDay;
 
+        data.scannedItems.Clear();
 
+        foreach(ItemData item in allItems)
+        {
+            if (item == null) continue;
+
+            if (item.wasScanned)
+            {
+                data.scannedItems.Add(item.ItemName);
+            }
+        }
+    }
+    public void LoadData(GameData data)
+    {
+        currentDay = data.day;
+
+       foreach(ItemData item in allItems)
+        {
+            if (data.scannedItems.Contains(item.ItemName))
+            {
+                item.wasScanned = true;
+            }
+            else
+            {
+                item.wasScanned = false;
+            }
+        }
+    }
 
 }
