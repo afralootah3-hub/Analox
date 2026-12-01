@@ -175,7 +175,7 @@ public class GameController : MonoBehaviour, IDataHandler
         }
 
         _loadRoomCache = FindFirstObjectByType<LoadRoom>();
-        InsantiateCameraSetup();
+        //InsantiateCameraSetup();
         DisableDoors();
         Debug.Log("player cc is " + _playerCC);
         if (_playerCC == null) _playerCC = FindFirstObjectByType<PlayerController>();

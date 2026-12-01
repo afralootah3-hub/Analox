@@ -382,7 +382,7 @@ public class UiManager : MonoBehaviour
         // when click button to scan (or whatever you do)
 
         // do some animation/transition stuff and show text 
-        _pillmanager.SetSanity(-1);
+        //_pillmanager.SetSanity(-1);
         scanDesc.text = _scanString; //set string 
         _itemDataCache.wasScanned = true; //set true so you dont need to rescan 
         scanButton.SetActive(false);

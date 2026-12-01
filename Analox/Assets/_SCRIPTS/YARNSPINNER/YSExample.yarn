@@ -144,3 +144,13 @@ title: Bob_leave
 ---
 Lennox: Nevermind
 ===
+
+// APARTMENT NODES //
+
+// in the apartment you can click on some items and some dialog will play
+// put the nodes whereever you want, as long as you assign their title in the apartment LookAtObj
+// descnode string variable
+title: lookAtTemplate
+---
+Wow this is a square this is amazing i never knew i had squares
+===

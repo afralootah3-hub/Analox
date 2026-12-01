@@ -25,6 +25,9 @@ public class ApartmentManager : MonoBehaviour
 
     }
 
-
+    public void OnEndDialog()
+    {
+        PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
+    }
 
 }

@@ -517,7 +517,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1552873641874333342, guid: 1ca58ee82ceafcf4680b0dcabbe07e83, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 636.74963
+      value: 636.93
       objectReference: {fileID: 0}
     - target: {fileID: 1552873641874333342, guid: 1ca58ee82ceafcf4680b0dcabbe07e83, type: 3}
       propertyPath: m_LocalPosition.y
@@ -525,7 +525,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1552873641874333342, guid: 1ca58ee82ceafcf4680b0dcabbe07e83, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 55.80033
+      value: 55.75
       objectReference: {fileID: 0}
     - target: {fileID: 1552873641874333342, guid: 1ca58ee82ceafcf4680b0dcabbe07e83, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1200,6 +1200,10 @@ PrefabInstance:
       propertyPath: m_Acceleration
       value: 80
       objectReference: {fileID: 0}
+    - target: {fileID: 4964488873475100026, guid: 0d4ac2745554fc04e820f131b6bbe6c6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0814cbe3129ec994fb1a512230e285b3, type: 2}
     - target: {fileID: 5282188838109968920, guid: 0d4ac2745554fc04e820f131b6bbe6c6, type: 3}
       propertyPath: _pActiveCam
       value: 
@@ -1858,14 +1862,6 @@ PrefabInstance:
       propertyPath: _playerCC
       value: 
       objectReference: {fileID: 2098982965}
-    - target: {fileID: 436505056857538893, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -0.0000038146973
-      objectReference: {fileID: 0}
-    - target: {fileID: 974776101247262106, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
-      propertyPath: cursorFadeDuration
-      value: 1.64
-      objectReference: {fileID: 0}
     - target: {fileID: 1220548452791854686, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
       propertyPath: m_Name
       value: GAMEMANAGER
