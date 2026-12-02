@@ -1,12 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Yarn.Unity;
 
-public class MenusManager : MonoBehaviour
+public class MenusManager : MonoBehaviour, IDataHandler
 {
     public static MenusManager instance { get; set; }
 
@@ -38,7 +39,7 @@ public class MenusManager : MonoBehaviour
     private bool _corkMenuOpen;
 
     public bool _canDraw;
-    public float notificationDuration = 6f;
+    public float notificationDuration = 30f;
 
     private PlayerController _playercc;
     public Camera drawingCam;
@@ -58,8 +59,8 @@ public class MenusManager : MonoBehaviour
     private Vector2 _sbClosedPos;
     private Coroutine _slideRoutine;
     private bool _sideBarIsOpen;
-
-    
+    [SerializeField] private List<ItemData> itemDatas;
+    [SerializeField] private List<npcData> npcDatas;
    
 
     // these are STORING the data recieved form ui manager and should not be assigned in inspector
@@ -84,6 +85,7 @@ public class MenusManager : MonoBehaviour
             DontDestroyOnLoad(this);
         }
     }
+
 
     /// <summary>
     /// disable the raycasts of all corkboard items when drawing
@@ -262,9 +264,9 @@ public class MenusManager : MonoBehaviour
         paintToggle.isOn = true;
     }
 
-    public void AddObjectClue(ItemData iData)
+    public GameObject AddObjectClue(ItemData iData)
     {
-        if (allClueItems.Contains(iData)) return; // no duplicates
+        if (allClueItems.Contains(iData)) return null; // no duplicates
         allClueItems.Add(iData);
 
         GameObject newClue = new GameObject("Clue" + iData.ItemName.ToString(), typeof(RectTransform)); //creates the holder
@@ -278,6 +280,8 @@ public class MenusManager : MonoBehaviour
         // ^ this handles the drag and drop stuff now 
 
         //allCorkItems.Add(cbItem);
+
+        return newClue;
     }
 
     [YarnCommand("AddNPC")]
@@ -286,18 +290,24 @@ public class MenusManager : MonoBehaviour
         npcData nData = npcObj.GetComponent<NpcInteract>().dialogdata.storyData;
 
 
-        if (MenusManager.instance.allNpcData.Contains(nData)) return; // no duplicates 
-        MenusManager.instance.allNpcData.Add(nData);
+        MenusManager.instance.AddNpcClueFromData(nData);
 
-        GameObject newClue = new GameObject("NPCClue" + nData.npcName.ToString(), typeof(RectTransform)); //creates the holder
+
+    }
+
+    public GameObject AddNpcClueFromData(npcData ndata)
+    {
+        if (allNpcData.Contains(ndata)) return null; // no duplicates 
+        allNpcData.Add(ndata);
+
+        GameObject newClue = new GameObject("NPCClue" + ndata.npcName.ToString(), typeof(RectTransform)); //creates the holder
         newClue.AddComponent<CorkboardItem>();
         CorkboardItem cbItem = newClue.GetComponent<CorkboardItem>();
         newClue.transform.SetParent(MenusManager.instance.itemsHolder.transform, false); // set as child for now
 
-        cbItem.InitalizeNpcClue(nData); // this adds any missing things and sets up image and text stuff according to the iData
+        cbItem.InitalizeNpcClue(ndata); // this adds any missing things and sets up image and text stuff according to the iData
         // ^ this handles the drag and drop stuff now 
-
-
+        return newClue;
     }
 
     [YarnCommand("Notify")]
@@ -326,6 +336,8 @@ public class MenusManager : MonoBehaviour
         notifRoutine = StartCoroutine(ShowNotification());
 
     }
+
+    
 
     public void notifPopUp(string notif)
     {
@@ -359,11 +371,115 @@ public class MenusManager : MonoBehaviour
 
     }
 
+    public void LoadData(GameData data)
+    {
+        Debug.Log("menus manager loading data, inventory has: " + data.inventory.Count +
+            ", layouts are: " + data.clueLayouts.Count + "itemdatas are: " + itemDatas.Count);
 
+        //remove everything on board, we rebuild it anyways
+        foreach (Transform child in itemsHolder.transform) Destroy(child.gameObject);
+        allClueItems.Clear();
+        allNpcData.Clear();
+        allCorkItems.Clear();
 
+        foreach(string id in data.inventory)
+        {
+            if (id.EndsWith("_scan")) continue; //base id only skip scan prefix
 
+            //find itemdata for invenotry entry
+            ItemData idata = null;
+            foreach(ItemData d in itemDatas)
+            {
+                if(d.ItemName == id)
+                {
+                    idata = d;
+                    break;
+                }
+            }
 
+            if(idata == null)
+            {
+                Debug.LogWarning("No itemdata in itemsdata for " + id);
+                continue;
+            }
 
+            idata.wasScanned = data.inventory.Contains(id + "_scan");
 
+            GameObject clue = AddObjectClue(idata);
+            if (clue != null) ApplySavedCluePos(clue, data);
+            
 
+        }
+
+        // npc data saving 
+        //restore scanned save first 
+
+        foreach(npcData n in npcDatas)
+        {
+            n.hasScannedNPC = data.scannedNpcs != null &&
+                data.scannedNpcs.Contains(n.npcName.ToString());
+        }
+
+        if (data.clueLayouts == null) return;
+
+        foreach(ClueLayout layout in data.clueLayouts)
+        {
+            if (!layout.id.StartsWith("NPCClue")) continue;
+
+            npcData ndata = null;
+            foreach (npcData n in npcDatas)
+            {
+                if ("NPCClue" + n.npcName == layout.id)
+                {
+                    ndata = n;
+                    break;
+                }
+            }
+
+                if(ndata == null)
+                {
+                    Debug.LogWarning("NO NPC DATA IN NPCDATAS FOR " + layout.id);
+                    continue;
+                }
+
+                GameObject clue = AddNpcClueFromData(ndata);
+                if (clue != null) clue.GetComponent<RectTransform>().anchoredPosition = layout.pos;
+            
+        }
+
+        
+    }
+
+    public void SaveData(ref GameData data)
+    {
+        data.clueLayouts.Clear();
+
+        foreach(Transform child in itemsHolder.transform)
+        {
+            RectTransform rt = child.GetComponent<RectTransform>();
+            data.clueLayouts.Add(new ClueLayout 
+            { id = child.name, pos = rt.anchoredPosition });
+        }
+
+        data.scannedNpcs.Clear();
+        foreach(npcData n in npcDatas)
+        {
+            if (n.hasScannedNPC) data.scannedNpcs.Add(n.npcName.ToString());
+        }
+    }
+
+    private void ApplySavedCluePos(GameObject clue, GameData data)
+    {
+        if (data.clueLayouts == null) return;
+
+        foreach(ClueLayout layout in data.clueLayouts)
+        {
+
+            if (layout.id == clue.name)
+            {
+                clue.GetComponent<RectTransform>().anchoredPosition = layout.pos;
+                return;
+            }
+        }
+    }
 }

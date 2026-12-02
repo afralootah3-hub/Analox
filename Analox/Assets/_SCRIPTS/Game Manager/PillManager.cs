@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Yarn.Unity;
 
-public class PillManager : MonoBehaviour
+public class PillManager : MonoBehaviour, IDataHandler
 {
     public static PillManager instance { get; set; }
 
@@ -96,8 +96,8 @@ public class PillManager : MonoBehaviour
 
     private void Start()
     {
-        currentSanity = maxSanity;
-        currentStealth = maxStealth;
+       // currentSanity = maxSanity;
+       // currentStealth = maxStealth;
         qteGroup.alpha = 0;
         _pCC = FindAnyObjectByType<PlayerController>();
         pillsLeft = maxPills;
@@ -150,13 +150,20 @@ public class PillManager : MonoBehaviour
     {
        
         currentSanity += amt;
+        ApplySanityVisuals();
 
-        if(currentSanity >= maxSanity)
+
+    }
+
+    private void ApplySanityVisuals()
+    {
+
+        if (currentSanity >= maxSanity)
         {
             _SanityEffect.SetFloat("_Blend", 0);
             _SanityEffect.SetFloat("_displaceAlpha", 0f);
         }
-        else if(currentSanity == 4)
+        else if (currentSanity == 4)
         {
             _SanityEffect.SetFloat("_Blend", 0.05f);
             _SanityEffect.SetFloat("_displaceAlpha", 0.0083f);
@@ -168,14 +175,12 @@ public class PillManager : MonoBehaviour
             _SanityEffect.SetFloat("_displaceAlpha", 0.02f);
 
         }
-        else if(currentSanity <= 2)
+        else if (currentSanity <= 2)
         {
             _SanityEffect.SetFloat("_Blend", 0.6f);
             _SanityEffect.SetFloat("_displaceAlpha", 0.02f);
 
         }
-
-
     }
 
     [YarnFunction("CheckSanity")]
@@ -560,4 +565,19 @@ public class PillManager : MonoBehaviour
         Debug.Log("current stealth is " + currentStealth);
     }
 
+    public void LoadData(GameData data)
+    {
+        currentSanity = data.sanity;
+        pillsLeft = data.pills;
+        currentStealth = data.stealth;
+        ApplySanityVisuals();
+        if (pillAmount != null) pillAmount.text = pillsLeft.ToString();
+    }
+
+    public void SaveData(ref GameData data)
+    {
+        data.stealth = currentStealth;
+        data.sanity = currentSanity;
+        data.pills = pillsLeft;
+    }
 }

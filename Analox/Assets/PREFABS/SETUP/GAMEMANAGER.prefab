@@ -1109,6 +1109,7 @@ MonoBehaviour:
   lockedDoors: []
   allItems:
   - {fileID: 11400000, guid: d4667418c40b7c447ad61935037fc8a4, type: 2}
+  - {fileID: 11400000, guid: 7b6ccebf6d45b59459bb8225c8cf162e, type: 2}
 --- !u!114 &974776101247262106
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1128,8 +1129,8 @@ MonoBehaviour:
   cursorTransform: {fileID: 2433249039503048543}
   cursorFadeDuration: 1.64
   inspectPanel: {fileID: 6413404486697992552}
-  fadeDuration: 0.3
-  scaleMult: 3
+  fadeDuration: 2
+  scaleMult: 2
   holdpoint: {fileID: 8857088185405128671}
   holdLight: {fileID: 9105613750092013314}
   rotateSpeed: 1
@@ -1316,7 +1317,7 @@ MonoBehaviour:
   boardItemsParent: {fileID: 663482582991559677}
   dragLayer: {fileID: 663482582991559677}
   _canDraw: 0
-  notificationDuration: 25
+  notificationDuration: 30
   drawingCam: {fileID: 7880946732960439575}
   drawingHolder: {fileID: 8317010575502837522}
   paintToggle: {fileID: 5740150641570912690}
@@ -1326,6 +1327,9 @@ MonoBehaviour:
   _sBEndPos: {fileID: 1657987807479066409}
   _sideBDuration: 0.3
   _SideBspeed: 2
+  itemDatas:
+  - {fileID: 11400000, guid: d4667418c40b7c447ad61935037fc8a4, type: 2}
+  npcDatas: []
   allClueItems: []
   allNpcData: []
   allCorkItems: []
@@ -2207,7 +2211,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000009536743}
+  m_AnchoredPosition: {x: 0, y: 0.0000076293945}
   m_SizeDelta: {x: 0, y: 28}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &1762900518384747042
@@ -3329,7 +3333,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 6038081658458690637}
   m_Direction: 2
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.8133334
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:

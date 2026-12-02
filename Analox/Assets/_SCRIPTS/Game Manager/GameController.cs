@@ -177,8 +177,14 @@ public class GameController : MonoBehaviour, IDataHandler
         _loadRoomCache = FindFirstObjectByType<LoadRoom>();
         //InsantiateCameraSetup();
         DisableDoors();
+
+
+        PillManager.instance.SetSanity(0); //refreshes the visual effect
         Debug.Log("player cc is " + _playerCC);
+
         if (_playerCC == null) _playerCC = FindFirstObjectByType<PlayerController>();
+
+
         PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
         _playerCC.setPlayerState(PlayerController.playerState.isIdle);
         MenusManager.instance.CloseCork();

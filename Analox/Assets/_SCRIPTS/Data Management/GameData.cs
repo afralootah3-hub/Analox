@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
-using NUnit.Framework;
 using System.Collections.Generic;
+
 
 [System.Serializable]
 public class GameData
@@ -14,6 +14,9 @@ public class GameData
     public List<StrokesData> strokes;
     public string sceneName;
     public List<string> scannedItems;
+    public List<ClueLayout> clueLayouts;
+    public List<string> scannedNpcs;
+    public int stealth;
 
     //this is the constructor of this class
     //we will call this from our dataManager singleton, it has a Vector3(0,0,0) default value
@@ -27,6 +30,9 @@ public class GameData
         this.strokes = new List<StrokesData>();
         this.sceneName = "RefHouse A"; // default scene 
         this.scannedItems = new List<string>();
+        this.clueLayouts = new List<ClueLayout>();
+        this.scannedNpcs = new List<string>();
+        this.stealth = 5;
     }
 }
 
@@ -34,4 +40,11 @@ public class GameData
 public class StrokesData
 {
     public List<Vector3> points = new List<Vector3>();
+}
+
+[System.Serializable]
+public class ClueLayout
+{
+    public string id;
+    public Vector2 pos;
 }

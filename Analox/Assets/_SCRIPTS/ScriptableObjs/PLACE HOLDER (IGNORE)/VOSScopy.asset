@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: VOSScopy
   m_EditorClassIdentifier: Assembly-CSharp::npcData
   npcName: Voss
-  imageTexture: {fileID: 0}
+  imageTexture: {fileID: 2800000, guid: 03732f722f18e8648b2f08286483d830, type: 3}
   basicDesc: Voss Axiom
   scanDesc: 'Voss has a husband and two children she has kept out of the eyes of
     the media.

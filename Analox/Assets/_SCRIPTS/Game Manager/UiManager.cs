@@ -204,6 +204,7 @@ public class UiManager : MonoBehaviour
         // organize it by npcprefix_show_itemname
         foreach(string itemID in PlayerUI.instance._inventoryItems)
         {
+            if(itemID.EndsWith("_scan")) continue;
             labels.Add(itemID);
             nodeNames.Add(npcPrefix + "_show" + itemID);
         }
@@ -311,6 +312,8 @@ public class UiManager : MonoBehaviour
         //    itemIndex.Add(_itemDataCache.ItemName);  //add to list
         //}
 
+
+        _itemDataCache.wasScanned = PlayerUI.instance._inventoryItems.Contains(_itemDataCache.ItemName + "_scan");
         _menusManager.AddObjectClue(_itemDataCache); // menus manager handles duplicates (hopefully)
 
         if (_itemDataCache.wasScanned)
@@ -388,15 +391,18 @@ public class UiManager : MonoBehaviour
         scanButton.SetActive(false);
 
         // if was scanned, alter its index in the list 
+        MenusManager.instance.notifPopUp("Updated corkboard \n [TAB]");
+        PlayerUI.instance.addItem(_itemDataCache.ItemName + "_scan"); // alter index to mark we have the scanned info 
+        
+        
+        //if (PlayerUI.instance._inventoryItems.Contains(_itemDataCache.ItemName))
+        //{
+           
+        //    Debug.Log("updated inventory index to have updated altered itemID");
+        //    PlayerUI.instance._inventoryItems.Remove(_itemDataCache.ItemName);
 
-        if (PlayerUI.instance._inventoryItems.Contains(_itemDataCache.ItemName))
-        {
-            MenusManager.instance.notifPopUp("Updated corkboard \n [TAB]");
-            Debug.Log("updated inventory index to have updated altered itemID");
-            PlayerUI.instance._inventoryItems.Remove(_itemDataCache.ItemName);
-
-            PlayerUI.instance.addItem(_itemDataCache.ItemName + "_scan"); // alter index to mark we have the scanned info 
-        }
+           
+        //}
 
 
     }
@@ -435,6 +441,11 @@ public class UiManager : MonoBehaviour
         // viewing the info
         // save cache for running OnScan
         _npcDataCache = nData;
+
+        if(MenusManager.instance.AddNpcClueFromData(nData) != null)
+        {
+            MenusManager.instance.notifPopUp("Updated corkboard \n [TAB]");
+        }
 
 
         npcInspectPanel.gameObject.SetActive(true);
