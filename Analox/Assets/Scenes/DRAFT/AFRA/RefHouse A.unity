@@ -1924,7 +1924,7 @@ PrefabInstance:
       objectReference: {fileID: 2098982965}
     - target: {fileID: 436505056857538893, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.0000076293945
+      value: 0.000005722046
       objectReference: {fileID: 0}
     - target: {fileID: 1220548452791854686, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
       propertyPath: m_Name
@@ -2046,9 +2046,45 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3780811965309301219, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6328144105936979128}
+    - target: {fileID: 3780811965309301219, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
+      propertyPath: onDialogueComplete.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6328144105936979128}
+    - target: {fileID: 3780811965309301219, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: enablePlayerinput
+      objectReference: {fileID: 0}
+    - target: {fileID: 3780811965309301219, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
+      propertyPath: onDialogueComplete.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: enablePlayerinput
+      objectReference: {fileID: 0}
+    - target: {fileID: 3780811965309301219, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3780811965309301219, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3780811965309301219, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
+      propertyPath: onDialogueComplete.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3780811965309301219, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
+      propertyPath: onDialogueComplete.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4940485293696273654, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
       propertyPath: m_Size
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4940485293696273654, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
+      propertyPath: m_Value
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6038081658458690637, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
       propertyPath: m_AnchorMax.x
@@ -2056,6 +2092,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6038081658458690637, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6038081658458690637, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
+      propertyPath: m_AnchorMin.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6823608673009635416, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
@@ -2110,43 +2150,22 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7787676892411339803, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
-      propertyPath: npcDatas.Array.size
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 7787676892411339803, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
-      propertyPath: 'npcDatas.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 25d492f0a68e3bc489856bd32c506b21, type: 2}
-    - target: {fileID: 7787676892411339803, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
-      propertyPath: 'npcDatas.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 26367726bc789c34cb2e39e9a12f6857, type: 2}
-    - target: {fileID: 7787676892411339803, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
-      propertyPath: 'npcDatas.Array.data[2]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 0f85f1863e0bb18459a57bc1a047540d, type: 2}
-    - target: {fileID: 7787676892411339803, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
-      propertyPath: 'npcDatas.Array.data[3]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 2b8e8ced42b111f43b542e4cc667542b, type: 2}
-    - target: {fileID: 7787676892411339803, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
-      propertyPath: 'npcDatas.Array.data[4]'
-      value: 
-      objectReference: {fileID: 11400000, guid: b08bd64b07148df4189d59d37f6c2480, type: 2}
-    - target: {fileID: 7787676892411339803, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
-      propertyPath: 'npcDatas.Array.data[5]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 78669f56d34e4c547b976eb6db1f15ab, type: 2}
-    - target: {fileID: 7787676892411339803, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
-      propertyPath: 'npcDatas.Array.data[6]'
-      value: 
-      objectReference: {fileID: 11400000, guid: e610396c255e5124ebb9e46d08464d1b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
+--- !u!114 &6328144105936979128 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 284190242715344627, guid: 8cdd1a6d0d412a54baf86c18ad8b0f1e, type: 3}
+  m_PrefabInstance: {fileID: 6328144105936979127}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d07a10c8f0080e4e9d6431006a2ee48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameController
 --- !u!1 &7029783183817027509
 GameObject:
   m_ObjectHideFlags: 0

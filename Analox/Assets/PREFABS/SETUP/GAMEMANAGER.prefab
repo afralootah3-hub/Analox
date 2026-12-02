@@ -1090,6 +1090,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d07a10c8f0080e4e9d6431006a2ee48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameController
+  dialogRunner: {fileID: 3780811965309301219}
+  storage: {fileID: 425211293646620065}
   IntroNode: testIntroSequence
   firstEntry: 0
   enterC:
@@ -1329,7 +1331,13 @@ MonoBehaviour:
   _SideBspeed: 2
   itemDatas:
   - {fileID: 11400000, guid: d4667418c40b7c447ad61935037fc8a4, type: 2}
-  npcDatas: []
+  npcDatas:
+  - {fileID: 11400000, guid: 25d492f0a68e3bc489856bd32c506b21, type: 2}
+  - {fileID: 11400000, guid: 26367726bc789c34cb2e39e9a12f6857, type: 2}
+  - {fileID: 11400000, guid: 0f85f1863e0bb18459a57bc1a047540d, type: 2}
+  - {fileID: 11400000, guid: 2b8e8ced42b111f43b542e4cc667542b, type: 2}
+  - {fileID: 11400000, guid: b08bd64b07148df4189d59d37f6c2480, type: 2}
+  - {fileID: 11400000, guid: 78669f56d34e4c547b976eb6db1f15ab, type: 2}
   allClueItems: []
   allNpcData: []
   allCorkItems: []
@@ -2211,7 +2219,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.0000076293945}
+  m_AnchoredPosition: {x: 0, y: -0.0000076293945}
   m_SizeDelta: {x: 0, y: 28}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &1762900518384747042
@@ -3332,8 +3340,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2522260733324591063}
   m_HandleRect: {fileID: 6038081658458690637}
   m_Direction: 2
-  m_Value: 0
-  m_Size: 0.8133334
+  m_Value: 1
+  m_Size: 0.8133332
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:

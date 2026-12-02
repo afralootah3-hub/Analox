@@ -18,10 +18,13 @@ public class GameData
     public List<string> scannedNpcs;
     public int stealth;
 
+    //public List<YarnVars> yarnVars;
+
     //this is the constructor of this class
     //we will call this from our dataManager singleton, it has a Vector3(0,0,0) default value
     public GameData()
     {
+        //this.yarnVars = new List<YarnVars>();
         this.playerPos = Vector3.zero;
         this.day = dayState.day1;
         this.sanity = 5;
@@ -35,6 +38,15 @@ public class GameData
         this.stealth = 5;
     }
 }
+
+[System.Serializable]
+public class YarnVars
+{
+    public string name;
+    public string type;
+    public string value;
+}
+
 
 [System.Serializable]
 public class StrokesData
