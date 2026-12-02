@@ -9,6 +9,7 @@ using UnityEngine.ProBuilder.Shapes;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using Yarn.Unity;
+using System.IO;
 
 public enum dayState { day1, day2, day3, gameEnd}
 public class GameController : MonoBehaviour, IDataHandler
@@ -21,6 +22,8 @@ public class GameController : MonoBehaviour, IDataHandler
     {
         public bool enteredBedroom;
     }
+    [SerializeField] private DialogueRunner dialogRunner;
+    [SerializeField] private InMemoryVariableStorage storage;
 
     public string IntroNode;
     public bool firstEntry;
@@ -175,10 +178,16 @@ public class GameController : MonoBehaviour, IDataHandler
         }
 
         _loadRoomCache = FindFirstObjectByType<LoadRoom>();
-        InsantiateCameraSetup();
+        //InsantiateCameraSetup();
         DisableDoors();
+
+
+        PillManager.instance.SetSanity(0); //refreshes the visual effect
         Debug.Log("player cc is " + _playerCC);
+
         if (_playerCC == null) _playerCC = FindFirstObjectByType<PlayerController>();
+
+
         PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
         _playerCC.setPlayerState(PlayerController.playerState.isIdle);
         MenusManager.instance.CloseCork();
@@ -269,9 +278,35 @@ public class GameController : MonoBehaviour, IDataHandler
 
     public void SaveData(ref GameData data)
     {
+        bool saved = dialogRunner.SaveStateToPersistentStorage(GetYarnFileName());
+
+        if (saved == false) Debug.LogWarning("YS VARS FAILED TO SAVE");
+
+
         data.day = currentDay;
 
         data.scannedItems.Clear();
+
+        /* attempt 1
+        if (memStorage == null) return;
+
+        if (data.yarnVars == null) data.yarnVars = new List<YarnVars>();
+        data.yarnVars.Clear();
+
+        Dictionary<string, float> floatVars;
+        Dictionary<string, string> stringVars;
+        Dictionary<string, bool> boolVars;
+
+        (floatVars, stringVars, boolVars) = memStorage.GetAllVariables();
+        DialogueRunner run = new DialogueRunner;
+        
+        foreach(KeyValuePair<string, float> floatpair in floatVars)
+        {
+            YarnVars entry = new YarnVars();
+            entry.name = floatpair.Key;
+            entry.type = "float";
+        }
+        */
 
         foreach(ItemData item in allItems)
         {
@@ -283,8 +318,26 @@ public class GameController : MonoBehaviour, IDataHandler
             }
         }
     }
+
+    private string GetYarnFileName()
+    {
+        return "yarn_" + DataManager.instance.FileName;
+    }
     public void LoadData(GameData data)
     {
+        string fullPath = Path.Combine(Application.persistentDataPath, GetYarnFileName());
+
+        if (File.Exists(fullPath) == false)
+        {
+            storage.Clear();
+            return;
+        }
+
+        bool loaded = dialogRunner.LoadStateFromPersistentStorage(GetYarnFileName());
+
+        if (loaded == false) Debug.LogWarning("YS FAIL TO LOAD");
+
+
         currentDay = data.day;
 
        foreach(ItemData item in allItems)
@@ -299,5 +352,18 @@ public class GameController : MonoBehaviour, IDataHandler
             }
         }
     }
+
+    public void enablePlayerinput(bool on)
+    {
+        if (on)
+        {
+            PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
+        }
+        else
+        {
+            PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
+        }
+    }
+ 
 
 }

@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Yarn.Unity;
 
-public class PillManager : MonoBehaviour
+public class PillManager : MonoBehaviour, IDataHandler
 {
     public static PillManager instance { get; set; }
 
@@ -96,12 +96,13 @@ public class PillManager : MonoBehaviour
 
     private void Start()
     {
-        currentSanity = maxSanity;
-        currentStealth = maxStealth;
+       // currentSanity = maxSanity;
+       // currentStealth = maxStealth;
         qteGroup.alpha = 0;
         _pCC = FindAnyObjectByType<PlayerController>();
         pillsLeft = maxPills;
         _SanityEffect.SetFloat("_Blend", 0);
+        _SanityEffect.SetFloat("_displaceAlpha", 0f);
         _audioSource = GetComponent<AudioSource>();
         _audioSource.volume = 0;
         _QteTargetPos = endPoint.localPosition;
@@ -147,59 +148,39 @@ public class PillManager : MonoBehaviour
     /// <param name="isReset"></param>
     public void SetSanity(int amt) //amt doesn't matter if we're resetting
     {
-        //float alphaamt = (amt) / 3f;
-
-        //Debug.Log("alpha amount is " + alphaamt);
-        //Debug.Log("amt is " + amt);
-        ////Debug.Log(vignetteEffect.alpha);
-        //// split either 1 or -1 by 5 to equally increase alpha
-
-
-        //if (isReset == true) // reset it/ its cleared
-        //{
-        //    //vignetteEffect.alpha = 0;
-        //    _SanityEffect.SetFloat("_Blend", 0);
-        //    _audioSource.volume = 0;
-        //}
-        //else //if we're NOT reseting sanity
-        //{
-        //    currentSanity += amt;
-        //    //vignetteEffect.alpha -= alphaamt;
-        //    _SanityEffect.SetFloat("_Blend", -0.2f);
-        //    Debug.Log(_SanityEffect.GetFloat("_Blend"));
-        //    _audioSource.volume = 1;
-
-        //    //debug
-        //    //_audioSource.Play();
-
-        //}
-
+       
         currentSanity += amt;
+        ApplySanityVisuals();
 
-        if(currentSanity >= maxSanity)
+
+    }
+
+    private void ApplySanityVisuals()
+    {
+
+        if (currentSanity >= maxSanity)
         {
             _SanityEffect.SetFloat("_Blend", 0);
+            _SanityEffect.SetFloat("_displaceAlpha", 0f);
         }
-        else if(currentSanity == 4)
+        else if (currentSanity == 4)
         {
             _SanityEffect.SetFloat("_Blend", 0.05f);
+            _SanityEffect.SetFloat("_displaceAlpha", 0.0083f);
+
         }
         else if (currentSanity == 3)
         {
             _SanityEffect.SetFloat("_Blend", 0.3f);
+            _SanityEffect.SetFloat("_displaceAlpha", 0.02f);
+
         }
-        else if(currentSanity <= 2)
+        else if (currentSanity <= 2)
         {
             _SanityEffect.SetFloat("_Blend", 0.6f);
+            _SanityEffect.SetFloat("_displaceAlpha", 0.02f);
+
         }
-        
-        
-
-       
-
-
-
-
     }
 
     [YarnFunction("CheckSanity")]
@@ -294,8 +275,6 @@ public class PillManager : MonoBehaviour
 
     public void startQTETimer()
     {
-        
-
         if(_qteTimerSlider.value > 0)
         {
             _qteTimerSlider.value -= (Time.deltaTime * qteTimerSpeed);
@@ -586,4 +565,19 @@ public class PillManager : MonoBehaviour
         Debug.Log("current stealth is " + currentStealth);
     }
 
+    public void LoadData(GameData data)
+    {
+        currentSanity = data.sanity;
+        pillsLeft = data.pills;
+        currentStealth = data.stealth;
+        ApplySanityVisuals();
+        if (pillAmount != null) pillAmount.text = pillsLeft.ToString();
+    }
+
+    public void SaveData(ref GameData data)
+    {
+        data.stealth = currentStealth;
+        data.sanity = currentSanity;
+        data.pills = pillsLeft;
+    }
 }

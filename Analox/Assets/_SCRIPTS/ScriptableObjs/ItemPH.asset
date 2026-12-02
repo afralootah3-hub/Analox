@@ -22,6 +22,7 @@ MonoBehaviour:
   doorPivot: {fileID: 0}
   isOpen: 0
   isOpeningDoor: 0
+  openAngle: -128
   closedRot: {x: 0, y: 0, z: 0, w: 0}
   drawerIsOpen: 0
   isOpeningDrawer: 0

@@ -78,6 +78,7 @@ public class PlayerUI : MonoBehaviour, IDataHandler
 
     public void addItem(string item)
     {
+        if (_inventoryItems.Contains(item)) return;
         _inventoryItems.Add(item); //add item to inventory list
         itemNeeded = item;
         
@@ -124,7 +125,7 @@ public class PlayerUI : MonoBehaviour, IDataHandler
 
         foreach(string itemID in data.inventory)
         {
-            _inventoryItems.Add(itemID);
+            addItem(itemID); //cleans up duplicates
         }
     }
 

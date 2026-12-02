@@ -127,13 +127,19 @@ title: test3
 <<declare $next_node = "">>
 this is how to setup interrogation/asking about an item 
 Tester: Is there something you wanted to ask me about
+<<declare $objHoldertest = false>>
 // now call the yarncommand!
 <<showDropdown GAMEMANAGER "Bob">>
 <<jump {$next_node}>>
 ===
 title: Bob_showObjHolder
 ---
+<<if $objHoldertest is true>>
+    its true
+<<endif>>
 wow you have ObjHolder
+
+
 ===
 title: Bob_showObjHolder_scan
 ---
@@ -143,4 +149,14 @@ you have ObjHolder and its scanned
 title: Bob_leave
 ---
 Lennox: Nevermind
+===
+
+// APARTMENT NODES //
+
+// in the apartment you can click on some items and some dialog will play
+// put the nodes whereever you want, as long as you assign their title in the apartment LookAtObj
+// descnode string variable
+title: lookAtTemplate
+---
+Wow this is a square this is amazing i never knew i had squares
 ===

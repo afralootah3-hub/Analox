@@ -56,10 +56,10 @@ public class LoadRoom : MonoBehaviour
 
     public void Update()
     {
-        if (Keyboard.current.tKey.wasPressedThisFrame)
-        {
-            EnterDoor(); 
-        }
+        //if (Keyboard.current.tKey.wasPressedThisFrame)
+        //{
+        //    EnterDoor(); 
+        //}
     }
 
     public void EnterDoor()

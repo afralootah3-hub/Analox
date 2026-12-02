@@ -84,6 +84,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
         _pActiveCam = null;
         _pActiveCam = Camera.main;
         _cameraHolder = null;
+
         _cameraHolder = GameObject.FindGameObjectWithTag("camHolder").GetComponent<Transform>();
       
 
@@ -141,7 +142,9 @@ public class PlayerController : MonoBehaviour, IDataHandler
     private void Update()
     {
         if (_pActiveCam == null) ReloadPlayerVariables();
-        Ray ray = _pActiveCam.ScreenPointToRay(_pointAction.ReadValue<Vector2>()); 
+        Ray ray = _pActiveCam.ScreenPointToRay(_pointAction.ReadValue<Vector2>());
+
+        if (_ui == null) _ui = GameController.instance.GetComponent<UiManager>();
 
         if(!_InputBlocked && Physics.Raycast(ray,
             out RaycastHit hit, Mathf.Infinity, interactLayer))

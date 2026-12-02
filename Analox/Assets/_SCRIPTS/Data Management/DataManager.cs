@@ -17,6 +17,11 @@ public class DataManager : MonoBehaviour
     [SerializeField]
     private string fileName;
 
+    public string FileName
+    {
+        get { return fileName; }
+    }
+
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -119,6 +124,13 @@ public class DataManager : MonoBehaviour
         //we're using the GameData class constructor to make sure there is some data stored in this variable
         //before we start overwriting data to it
         this.gameData = new GameData();
+
+        string yarnFilePath = Path.Combine(Application.persistentDataPath, "yarn_" + FileName);
+
+        if (File.Exists(yarnFilePath))
+        {
+            File.Delete(yarnFilePath);
+        }
     }
 
     public void LoadGame()
@@ -221,3 +233,4 @@ public class DataManager : MonoBehaviour
     //    SaveGame();
     //}
 }
+
