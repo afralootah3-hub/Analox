@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
@@ -123,6 +122,9 @@ public class CorkboardItem : MonoBehaviour , IBeginDragHandler, IDragHandler, IE
     public void OnEndDrag(PointerEventData eventData)
     { 
         this.GetComponent<RawImage>().raycastTarget = true;
+
+        transform.SetParent(MenusManager.instance.itemsHolder.transform, true);
+        transform.SetAsLastSibling();
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -168,7 +170,7 @@ public class CorkboardItem : MonoBehaviour , IBeginDragHandler, IDragHandler, IE
     {
         Debug.Log("Pointer exit fired");
         MenusManager.instance.itemDescTMP.text = "";
-        MenusManager.instance.itemDescTransform = MenusManager.instance.itemDescStartPos;
+        
     }
 
    

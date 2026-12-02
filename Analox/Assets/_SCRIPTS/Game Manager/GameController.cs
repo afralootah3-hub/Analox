@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
@@ -8,9 +9,10 @@ using UnityEngine.ProBuilder.Shapes;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using Yarn.Unity;
+using System.IO;
 
 public enum dayState { day1, day2, day3, gameEnd}
-public class GameController : MonoBehaviour
+public class GameController : MonoBehaviour, IDataHandler
 {
     public static GameController instance { get; set; }
     
@@ -20,6 +22,8 @@ public class GameController : MonoBehaviour
     {
         public bool enteredBedroom;
     }
+    [SerializeField] private DialogueRunner dialogRunner;
+    [SerializeField] private InMemoryVariableStorage storage;
 
     public string IntroNode;
     public bool firstEntry;
@@ -44,10 +48,13 @@ public class GameController : MonoBehaviour
 
     public List<Collider> lockedDoors;
 
+    [Header("FOR SAVING DATA \n DRAG IN EVERY SINGLE CLUE ITEM THAT EXISTS \n OTHERWISE IT WONT GET SAVED")]
+    public List<ItemData> allItems;
+
     private void Update()
     {
-        if (!TryGetPlayerCC()) return;
-
+        //if (!TryGetPlayerCC()) return;
+        if(_playerCC == null) _playerCC = PlayerController.instance;
 
         //if (GameObject.FindGameObjectWithTag("camHolder") == null)
         //{
@@ -90,7 +97,7 @@ public class GameController : MonoBehaviour
             return true;
         }
 
-        _playerCC = FindFirstObjectByType<PlayerController>();
+        _playerCC = PlayerController.instance;
         if(_playerCC == null)
         {
             Debug.LogWarning("NO PLAYER CONTROLLER FOUND");
@@ -171,9 +178,17 @@ public class GameController : MonoBehaviour
         }
 
         _loadRoomCache = FindFirstObjectByType<LoadRoom>();
-        InsantiateCameraSetup();
+        //InsantiateCameraSetup();
         DisableDoors();
+
+
+        PillManager.instance.SetSanity(0); //refreshes the visual effect
+        Debug.Log("player cc is " + _playerCC);
+
         if (_playerCC == null) _playerCC = FindFirstObjectByType<PlayerController>();
+
+
+        PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
         _playerCC.setPlayerState(PlayerController.playerState.isIdle);
         MenusManager.instance.CloseCork();
 
@@ -261,8 +276,94 @@ public class GameController : MonoBehaviour
         SceneManager.LoadScene(sceneToLoad);
     }
 
-    
+    public void SaveData(ref GameData data)
+    {
+        bool saved = dialogRunner.SaveStateToPersistentStorage(GetYarnFileName());
+
+        if (saved == false) Debug.LogWarning("YS VARS FAILED TO SAVE");
 
 
+        data.day = currentDay;
+
+        data.scannedItems.Clear();
+
+        /* attempt 1
+        if (memStorage == null) return;
+
+        if (data.yarnVars == null) data.yarnVars = new List<YarnVars>();
+        data.yarnVars.Clear();
+
+        Dictionary<string, float> floatVars;
+        Dictionary<string, string> stringVars;
+        Dictionary<string, bool> boolVars;
+
+        (floatVars, stringVars, boolVars) = memStorage.GetAllVariables();
+        DialogueRunner run = new DialogueRunner;
+        
+        foreach(KeyValuePair<string, float> floatpair in floatVars)
+        {
+            YarnVars entry = new YarnVars();
+            entry.name = floatpair.Key;
+            entry.type = "float";
+        }
+        */
+
+        foreach(ItemData item in allItems)
+        {
+            if (item == null) continue;
+
+            if (item.wasScanned)
+            {
+                data.scannedItems.Add(item.ItemName);
+            }
+        }
+    }
+
+    private string GetYarnFileName()
+    {
+        return "yarn_" + DataManager.instance.FileName;
+    }
+    public void LoadData(GameData data)
+    {
+        string fullPath = Path.Combine(Application.persistentDataPath, GetYarnFileName());
+
+        if (File.Exists(fullPath) == false)
+        {
+            storage.Clear();
+            return;
+        }
+
+        bool loaded = dialogRunner.LoadStateFromPersistentStorage(GetYarnFileName());
+
+        if (loaded == false) Debug.LogWarning("YS FAIL TO LOAD");
+
+
+        currentDay = data.day;
+
+       foreach(ItemData item in allItems)
+        {
+            if (data.scannedItems.Contains(item.ItemName))
+            {
+                item.wasScanned = true;
+            }
+            else
+            {
+                item.wasScanned = false;
+            }
+        }
+    }
+
+    public void enablePlayerinput(bool on)
+    {
+        if (on)
+        {
+            PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
+        }
+        else
+        {
+            PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
+        }
+    }
+ 
 
 }
