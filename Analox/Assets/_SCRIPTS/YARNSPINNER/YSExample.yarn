@@ -124,10 +124,9 @@ REWORKED
 ===
 title: test3
 ---
-<<declare $next_node = "">>
+
 this is how to setup interrogation/asking about an item 
 Tester: Is there something you wanted to ask me about
-<<declare $objHoldertest = false>>
 // now call the yarncommand!
 <<showDropdown GAMEMANAGER "Bob">>
 <<jump {$next_node}>>

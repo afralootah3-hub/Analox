@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: pillsClue
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   objtype: 0
-  ItemName: Emptied pill bottle
+  ItemName: Emptied_pill_bottle
   ItemDescription: A well used bottle of pills. The capsules seem to have been present
     for some time.
   ScanInformation: Acetomenaphine..in an identical fashion to my own. Why does Cipher

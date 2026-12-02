@@ -130,6 +130,7 @@ public class NpcInteract : MonoBehaviour
     }
 
 
+
     //--------RUNTIME METHODS--------//
 
     
@@ -137,6 +138,7 @@ public class NpcInteract : MonoBehaviour
     {
         if (other.gameObject.tag == "Player")
         {
+            _wheel = FindFirstObjectByType<ActionWheel>(FindObjectsInactive.Include);
             //prompt interaction pops up 
             setText(textdata.interactText);
             canInteract = true;
@@ -151,10 +153,13 @@ public class NpcInteract : MonoBehaviour
     {
         if (other.gameObject.tag == "Player")
         {
+            _wheel = FindFirstObjectByType<ActionWheel>(FindObjectsInactive.Include);
+
             //reset everything
             setText("");
             canInteract = false;
             _inRangeOfNPC = false;
+            _wheel.isOpen = false;
         }
     }
 
@@ -278,22 +283,23 @@ public class NpcInteract : MonoBehaviour
     {
         
 
-        if(index == 0) // leave 
-        {
-            Debug.Log(index);
-            //_ui.OnScannedNPC(dialogdata.storyData);
-            //_player.setPlayerState(PlayerController.playerState.isIdle);
-            //_wheel.CloseWheel(-1);
-            return;
+        //if(index == 0) // leave 
+        //{
+        //    Debug.Log(index);
+        //    //_ui.OnScannedNPC(dialogdata.storyData);
+        //    _player.setPlayerState(PlayerController.playerState.isIdle);
+        //    _wheel.CloseWheel(-1);
+        //   // canInteract = false;
+        //    return;
 
             
-        }
-        else if (index == 1) //speak
+        //}
+        if (index == 0) //speak
         {
             StartDialogue();
             _ui.isInspectingNPC = false;
         }
-        else if(index == 2) // info
+        else if(index == 1) // info
         {
             Debug.Log(index);
             _ui.OnViewNPCInfo(dialogdata.storyData);

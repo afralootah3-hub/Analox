@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: watchClue
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   objtype: 0
-  ItemName: Wrist Watch
+  ItemName: Wrist_Watch
   ItemDescription: A well kempt gold watch, with wear along the inside.
   ScanInformation: It has a signiature on the inside..."Draco Drift"
-  wasScanned: 0
+  wasScanned: 1
   imageTexture: {fileID: 2800000, guid: 598b6b31e55143d4fa938dc8594c7d23, type: 3}
   clueTitle: 
   doorPivot: {fileID: 0}

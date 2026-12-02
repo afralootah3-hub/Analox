@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DRACO
   m_EditorClassIdentifier: Assembly-CSharp::npcData
   npcName: Draco
-  imageTexture: {fileID: 0}
+  imageTexture: {fileID: 2800000, guid: 98560949795c72344b8d8d0f4f531376, type: 3}
   basicDesc: Draco Drift
   scanDesc: 'Draco runs an underground LLC recognized as "Night Wire." The business
     focuses on a variety of media, including illegal biomodifications and chip modding/install
@@ -32,5 +32,5 @@ MonoBehaviour:
     the afterparty. They only reentered after the commotion revolving around the
     deceased."
   startingNode: DracoSpeak
-  currentPhase: 0
+  currentPhase: 1
   hasScannedNPC: 0

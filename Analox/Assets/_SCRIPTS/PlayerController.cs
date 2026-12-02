@@ -43,8 +43,6 @@ public class PlayerController : MonoBehaviour, IDataHandler
     private InputAction _clickAction;
     private InputAction _pointAction;
     private InputAction _rotateCamAction;
-   
-
     [Header("Movement Settings")]
     [Range(0, 20)]
     public float moveSpeed = 10f;
@@ -84,7 +82,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
         _pActiveCam = null;
         _pActiveCam = Camera.main;
         _cameraHolder = null;
-
+        currentState = playerState.isIdle;
         _cameraHolder = GameObject.FindGameObjectWithTag("camHolder").GetComponent<Transform>();
       
 
@@ -105,7 +103,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
         if (instance != null && instance != this)
         {
-            Destroy(gameObject);
+            Destroy(this.gameObject);
             return;
         }
 
@@ -216,22 +214,31 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     void OnEnable()
     {
-        playerActions.Enable();
+       // playerActions.Enable();
         _clickAction.performed += OnClickPerformed;
         SceneManager.sceneLoaded += OnSceneLoaded;
+        currentState = playerState.isIdle;
     
     }
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+
         Debug.Log("LOADED SCENE " + scene.name);
+        setPlayerInput(false);
+        _clickAction = playerActions.FindAction("Player/Click");
+        _pointAction = playerActions.FindAction("Player/Point");
+        _rotateCamAction = playerActions.FindAction("Player/RotateCam");
         setPlayerState(playerState.isIdle);
     }
 
     private void OnDisable()
     {
         playerActions.Disable();
-        _clickAction.performed -= OnClickPerformed;
+        _clickAction = playerActions.FindAction("Player/Click");
+        _pointAction = playerActions.FindAction("Player/Point");
+        _rotateCamAction = playerActions.FindAction("Player/RotateCam");
+        //_clickAction.performed -= OnClickPerformed;
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
@@ -290,7 +297,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
     // handles movement AND checks if we click on an object and are WITHIN RANGE
 
     #region INPUT AND RAYCAST
-    private void OnClickPerformed(InputAction.CallbackContext context)
+    public void OnClickPerformed(InputAction.CallbackContext context)
     {
         //  the actual logic where stuff happens when u click on it is handled in UI MANAGER  //
         // PlayerCC fires raycast and UI manager runs the logic //
@@ -417,10 +424,12 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
         // GROUND CHECK // LAST PRIORITY FOR RAYCAST
 
-        
+        if (agent == null) agent = GetComponent<NavMeshAgent>();
+        if (_ui == null) _ui = FindFirstObjectByType<UiManager>();
 
         if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, groundLayerMask))
         {
+            Debug.Log(hit);
             agent.SetDestination(hit.point);
             _ui.ShowCursorPrompt(hit.point);
         }
@@ -433,7 +442,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
     public void OnRotatePerformed(InputAction.CallbackContext context)
     {
         if (_cameraHolder == null) ReloadPlayerVariables();
-
+        
 
         if (_InputBlocked || _isRotating || fixedCamera || _cameraHolder == null) {
             Debug.Log(_InputBlocked + "" + _isRotating + fixedCamera + _cameraHolder);
@@ -458,8 +467,17 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     }
 
-    IEnumerator RotateCamera(bool right)
+
+
+    public IEnumerator RotateCamera(bool right)
     {
+        agent.ResetPath();
+        if (_InputBlocked || _isRotating || fixedCamera || _cameraHolder == null)
+        {
+            Debug.Log(_InputBlocked + "" + _isRotating + fixedCamera + _cameraHolder);
+
+            yield break;
+        }
         Quaternion currentRot = _cameraHolder.transform.rotation; //store current rot
 
         float direction = right ? -1 : 1;
