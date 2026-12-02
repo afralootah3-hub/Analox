@@ -21,6 +21,8 @@ public class GameController : MonoBehaviour, IDataHandler
     public struct enteredCheck
     {
         public bool enteredBedroom;
+        public bool enteredOffice;
+        public bool enteredDiningRoom;
     }
     [SerializeField] private DialogueRunner dialogRunner;
     [SerializeField] private InMemoryVariableStorage storage;
@@ -44,7 +46,7 @@ public class GameController : MonoBehaviour, IDataHandler
 
     
 
-    public string MainHouse, Apartment, Bedroom, Office, MainMenu, Credits;
+    public string MainHouse, Apartment, Bedroom, Office, DiningRoom, MainMenu, Credits;
 
     public List<Collider> lockedDoors;
 
@@ -171,11 +173,13 @@ public class GameController : MonoBehaviour, IDataHandler
         if (scene.name == MainMenu) return;
         if (scene.name == Credits) return;
 
-        if (scene.name == Bedroom)
-        {
-            enterC.enteredBedroom = true;
-            firstEntry = true;
-        }
+        Scene currentScene = SceneManager.GetActiveScene();
+
+        if (scene.name == Bedroom) enterC.enteredBedroom = true;
+        if (scene.name == Office) enterC.enteredOffice = true;
+        if (scene.name == DiningRoom) enterC.enteredDiningRoom = true;
+
+        if (scene.name != MainHouse) firstEntry = true; //we've already seen intro dialog
 
         _loadRoomCache = FindFirstObjectByType<LoadRoom>();
         //InsantiateCameraSetup();
@@ -189,20 +193,23 @@ public class GameController : MonoBehaviour, IDataHandler
 
 
         PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
-        _playerCC.setPlayerState(PlayerController.playerState.isIdle);
         MenusManager.instance.CloseCork();
 
         if(scene.name == MainHouse)
         {
             if (!firstEntry) PillManager.instance.beginDialogLine(IntroNode);
-            
-
+            PlayerController.instance.fixedCamera = true;
+            Debug.Log(PlayerController.instance.fixedCamera);
 
             if (_hasSavedPosition)
             {
                 MovePlayerTo(lastPlayerSpawn);
                 return;
             }
+        }
+        else
+        {
+            PlayerController.instance.fixedCamera = false;
         }
 
         if(_loadRoomCache == null)
@@ -267,7 +274,8 @@ public class GameController : MonoBehaviour, IDataHandler
             if (TryGetPlayerCC())
             {
 
-                lastPlayerSpawn = _playerCC.transform.position;
+                //lastPlayerSpawn = _playerCC.transform.position;
+                lastPlayerSpawn = new Vector3(630.96f, 289.9f, 54.62f);
                 _hasSavedPosition = true;
 
             }
@@ -364,6 +372,8 @@ public class GameController : MonoBehaviour, IDataHandler
             PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
         }
     }
+ 
+
  
 
 }

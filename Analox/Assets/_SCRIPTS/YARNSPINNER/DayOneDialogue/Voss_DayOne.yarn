@@ -61,6 +61,10 @@ title: VossSpeakstartDay1
 ---
 VOSS: I see you're done with your snooping around, Lysander.
 VOSS: In which case I suppose I'm next on the chopping block?
+-> *Present item*
+    VOSS: Oh? Did you want me to look at something?
+    <<showDropdown GAMEMANAGER "Voss">>
+    <<jump {$next_node}>>
 -> *Ask about her*
     VOSS: What business do you have to know about me? You’re here to find out what happened to my idiot brother.
     //LENNOX:
@@ -169,3 +173,19 @@ title: VossQuestions
        // VOSS: H-How dare you…! Who do you think you are, accusing me then threatening the wellbeing of my children?
        // VOSS: I have no clue who the fuck you think you are, but I promise you, you will have so, so many more problems if you don’t fix your act. 
        // VOSS: I’m done talking to you.
+title: Voss_showWrist_Watch
+---
+VOSS: Oh. That old thing? It was a gift Cipher gave to the sleazeball a few years back.
+===
+title: Voss_showEmptied_pill_bottle
+---
+VOSS: He still hasn’t thrown out the—...slob of a man.
+===
+title: Voss_showChip_Dr1ve
+---
+VOSS: …how do you have that?
+===
+title: Voss_leave
+---
+LENNOX: Nevermind.
+===

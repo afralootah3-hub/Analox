@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: driverClue
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   objtype: 0
-  ItemName: Ch!p Dr1ve
+  ItemName: Chip_Dr1ve
   ItemDescription: Looks identical to the one the victim had.
   ScanInformation: Wait...is this the original driver....if so, then...was the one
     inside Cipher a virus..? More importantly, why does it have the same signiature
