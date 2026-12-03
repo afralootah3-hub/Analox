@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f77fc68443e5f484fafe19255f2aaaf8, type: 3}
+  m_Name: victimClue
+  m_EditorClassIdentifier: Assembly-CSharp::npcData
+  npcName: Cipher Axiom
+  imageTexture: {fileID: 2800000, guid: baf173a8fe42c9f439cdf8613f33cc45, type: 3}
+  basicDesc: 'Cipher Axiom.
+
+    Soon to be CEO for Axiom Networks, a few weeks after
+    a workplace incident he was found murdered in his home.'
+  scanDesc: 'Cipher Axiom.
+
+    Soon to be CEO for Axiom Networks, a few weeks after
+    a workplace incident he was found murdered in his home.'
+  reportInfoDesc: 'Cipher Axiom.
+
+    Soon to be CEO for Axiom Networks, a few weeks
+    after a workplace incident he was found murdered in his home.'
+  startingNode: 
+  currentPhase: 0
+  hasScannedNPC: 0

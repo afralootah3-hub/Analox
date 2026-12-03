@@ -31,7 +31,7 @@ public class GameController : MonoBehaviour, IDataHandler
     public bool firstEntry;
 
     public enteredCheck enterC;
-
+    public npcData victimNPCDATA;
     public dayState currentDay;
 
     public Vector3 spawnPlayerPos; //where we load the player on sceneload
@@ -43,10 +43,11 @@ public class GameController : MonoBehaviour, IDataHandler
     public GameObject cameraPrefab;
 
     [SerializeField] private LoadRoom _loadRoomCache;
+    [SerializeField] private string PrologueCutscene;
 
-    
 
-    public string MainHouse, Apartment, Bedroom, Office, DiningRoom, MainMenu, Credits;
+
+    public string MainHouse, Prologue, Apartment, Bedroom, Office, DiningRoom, MainMenu, Credits;
 
     public List<Collider> lockedDoors;
 
@@ -75,21 +76,21 @@ public class GameController : MonoBehaviour, IDataHandler
             _loadRoomCache = FindFirstObjectByType<LoadRoom>();
         }
 
-        if (Keyboard.current.iKey.wasPressedThisFrame)
-        {
+        //if (Keyboard.current.iKey.wasPressedThisFrame)
+        //{
            
 
 
-            Debug.Log("load room cache is " + _loadRoomCache
-                    + "\n loadroom spawn position is : " + _loadRoomCache.spawnPoint.position);
+        //    Debug.Log("load room cache is " + _loadRoomCache
+        //            + "\n loadroom spawn position is : " + _loadRoomCache.spawnPoint.position);
            
 
             
-            _playerCC.transform.position = _loadRoomCache.spawnPoint.position;
+        //    _playerCC.transform.position = _loadRoomCache.spawnPoint.position;
 
-            //_playerCC.transform.position = lastPlayerSpawn;
+        //    //_playerCC.transform.position = lastPlayerSpawn;
             
-        }
+        //}
     }
 
     private bool TryGetPlayerCC()
@@ -170,6 +171,13 @@ public class GameController : MonoBehaviour, IDataHandler
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        if(scene.name == Prologue)
+        {
+            PillManager.instance.beginDialogLine(PrologueCutscene);
+            PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
+        }
+
+
         if (scene.name == MainMenu) return;
         if (scene.name == Credits) return;
 
@@ -198,6 +206,7 @@ public class GameController : MonoBehaviour, IDataHandler
         if(scene.name == MainHouse)
         {
             if (!firstEntry) PillManager.instance.beginDialogLine(IntroNode);
+            if (!firstEntry) MenusManager.instance.AddNpcClueFromData(victimNPCDATA);
            // PlayerController.instance.fixedCamera = true;
             Debug.Log(PlayerController.instance.fixedCamera);
 

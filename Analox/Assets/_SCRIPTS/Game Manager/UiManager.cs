@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
 using Yarn.Unity;
+using static NpcInteract;
 
 
 public class UiManager : MonoBehaviour
@@ -434,6 +435,7 @@ public class UiManager : MonoBehaviour
 
     }
     
+    
 
 
     public void OnViewNPCInfo(npcData nData)
@@ -444,6 +446,8 @@ public class UiManager : MonoBehaviour
 
         if(MenusManager.instance.AddNpcClueFromData(nData) != null)
         {
+            Debug.Log("ADDED NPC DATA TO CORK");
+            MenusManager.instance.AddNpcClueFromData(_npcDataCache);
             MenusManager.instance.notifPopUp("Updated corkboard \n [TAB]");
         }
 

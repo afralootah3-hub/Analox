@@ -16,8 +16,8 @@ MonoBehaviour:
   ItemName: Wrist_Watch
   ItemDescription: A well kempt gold watch, with wear along the inside.
   ScanInformation: It has a signiature on the inside..."Draco Drift"
-  wasScanned: 1
-  imageTexture: {fileID: 2800000, guid: 598b6b31e55143d4fa938dc8594c7d23, type: 3}
+  wasScanned: 0
+  imageTexture: {fileID: 2800000, guid: e534b29f94bb2884f82df02b4a673c69, type: 3}
   clueTitle: 
   doorPivot: {fileID: 0}
   isOpen: 0

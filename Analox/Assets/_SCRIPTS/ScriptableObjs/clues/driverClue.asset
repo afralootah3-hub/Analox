@@ -19,7 +19,7 @@ MonoBehaviour:
     inside Cipher a virus..? More importantly, why does it have the same signiature
     as mine...?
   wasScanned: 0
-  imageTexture: {fileID: 2800000, guid: e390724994ba1e542a705ae849a61832, type: 3}
+  imageTexture: {fileID: 2800000, guid: 4e5da96148154e540816a724a0452fca, type: 3}
   clueTitle: 
   doorPivot: {fileID: 0}
   isOpen: 0

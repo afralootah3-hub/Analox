@@ -31,7 +31,7 @@ public class ActionWheel : MonoBehaviour
     private PlayerController _playercc;
     private Canvas _canvas;
     private NavMeshAgent _agent;
-
+    public int closedFrame = -1; //guard check for waspressedthisframe
     
 
     private void Start()
@@ -80,16 +80,22 @@ public class ActionWheel : MonoBehaviour
 
     public void CloseWheel(int selected)
     {
-       if (isOpen == false) return;
+        Debug.Log("ISOPEN IS  " + isOpen + "SELECTED IS" + selected);
+       if (!isOpen) return;
 
-        //gameObject.SetActive(false);
+        isOpen = false;
+        wheelHolder.SetActive(false);
+        closedFrame = Time.frameCount;
+        //clear callback before invoking 
+
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        isOpen = false;
-        if(onFinished != null)
-        onFinished(selected);
+
+        onFinished?.Invoke(selected);
+
+        //if(onFinished != null)
+        //onFinished(selected);
         //_playercc.setPlayerState(PlayerController.playerState.isIdle);
-        wheelHolder.SetActive(false);
         
     }
 

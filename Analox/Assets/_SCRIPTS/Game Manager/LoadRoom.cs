@@ -67,7 +67,7 @@ public class LoadRoom : MonoBehaviour
         //called by button and invokes method in gamecontroller
         //  doorChoiceHolder.SetActive(false);
         PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
-       // Destroy(this);
+        Destroy(this);
         if (_lockDoor) Lockdoor();
         GameController.instance.OnSceneLoad(loadTo);
     }
