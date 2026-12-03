@@ -1,8 +1,6 @@
-using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Cinemachine;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
@@ -79,7 +77,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     public void ReloadPlayerVariables()
     {
-        _pActiveCam = null;
+        //_pActiveCam = null;
         _pActiveCam = Camera.main;
         _cameraHolder = null;
         currentState = playerState.isIdle;
@@ -142,6 +140,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
         if (_pActiveCam == null) ReloadPlayerVariables();
         Ray ray = _pActiveCam.ScreenPointToRay(_pointAction.ReadValue<Vector2>());
 
+        _pActiveCam = Camera.main;
         if (_ui == null) _ui = GameController.instance.GetComponent<UiManager>();
 
         if(!_InputBlocked && Physics.Raycast(ray,
@@ -223,7 +222,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-
+        playerActions.Enable();
         Debug.Log("LOADED SCENE " + scene.name);
         setPlayerInput(false);
         _clickAction = playerActions.FindAction("Player/Click");
@@ -238,7 +237,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
         _clickAction = playerActions.FindAction("Player/Click");
         _pointAction = playerActions.FindAction("Player/Point");
         _rotateCamAction = playerActions.FindAction("Player/RotateCam");
-        //_clickAction.performed -= OnClickPerformed;
+        _clickAction.performed -= OnClickPerformed;
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
@@ -263,6 +262,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
                 break;
             case playerState.isDisabled:
                 Debug.Log("Disabling player movement");
+                //currentState = playerState.isIdle;
                 
                 // disable player movement
 
@@ -291,7 +291,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     // a bool for blocking input (shortens if statements and helps with readabilty)
     // THIS IS AUTOMATICALLY SET BY STATE MACHINE AND DOES NOT GET EDITED BY OTHER SCRIPTS
-    private bool _InputBlocked => currentState == playerState.isDisabled;
+    public bool _InputBlocked => currentState == playerState.isDisabled;
 
 
     // handles movement AND checks if we click on an object and are WITHIN RANGE
@@ -301,7 +301,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
     {
         //  the actual logic where stuff happens when u click on it is handled in UI MANAGER  //
         // PlayerCC fires raycast and UI manager runs the logic //
-
+        Debug.Log("CLICK PERFORMED");
         if (currentState == playerState.isDisabled) return;
 
         if (_pActiveCam == null) _pActiveCam = Camera.main;
@@ -340,7 +340,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
             // contains() is a range check, to ensure player can only interact with when nearby //
             if (clicked != null && _nearby.Contains(clicked))
             {
-                agent.ResetPath(); //stop walking
+               // agent.ResetPath(); //stop walking
 
                 if (clicked.GetComponentInChildren<NpcInteract>() != null) return;
 
@@ -365,7 +365,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
                 {
                     room.OpenDoorMenu();
                     room = null;
-                    agent.ResetPath();
+                    //agent.ResetPath();
                     return;
                 }
             }
@@ -411,7 +411,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
             if (clicked != null && _nearby.Contains(clicked))
             {
-                agent.ResetPath(); //stop walking
+                //agent.ResetPath(); //stop walking
                 //call door function from ui manager
 
                 _ui.OpenDrawer(drawerCache); //send item data to ui manager
@@ -471,7 +471,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     public IEnumerator RotateCamera(bool right)
     {
-        agent.ResetPath();
+       // agent.ResetPath();
         if (_InputBlocked || _isRotating || fixedCamera || _cameraHolder == null)
         {
             Debug.Log(_InputBlocked + "" + _isRotating + fixedCamera + _cameraHolder);

@@ -38,7 +38,7 @@ public class LoadRoom : MonoBehaviour
     }
     public void OpenDoorMenu()
     {
-
+        if (_playercc == null) _playercc = PlayerController.instance;
 
         _playercc.setPlayerState(PlayerController.playerState.isDisabled);
         doorChoiceHolder.SetActive(true);
@@ -66,7 +66,8 @@ public class LoadRoom : MonoBehaviour
     {
         //called by button and invokes method in gamecontroller
         //  doorChoiceHolder.SetActive(false);
-
+        PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
+       // Destroy(this);
         if (_lockDoor) Lockdoor();
         GameController.instance.OnSceneLoad(loadTo);
     }

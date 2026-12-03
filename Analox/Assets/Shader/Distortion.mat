@@ -37,11 +37,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Blend: 0
+    - _Blend: 0.05
     - _NoiseScale: 19.2
     - _Speed: 10
     - _colorDepth: 3.33
-    - _displaceAlpha: 0
+    - _displaceAlpha: 0.0083
     - _glitchAmount: 0.163
     - _gridSpeed: 0.0002
     - _scanAmt: 20
