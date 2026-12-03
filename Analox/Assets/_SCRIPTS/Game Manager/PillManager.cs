@@ -385,6 +385,8 @@ public class PillManager : MonoBehaviour, IDataHandler
 
 
 
+
+
     private void StartQTE()
     {
         qteGroup.alpha = 1;
@@ -423,7 +425,7 @@ public class PillManager : MonoBehaviour, IDataHandler
 
     private void CheckQTESucess()
     {
-
+        bool startedDialog = false;
         if(RectTransformUtility.RectangleContainsScreenPoint(greenZone, pointerTransform.position, null) && !ranOutTime)
         {
             Debug.Log("QTE SUCCESS");
@@ -437,20 +439,22 @@ public class PillManager : MonoBehaviour, IDataHandler
             beginDialogLine(_yellowQTEDialog);
             _qteHitYellow = true;
             SetSanity(1);
+            startedDialog = true;
         }
         else
         {
             Debug.Log("QTE FAIL"); //call function
             _qteFailed = true;
             beginDialogLine(_failQTEDialog);
+            startedDialog = true;
         }
 
+        _qteActive = false;
+        ranOutTime = false;
+        if(!startedDialog) _pCC.setPlayerState(PlayerController.playerState.isIdle);
 
-
-        _pCC.setPlayerState(PlayerController.playerState.isIdle);
         pillsLeft -= 1;
         Debug.Log(pillsLeft);
-        _qteActive = false;
         qteGroup.alpha = 0;
         EndCameraShake();
         EndUIShake();

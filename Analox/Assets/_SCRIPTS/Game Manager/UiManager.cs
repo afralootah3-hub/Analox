@@ -9,16 +9,19 @@ using UnityEngine.Rendering;
 using UnityEngine.UI;
 using Yarn.Unity;
 using static NpcInteract;
+using UnityEngine.EventSystems;
 
 
 public class UiManager : MonoBehaviour
 {
     // MUST BE AND STAY ATTACHED TO GAMECONTROLLER GAMEOBJECT //
 
-    
-
+    [Header("size of objects when inspecting")]
+    public float inspectSize = 1.5f;
+    [SerializeField] private Canvas camSpaceCanvas;
     // -> handles object inspection system
     #region VARIABLES
+    private int _npcOpenFrame = -1;
 
     [Header("UI ELEMENTS")]
     [Space(20)]
@@ -57,6 +60,7 @@ public class UiManager : MonoBehaviour
     public TextMeshProUGUI scanInfoTMP;
     public TextMeshProUGUI reportInfoTMP;
 
+    [SerializeField] private RawImage npcSpriteHolder;
     public CanvasGroup npcScanDesc;
     public bool isInspectingNPC;
     public GameObject scanNpcButton;
@@ -245,14 +249,21 @@ public class UiManager : MonoBehaviour
 
     private void Update()
     {
-        if(isInspectingNPC && (Keyboard.current.anyKey.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame))
+        bool corkOpen = MenusManager.instance != null && MenusManager.instance.IsCorkOpen;
+       
+        bool leftClickExit = Mouse.current.leftButton.wasPressedThisFrame &&
+            !EventSystem.current.IsPointerOverGameObject();
+
+        bool keyRightClick = Keyboard.current.anyKey.wasPressedThisFrame
+            || Mouse.current.rightButton.wasPressedThisFrame;
+
+        bool npcwasOpened = Time.frameCount <= _npcOpenFrame;
+
+        if(isInspectingNPC && !npcwasOpened && !corkOpen && (keyRightClick || leftClickExit))
         {
-            Debug.Log("Exiting npc inspection");
             CloseNPCPanel();
             isInspectingNPC = false;
         }
-
-        //Debug.Log(isInspectingNPC);
 
 
         UpdatePrompt();
@@ -260,11 +271,9 @@ public class UiManager : MonoBehaviour
         // temporary, swapped to state machine later
         if (!_isInspecting || _inspectedObj == null) return; //if already inspecting ignore
 
-        // temp 
-        if (Keyboard.current.escapeKey.wasPressedThisFrame || (Keyboard.current.anyKey.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame) )
+        if(keyRightClick && !corkOpen)
         {
             ExitInspect();
-
             return;
         }
 
@@ -276,6 +285,9 @@ public class UiManager : MonoBehaviour
     #region object inspection stuff
     public void EnterInspect(GameObject targetOBJ)
     {
+        camSpaceCanvas.worldCamera = Camera.main;
+        camSpaceCanvas.planeDistance = holdpoint.localPosition.z + 0.5f;
+
         HidePrompt();
         if (_isInspecting) return;
 
@@ -364,9 +376,8 @@ public class UiManager : MonoBehaviour
         targetOBJ.transform.SetParent(holdpoint, worldPositionStays: false);
         targetOBJ.transform.localPosition = Vector3.zero;
         targetOBJ.transform.localRotation = Quaternion.identity;
-        targetOBJ.transform.localScale = _savedScale * scaleMult;
-
-
+        //targetOBJ.transform.localScale = inspectSize;
+        targetOBJ.transform.localScale = _savedScale * inspectSize;
         // show cursor and do some cool transition to inspection (idk) 
 
         //Cursor.lockState = CursorLockMode.None;
@@ -440,9 +451,12 @@ public class UiManager : MonoBehaviour
 
     public void OnViewNPCInfo(npcData nData)
     {
+        _npcOpenFrame = Time.frameCount;
         // viewing the info
         // save cache for running OnScan
         _npcDataCache = nData;
+        if (nData.inspectSprite == null) Debug.LogWarning("NDATA IS MISSING INSPECTSPRITE VARIABLE");
+        npcSpriteHolder.texture = nData.inspectSprite;
 
         if(MenusManager.instance.AddNpcClueFromData(nData) != null)
         {
@@ -692,6 +706,8 @@ public class UiManager : MonoBehaviour
         inspectPanel.alpha = visible ? 1f : 0f;
         inspectPanel.interactable = visible;
         inspectPanel.blocksRaycasts = visible;
+
+        if (camSpaceCanvas != null) camSpaceCanvas.enabled = visible;
     }
 
     #endregion

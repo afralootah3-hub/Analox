@@ -11,6 +11,7 @@ public class customNpcData : Editor
         //DrawDefaultInspector();
         serializedObject.Update();
         EditorGUILayout.PropertyField(serializedObject.FindProperty("imageTexture"));
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("inspectSprite"));
 
         EditorGUILayout.PropertyField(serializedObject.FindProperty("npcName"));
         EditorGUILayout.HelpBox("^ Name that will be shown during Dialog", MessageType.Info);

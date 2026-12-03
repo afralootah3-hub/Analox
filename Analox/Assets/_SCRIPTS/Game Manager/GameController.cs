@@ -353,6 +353,8 @@ public class GameController : MonoBehaviour, IDataHandler
 
     public void enablePlayerinput(bool on)
     {
+        Debug.Log("PLAYER INPUT SET TO: " + on);
+        Debug.Log("PLAYER STATE IS:  " + PlayerController.instance.currentState);
         if (on)
         {
             PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);

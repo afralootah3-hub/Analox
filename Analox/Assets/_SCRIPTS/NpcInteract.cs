@@ -111,6 +111,7 @@ public class NpcInteract : MonoBehaviour
 
     }
 
+
     //---------EDITOR METHODS---------//
 
     public void loadText()

@@ -7,14 +7,25 @@ public class customNPC_Interact : Editor
 {
     public override void OnInspectorGUI()
     {
+
+
+
         //this built-in method 'draws' the inspector as it normally would be viewed
         // 'draw' in this instance means to visually render in the editor 
-        DrawDefaultInspector();
+       // DrawDefaultInspector();
 
         serializedObject.Update(); // this built-in method on this obj will continue to 'draw' the editor code within this OnInspectorGUI Method
 
+        using (new EditorGUI.DisabledScope(true))
+        {
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("m_Script"));
+}
+
         SerializedProperty typeProperty = serializedObject.FindProperty("type");
         EditorGUILayout.PropertyField(typeProperty);
+
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("eyes"));
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("viewRange"));
 
         iType currentType = (iType)typeProperty.enumValueIndex; //temporarily storing the enum type in the inspector
 
