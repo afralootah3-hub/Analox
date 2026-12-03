@@ -251,7 +251,9 @@ public class PillManager : MonoBehaviour, IDataHandler
     //can add animations to this
     public void OpenQTEMenu()
     {
+        if (_pCC == null) _pCC = PlayerController.instance;
         if (_pCC.currentState == PlayerController.playerState.isDisabled) return;
+        
         _pCC.GetComponent<NavMeshAgent>().ResetPath();
         // when click menu 
         pillChoiceHolder.SetActive(true);

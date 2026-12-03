@@ -1104,9 +1104,9 @@ MonoBehaviour:
   _playerCC: {fileID: 0}
   cameraPrefab: {fileID: 5181640031926060532, guid: 6b6f815eb10c8dd47b2374993019bda5, type: 3}
   _loadRoomCache: {fileID: 0}
-  MainHouse: RefHouse DB
+  MainHouse: RefHouse A
   Apartment: 
-  Bedroom: RefScene DB
+  Bedroom: RefScene A
   Office: 
   DiningRoom: 
   MainMenu: 
@@ -1753,8 +1753,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1571096026153175896}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.1011593, y: -0.6928761, z: 0.09913719, w: -0.7070087}
-  m_LocalPosition: {x: -30.018982, y: 11.383331, z: -8.980137}
+  m_LocalRotation: {x: 0.10998539, y: -0.7054024, z: 0.11179009, w: 0.69124067}
+  m_LocalPosition: {x: 678.6048, y: 300.37003, z: 32.105213}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1794,7 +1794,7 @@ Camera:
     height: 1
   near clip plane: 19.5
   far clip plane: 1000
-  field of view: 26.8
+  field of view: 27.8
   orthographic: 0
   orthographic size: 5
   m_Depth: 1
@@ -2222,7 +2222,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000015258789}
+  m_AnchoredPosition: {x: 0, y: -0.0000019073486}
   m_SizeDelta: {x: 0, y: 28}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &1762900518384747042
@@ -3514,7 +3514,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 6038081658458690637}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.8133333
+  m_Size: 0.8133334
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -5674,7 +5674,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4843433676125371848
 Transform:
   m_ObjectHideFlags: 0

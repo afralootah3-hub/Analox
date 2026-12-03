@@ -166,7 +166,7 @@ public class NpcInteract : MonoBehaviour
     //using an internal setter class
     public void setText(string txt)
     {
-        textdata.promptText.text = txt;
+        //textdata.promptText.text = txt;
     }
 
    
@@ -306,6 +306,13 @@ public class NpcInteract : MonoBehaviour
             //beginDialogLine(ReportInfoNode); //change to startday1
             return;
         }
+        else if (index == -1) // out of list bounds -> exit interaction
+        {
+            _player.setPlayerState(PlayerController.playerState.isIdle);
+            _wheel.CloseWheel(-1);
+            Debug.Log(index);
+            return;
+        }
         /* else if (index == 3) old ask about section
         {
             Debug.Log(index);
@@ -322,13 +329,7 @@ public class NpcInteract : MonoBehaviour
         }
         */
 
-        else if (index == -1) // out of list bounds -> exit interaction
-        {
-            _player.setPlayerState(PlayerController.playerState.isIdle);
-            _wheel.CloseWheel(-1);
-            Debug.Log(index);
-            return;
-        }
+
     }
 
     private bool CanSeePlayer()

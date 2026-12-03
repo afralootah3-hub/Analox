@@ -198,7 +198,7 @@ public class GameController : MonoBehaviour, IDataHandler
         if(scene.name == MainHouse)
         {
             if (!firstEntry) PillManager.instance.beginDialogLine(IntroNode);
-            PlayerController.instance.fixedCamera = true;
+           // PlayerController.instance.fixedCamera = true;
             Debug.Log(PlayerController.instance.fixedCamera);
 
             if (_hasSavedPosition)
@@ -235,7 +235,7 @@ public class GameController : MonoBehaviour, IDataHandler
             _playerCC.transform.position = position;
         }
 
-        agent.ResetPath();
+       // agent.ResetPath();
 
         //snap to nearest navmesh point 
 
@@ -295,26 +295,7 @@ public class GameController : MonoBehaviour, IDataHandler
 
         data.scannedItems.Clear();
 
-        /* attempt 1
-        if (memStorage == null) return;
-
-        if (data.yarnVars == null) data.yarnVars = new List<YarnVars>();
-        data.yarnVars.Clear();
-
-        Dictionary<string, float> floatVars;
-        Dictionary<string, string> stringVars;
-        Dictionary<string, bool> boolVars;
-
-        (floatVars, stringVars, boolVars) = memStorage.GetAllVariables();
-        DialogueRunner run = new DialogueRunner;
-        
-        foreach(KeyValuePair<string, float> floatpair in floatVars)
-        {
-            YarnVars entry = new YarnVars();
-            entry.name = floatpair.Key;
-            entry.type = "float";
-        }
-        */
+       
 
         foreach(ItemData item in allItems)
         {
