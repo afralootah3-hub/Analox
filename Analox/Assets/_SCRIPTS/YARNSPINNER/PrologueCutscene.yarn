@@ -1,0 +1,26 @@
+﻿title: PrologueIntro
+---
+???: ...
+<<wait 1.5>>
+<<ShowLennox Neutral>>
+<<ShowSprite Pharmacist Neutral>>
+PHARMACIST: Kutaa.. [whisper] hello [/whisper] sir…can I help you?
+???: Isn’t that your job?
+PHARMACIST: Well… It is…  but I need your name to do said job.
+<<wait 0.5>>
+PHARMACIST: Lysander… [pause=500/] so that's what you look like.
+LENNOX: Couldn’t look like anything else if I tried.
+PHARMACIST: You were the one that solved the case regarding the cyborg dogs, back in 2043, no? You were amazing.
+    -> It was nothing, so long as it helped.
+        LENNOX:  It was nothing, so long as it helped.
+        <<jump pNode2>>
+    -> Do you mind if we return to buisness?
+        LENNOX: Do you mind if we return to buisness?
+        <<jump pNode2>>
+===
+title: pNode2
+---
+<<wait 0.5>>
+PHARMACIST: Mx.Lysander, are you aware that you could’ve retrieved this pickup at a contactless booth?
+LENNOX: I’m aware. I was… advised to retrieve it this way.
+===

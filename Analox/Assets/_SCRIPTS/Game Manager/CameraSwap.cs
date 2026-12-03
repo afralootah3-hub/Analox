@@ -11,13 +11,14 @@ public class CameraSwap : MonoBehaviour
     public Transform mainholdpoint;
     public Transform swapHoldpoint;
 
+    
     //
 
     public CinemachineCamera mainCM_Cam;
     public CinemachineCamera swapCM_Cam;
 
     public bool mainHouseCam;
-
+    public bool fixedCam;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -38,6 +39,11 @@ public class CameraSwap : MonoBehaviour
                 _ui.holdpoint = swapHoldpoint;
 
             }
+        }
+
+        if (fixedCam)
+        {
+            PlayerController.instance.fixedCamera = true;
         }
 
         if (mainHouseCam)
@@ -62,6 +68,7 @@ public class CameraSwap : MonoBehaviour
             playercc._cameraHolder = mainCamHolder.transform;
             _ui.holdpoint = mainholdpoint;
 
+            if (fixedCam) PlayerController.instance.fixedCamera = false;
             
         }
     }

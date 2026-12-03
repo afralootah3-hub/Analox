@@ -178,7 +178,7 @@ public class NpcInteract : MonoBehaviour
         if (canInteract)
         {
             Debug.Log("ran first");
-            if(_wheel.isOpen == false)
+            if(_wheel.isOpen == false && Time.frameCount != _wheel.closedFrame)
             {
                 Debug.Log("ran second");
                 if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -282,37 +282,28 @@ public class NpcInteract : MonoBehaviour
     private void OnWheelChoice(int index)
     {
         
-
-        //if(index == 0) // leave 
-        //{
-        //    Debug.Log(index);
-        //    //_ui.OnScannedNPC(dialogdata.storyData);
-        //    _player.setPlayerState(PlayerController.playerState.isIdle);
-        //    _wheel.CloseWheel(-1);
-        //   // canInteract = false;
-        //    return;
-
-            
-        //}
-        if (index == 0) //speak
+        if (index == 1) //speak
         {
             StartDialogue();
             _ui.isInspectingNPC = false;
         }
-        else if(index == 1) // info
+        else if(index == 2) // info
         {
             Debug.Log(index);
             _ui.OnViewNPCInfo(dialogdata.storyData);
-            //beginDialogLine(ReportInfoNode); //change to startday1
             return;
         }
-        else if (index == -1) // out of list bounds -> exit interaction
+        else // out of list bounds or is 0 -> exit interaction
         {
             _player.setPlayerState(PlayerController.playerState.isIdle);
+            
             _wheel.CloseWheel(-1);
             Debug.Log(index);
             return;
         }
+
+        _ui.isInspectingNPC = false;
+
         /* else if (index == 3) old ask about section
         {
             Debug.Log(index);
@@ -426,10 +417,20 @@ public class NpcInteract : MonoBehaviour
             if (GameController.instance.enterC.enteredBedroom) return true;
             else return false;
         }
+        else if(roomName == "Office")
+        {
+            if (GameController.instance.enterC.enteredOffice) return true;
+            else return false;
+
+        }
+        else if(roomName == "DiningRoom")
+        {
+            if (GameController.instance.enterC.enteredDiningRoom) return true;
+            else return false;
+        }
         else
         {
             return false;
-
         }
     }
     #endregion

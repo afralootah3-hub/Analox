@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -61,12 +62,20 @@ public class MenusManager : MonoBehaviour, IDataHandler
     private bool _sideBarIsOpen;
     [SerializeField] private List<ItemData> itemDatas;
     [SerializeField] private List<npcData> npcDatas;
-   
+
+    [SerializeField] private CharacterPortraits[] characterPortraits;
+    [SerializeField] private Image _charPortraitIMG;
+    [SerializeField] private Image _lennoxPortraitIMG;
+    private Dictionary<string, CharacterPortraits> _lookupPortrait;
+
+    private const string LennoxName = "Lennox";
+
 
     // these are STORING the data recieved form ui manager and should not be assigned in inspector
-    public List<ItemData> allClueItems;
-    public List<npcData> allNpcData;
-    public List<CorkboardItem> allCorkItems;
+    [Header("LEAVE EMPTY!!!")]
+   [HideInInspector] public List<ItemData> allClueItems;
+   [HideInInspector] public List<npcData> allNpcData;
+  [HideInInspector] public List<CorkboardItem> allCorkItems;
 
     private void Awake()
     {
@@ -82,10 +91,64 @@ public class MenusManager : MonoBehaviour, IDataHandler
         else
         {
             instance = this;
+            _lookupPortrait = new Dictionary<string, CharacterPortraits>();
+            foreach (var c in characterPortraits) _lookupPortrait[c.characterName] = c;
+            
             DontDestroyOnLoad(this);
         }
+
+
+
     }
 
+    private void SetPortrait(Image slot, string character, string expression)
+    {
+        if (slot == null) Debug.LogWarning("PORTRAIT IMG SLOT MISSING");
+
+        if(!_lookupPortrait.TryGetValue(character, out CharacterPortraits portraits))
+        {
+            Debug.LogWarning("NO CHARACTER PORTRAITS FOR : " + character);
+            return;
+        }
+
+        Sprite sprite = portraits.GetSprite(expression);
+        if (sprite == null) Debug.LogWarning(character + "has no sprites!!! ERROR");
+
+        slot.sprite = sprite;
+        slot.enabled = true;
+
+    }
+    // <<ShowSprite Name Happy>>
+    [YarnCommand("ShowSprite")]
+    public static void ShowSprite(string character, string expression ="")
+    {
+        if (instance == null) return;
+        instance.SetPortrait(instance._charPortraitIMG, character, expression);
+    }
+
+    [YarnCommand("ShowLennox")]
+    public static void ShowLennox(string expression = "")
+    {
+        if (instance == null) return;
+        instance.SetPortrait(instance._lennoxPortraitIMG, LennoxName, expression);
+    }
+
+    [YarnCommand("HideSprite")]
+    public static void HideSprite()
+    {
+        if(instance != null && instance._charPortraitIMG != null)
+        {
+            instance._charPortraitIMG.enabled = false;
+        }
+    }
+    [YarnCommand("HideLennox")]
+    public static void HideLennox()
+    {
+        if (instance != null && instance._lennoxPortraitIMG != null)
+        {
+            instance._lennoxPortraitIMG.enabled = false;
+        }
+    }
 
     /// <summary>
     /// disable the raycasts of all corkboard items when drawing
@@ -325,6 +388,9 @@ public class MenusManager : MonoBehaviour, IDataHandler
 
 
     }
+
+   
+
 
     public void StartNotifRoutine()
     {

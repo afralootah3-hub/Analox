@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
@@ -5,6 +6,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using static UnityEngine.Analytics.IAnalytic;
 
 
 public class CorkboardItem : MonoBehaviour , IBeginDragHandler, IDragHandler, IEndDragHandler,
@@ -14,10 +16,6 @@ public class CorkboardItem : MonoBehaviour , IBeginDragHandler, IDragHandler, IE
     public ItemData itemData;
     public npcData npcdata;
 
-    public TextMeshProUGUI clueTitle;
-
-    // accessed through parent or child?
-    public TextMeshProUGUI clueDesc;
   
 
     
@@ -29,12 +27,13 @@ public class CorkboardItem : MonoBehaviour , IBeginDragHandler, IDragHandler, IE
     public Transform lastPos;
     private Canvas _canvas;
 
+    [SerializeField] private bool _defaultClue;
+    // if its a clue thats spawned and needs components attached or is one there by default :)
 
-   
 
+    
 
-    //
-
+    
 
     public void InitalizeObjectClue(ItemData IData)
     {
@@ -75,9 +74,10 @@ public class CorkboardItem : MonoBehaviour , IBeginDragHandler, IDragHandler, IE
 
         //clueDescStr = NData.basicDesc;
         //clueScanStr = NData.scanDesc;
-
+        
         RawImage _img = this.AddComponent<RawImage>();
         _img.texture = NData.imageTexture;
+        
         _rect = GetComponent<RectTransform>();
         _boardRect = MenusManager.instance.corkBoardHolder.GetComponent<RectTransform>();
         _canvas = GetComponentInParent<Canvas>();
