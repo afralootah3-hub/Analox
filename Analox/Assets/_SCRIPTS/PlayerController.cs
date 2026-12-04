@@ -56,6 +56,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
     private UiManager _ui;
 
     private LayerMask groundLayerMask;
+
     private LayerMask objectsLayerMask;
 
     private LayerMask loadDoorLayerMask;
@@ -168,6 +169,8 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     private void AnimateSprite()
     {
+        if (agent == null || !agent.enabled) return;
+
         Camera cam = Camera.main;
         if (cam == null) return;
 
@@ -291,7 +294,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     // a bool for blocking input (shortens if statements and helps with readabilty)
     // THIS IS AUTOMATICALLY SET BY STATE MACHINE AND DOES NOT GET EDITED BY OTHER SCRIPTS
-    public bool _InputBlocked => currentState == playerState.isDisabled;
+    public bool _InputBlocked => currentState == playerState.isDisabled || (PillManager.instance != null && PillManager.instance._qteActive);
 
 
     // handles movement AND checks if we click on an object and are WITHIN RANGE
@@ -302,7 +305,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
         //  the actual logic where stuff happens when u click on it is handled in UI MANAGER  //
         // PlayerCC fires raycast and UI manager runs the logic //
         Debug.Log("CLICK PERFORMED");
-        if (currentState == playerState.isDisabled) return;
+        if (_InputBlocked) return;
 
         if (_pActiveCam == null) _pActiveCam = Camera.main;
 
@@ -375,6 +378,22 @@ public class PlayerController : MonoBehaviour, IDataHandler
             Debug.Log("HIT NOTHING");
         }
         
+        if(Physics.Raycast(ray, out RaycastHit npcHit, Mathf.Infinity,
+            objectsLayerMask, QueryTriggerInteraction.Collide)
+            && npcHit.collider.CompareTag("iObj") 
+            && npcHit.collider.GetComponentInParent<NpcInteract>() != null)
+        {
+            Vector3 npcPos = npcHit.collider.transform.position;
+
+            //if unwalkable snap to nearest point
+            if(NavMesh.SamplePosition(npcPos, out NavMeshHit navhit, 10f, NavMesh.AllAreas))
+            {
+                agent.SetDestination(navhit.position);
+                _ui.ShowCursorPrompt(navhit.position);
+            }
+            return; //dont fall through to ground raycast
+
+        }
 
 
         /* turning off clicking on doors, now changing it to a button press

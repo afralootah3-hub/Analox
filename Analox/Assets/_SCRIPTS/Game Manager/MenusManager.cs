@@ -100,6 +100,7 @@ public class MenusManager : MonoBehaviour, IDataHandler
 
 
     }
+    public bool IsCorkOpen => _corkMenuOpen;
 
     private void SetPortrait(Image slot, string character, string expression)
     {
@@ -202,7 +203,7 @@ public class MenusManager : MonoBehaviour, IDataHandler
     {
         if (Keyboard.current.tabKey.wasPressedThisFrame)
         {
-            if (!_corkMenuOpen && PlayerController.instance.currentState == PlayerController.playerState.isDisabled)
+            if (!_corkMenuOpen && PlayerController.instance._InputBlocked)
             {
                 //if menu isn't open but we're trying to open don't
                 Debug.LogWarning("ATTEMPTING TO OPEN WHILE PLAYER IS DISABLED");
@@ -423,7 +424,8 @@ public class MenusManager : MonoBehaviour, IDataHandler
     {
         notifCanvasGrp.alpha = 1;
         float elapsed = 0f;
-        float duration = notificationDuration;
+        float duration = 5;
+        yield return new WaitForSeconds(notificationDuration);
         while(elapsed < duration)
         {
             elapsed += Time.deltaTime;
