@@ -23,6 +23,7 @@ public class UiManager : MonoBehaviour
     #region VARIABLES
     private int _npcOpenFrame = -1;
 
+
     [Header("UI ELEMENTS")]
     [Space(20)]
     [Header("INTERACTION PROMPT")]
@@ -115,6 +116,8 @@ public class UiManager : MonoBehaviour
 
     private void Awake()
     {
+       
+
         SetPanel(false); //setter
         itemName.text = "";
         itemDesc.text = "";
@@ -147,6 +150,15 @@ public class UiManager : MonoBehaviour
          _cursorRoutine = StartCoroutine(fadeCursor());
         // play routine
         
+    }
+
+
+    private void SetLayerForObj(GameObject obj, int layer)
+    {
+        foreach(Transform t in obj.GetComponentsInChildren<Transform>(true))
+        {
+            t.gameObject.layer = layer;
+        }
     }
 
     private IEnumerator fadeCursor()
@@ -285,6 +297,7 @@ public class UiManager : MonoBehaviour
     #region object inspection stuff
     public void EnterInspect(GameObject targetOBJ)
     {
+
         camSpaceCanvas.worldCamera = Camera.main;
         camSpaceCanvas.planeDistance = holdpoint.localPosition.z + 0.5f;
 
@@ -309,6 +322,8 @@ public class UiManager : MonoBehaviour
         InteractableObj itemContainer = targetOBJ.GetComponent<InteractableObj>(); //fetch itemdata
         _itemDataCache = itemContainer.itemdata;
         _inspectObjRend = itemContainer.itemRenderer; // cache renderer to disable casting shadows on the ground
+
+        SetLayerForObj(targetOBJ, LayerMask.NameToLayer("Inspect"));
 
         _inspectObjRend.shadowCastingMode = ShadowCastingMode.Off; // turn off cast shadows to not cast shadows on the ground 
         _inspectObjRend.receiveShadows = false; //also recieving shadows 
@@ -508,9 +523,10 @@ public class UiManager : MonoBehaviour
     //this will probably get swapped to a button they can press?
     public void ExitInspect()
     {
+        
         if (!_isInspecting) return;
         //holdLight.SetActive(false);
-
+        SetLayerForObj(_inspectedObj.gameObject, LayerMask.NameToLayer("iObject"));
         PillManager.instance.pillButton.SetActive(true);
         itemName.text = "";
         itemDesc.text = "";
