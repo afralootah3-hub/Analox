@@ -11,7 +11,7 @@ public class CameraSwap : MonoBehaviour
     public Transform mainholdpoint;
     public Transform swapHoldpoint;
 
-    
+  
     //
 
     public CinemachineCamera mainCM_Cam;
@@ -19,17 +19,38 @@ public class CameraSwap : MonoBehaviour
 
     public bool mainHouseCam;
     public bool fixedCam;
+    public bool followCam;
+
+    // if camera is saved don't fire ontrigger exit
+    public bool saveCamera;
+
+    private void Start()
+    {
+        if (saveCamera) 
+        { 
+
+            swapCM_Cam.Priority = 5; 
+            saveCamera = false; 
+        }
+    }
+
+    
 
     private void OnTriggerEnter(Collider other)
     {
+        
+      
         if (playercc == null) playercc = FindFirstObjectByType<PlayerController>();
-
+        
         if (!mainHouseCam) //if investigation room camsawp
         {
             if (mainholdpoint == null) mainholdpoint = GameObject.FindGameObjectWithTag("mainHoldPoint").GetComponent<Transform>();
             if (_ui == null) _ui = FindFirstObjectByType<UiManager>();
             if (other.CompareTag("Player"))
             {
+
+
+
                 //activeCam.enabled = false;
                 //swapCam.enabled = true;
                 //playercc._pActiveCam = swapCam;
@@ -51,12 +72,24 @@ public class CameraSwap : MonoBehaviour
             if (other.CompareTag("Player"))
             {
                 swapCM_Cam.Priority = 2;
+                if (followCam)
+                {
+                    swapCM_Cam.Follow = other.transform;
+                }
             }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
+        //if we're exiting scene don't fire this.
+
+        if (saveCamera)
+        {
+            swapCM_Cam.Priority = 5;
+            return;
+            
+        }
         if (other.CompareTag("Player"))
         {
             //activeCam.enabled = true;
@@ -64,7 +97,7 @@ public class CameraSwap : MonoBehaviour
             //playercc._pActiveCam = activeCam;
             swapCM_Cam.Priority = -1;
             if (mainHouseCam) return;
-
+            swapCM_Cam.Follow = null;
             playercc._cameraHolder = mainCamHolder.transform;
             _ui.holdpoint = mainholdpoint;
 

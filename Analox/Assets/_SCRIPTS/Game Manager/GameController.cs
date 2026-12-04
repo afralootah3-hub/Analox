@@ -29,11 +29,13 @@ public class GameController : MonoBehaviour, IDataHandler
 
     public string IntroNode;
     public bool firstEntry;
+    public bool isEnteringScene;
 
     public enteredCheck enterC;
     public npcData victimNPCDATA;
     public dayState currentDay;
 
+    [Header("Default spawn for MAINHOUSE upon first entry")]
     public Vector3 spawnPlayerPos; //where we load the player on sceneload
     public Vector3 lastPlayerSpawn; // for when entering main house, so we leave from the room we came into
 
@@ -49,7 +51,6 @@ public class GameController : MonoBehaviour, IDataHandler
 
     public string MainHouse, Prologue, Apartment, Bedroom, Office, DiningRoom, MainMenu, Credits;
 
-    public List<Collider> lockedDoors;
 
     [Header("FOR SAVING DATA \n DRAG IN EVERY SINGLE CLUE ITEM THAT EXISTS \n OTHERWISE IT WONT GET SAVED")]
     public List<ItemData> allItems;
@@ -144,15 +145,7 @@ public class GameController : MonoBehaviour, IDataHandler
     }
 
 
-    public void DisableDoors()
-    {
-        if (lockedDoors == null) return;
-        foreach(Collider door in lockedDoors)
-        {
-            door.enabled = false;
-        }
-    }
-
+  
     private void OnEnable()
     {
         if(instance == this)
@@ -171,6 +164,9 @@ public class GameController : MonoBehaviour, IDataHandler
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        //if (TryGetPlayerCC()) _playerCC.GetComponent<NavMeshAgent>().enabled = true;
+
+
         if(scene.name == Prologue)
         {
             PillManager.instance.beginDialogLine(PrologueCutscene);
@@ -191,7 +187,6 @@ public class GameController : MonoBehaviour, IDataHandler
 
         _loadRoomCache = FindFirstObjectByType<LoadRoom>();
         //InsantiateCameraSetup();
-        DisableDoors();
 
 
         PillManager.instance.SetSanity(0); //refreshes the visual effect
@@ -215,6 +210,10 @@ public class GameController : MonoBehaviour, IDataHandler
                 MovePlayerTo(lastPlayerSpawn);
                 return;
             }
+
+            MovePlayerTo(spawnPlayerPos);
+            return;
+
         }
         else
         {
@@ -238,25 +237,23 @@ public class GameController : MonoBehaviour, IDataHandler
 
 
         NavMeshAgent agent = _playerCC.GetComponent<NavMeshAgent>();
+        agent.enabled = false;
 
-        if(agent == null)
+        if(NavMesh.SamplePosition(position, out NavMeshHit hit, 50f, NavMesh.AllAreas))
         {
-            _playerCC.transform.position = position;
-        }
-
-       // agent.ResetPath();
-
-        //snap to nearest navmesh point 
-
-        if(NavMesh.SamplePosition(position, out NavMeshHit navhit, 2f, NavMesh.AllAreas))
-        {
-            agent.Warp(navhit.position);
+            _playerCC.transform.position = hit.position;
+            position = hit.position;
         }
         else
         {
-            Debug.LogWarning(("SPAWN POSITION NOT SET NEAR NAVMESH") + position);
-            agent.Warp(position);
+            _playerCC.transform.position = position;
+            Debug.LogWarning("NO NAVMESH NEAR SPAWN " + position);
         }
+
+        _playerCC.transform.position = position;
+        agent.enabled = true;
+
+       
     }
 
 
@@ -280,15 +277,15 @@ public class GameController : MonoBehaviour, IDataHandler
 
         if(SceneManager.GetActiveScene().name == MainHouse)
         {
-            if (TryGetPlayerCC())
-            {
-
-                //lastPlayerSpawn = _playerCC.transform.position;
-                lastPlayerSpawn = new Vector3(630.96f, 289.9f, 54.62f);
-                _hasSavedPosition = true;
-
-            }
+            lastPlayerSpawn = _playerCC.transform.position;
+            _hasSavedPosition = true;
         }
+
+      
+        NavMeshAgent agent = _playerCC.GetComponent<NavMeshAgent>();
+        //agent.ResetPath();
+        agent.enabled = false;
+
 
         SceneManager.LoadScene(sceneToLoad);
     }

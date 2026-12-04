@@ -169,6 +169,8 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     private void AnimateSprite()
     {
+        if (agent == null || !agent.enabled) return;
+
         Camera cam = Camera.main;
         if (cam == null) return;
 

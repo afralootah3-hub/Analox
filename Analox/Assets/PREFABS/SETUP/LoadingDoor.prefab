@@ -438,6 +438,7 @@ Transform:
   m_Children:
   - {fileID: 2420627166174568657}
   - {fileID: 1328384431591599804}
+  - {fileID: 8645861945376224146}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &2832678244659044990
@@ -459,7 +460,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 5.25
+  m_Radius: 2.77
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &3539394573878452916
 MonoBehaviour:
@@ -473,10 +474,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f757b95cb30ac64ea4ca9650fd21f04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  loadTo: RefHouse
+  loadTo: MAINHOUSE
   spawnPoint: {fileID: 1328384431591599804}
-  roomSpawn: {fileID: 1328384431591599804}
+  returnSpawn: {fileID: 0}
   doorChoiceHolder: {fileID: 0}
+  leaveButton: {fileID: 0}
+  stayButton: {fileID: 0}
+  _lockDoor: 0
 --- !u!65 &3381312160903667580
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -498,3 +502,34 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.49922, y: 6.0215764, z: 1.5143824}
   m_Center: {x: -0.043593407, y: -0.097663164, z: 0.25719118}
+--- !u!1 &8950669896157631696
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8645861945376224146}
+  m_Layer: 10
+  m_Name: returnloc
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8645861945376224146
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8950669896157631696}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -2.19, z: -2.98}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8283960227755477147}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
