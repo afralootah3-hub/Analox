@@ -304,7 +304,7 @@ public class UiManager : MonoBehaviour
         HidePrompt();
         if (_isInspecting) return;
 
-        PillManager.instance.pillButton.SetActive(false);
+        PillManager.instance.uiToHide.SetActive(false);
 
         _isInspecting = true;
         //holdLight.SetActive(true);
@@ -527,7 +527,7 @@ public class UiManager : MonoBehaviour
         if (!_isInspecting) return;
         //holdLight.SetActive(false);
         SetLayerForObj(_inspectedObj.gameObject, LayerMask.NameToLayer("iObject"));
-        PillManager.instance.pillButton.SetActive(true);
+        PillManager.instance.uiToHide.SetActive(true);
         itemName.text = "";
         itemDesc.text = "";
         scanDesc.text = "";

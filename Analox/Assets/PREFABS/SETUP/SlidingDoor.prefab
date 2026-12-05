@@ -265,8 +265,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3189851800428405272}
-  - component: {fileID: 4831944821574354126}
-  - component: {fileID: 7024997902736706634}
   m_Layer: 7
   m_Name: DoorPivot (1)
   m_TagString: doorCheck
@@ -290,42 +288,6 @@ Transform:
   - {fileID: 6792072624380986254}
   m_Father: {fileID: 4766949555990768673}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
---- !u!135 &4831944821574354126
-SphereCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5497397874903820238}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 3.08
-  m_Center: {x: -0.98, y: 0, z: 0}
---- !u!114 &7024997902736706634
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5497397874903820238}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5da2a9207d62cc34d8247e6df48aae15, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SlidingDoor
-  _closedPos: {fileID: 7975079730182323474}
-  _openPos: {fileID: 1919264806093348999}
-  _duration: 2
 --- !u!1 &6430976929130432445
 GameObject:
   m_ObjectHideFlags: 0
@@ -335,6 +297,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4766949555990768673}
+  - component: {fileID: 488382441725206815}
+  - component: {fileID: 506003100658621922}
   m_Layer: 0
   m_Name: SlidingDoor
   m_TagString: Untagged
@@ -360,6 +324,43 @@ Transform:
   - {fileID: 3189851800428405272}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &488382441725206815
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6430976929130432445}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6.0789485, y: 4.6258593, z: 5.874372}
+  m_Center: {x: -1.7954217, y: -0.25103062, z: -1.573847}
+--- !u!114 &506003100658621922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6430976929130432445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5da2a9207d62cc34d8247e6df48aae15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlidingDoor
+  _closedPos: {fileID: 7975079730182323474}
+  _openPos: {fileID: 1919264806093348999}
+  _duration: 0.24
+  _doorTransform: {fileID: 3189851800428405272}
 --- !u!1 &7738412070860912977
 GameObject:
   m_ObjectHideFlags: 0

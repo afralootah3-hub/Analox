@@ -3,9 +3,11 @@ using UnityEngine;
 
 public class SlidingDoor : MonoBehaviour
 {
+
     [SerializeField] private Transform _closedPos;
     [SerializeField] private Transform _openPos;
     [SerializeField] private float _duration;
+    [SerializeField] private Transform _doorTransform;
     private Coroutine _slideDoor;
     private bool _doorIsOpen;
     private bool _isOpening;
@@ -41,7 +43,7 @@ public class SlidingDoor : MonoBehaviour
     private IEnumerator SlideDoor(Vector3 destination)
     {
         
-        Vector3 startPos = this.transform.position;
+        Vector3 startPos = _doorTransform.transform.position;
         float elapsed = 0;
         
         _isOpening = true;
@@ -52,12 +54,12 @@ public class SlidingDoor : MonoBehaviour
             float easeT = Mathf.SmoothStep(0f, 1f, t);
             // interpolate
 
-            this.transform.position = Vector3.Lerp(startPos, destination, easeT);
+            _doorTransform.transform.position = Vector3.Lerp(startPos, destination, easeT);
             yield return null;
         }
 
         // snap 
-        this.transform.position = destination;
+        _doorTransform.transform.position = destination;
         _slideDoor = null;
         _isOpening = false;
 

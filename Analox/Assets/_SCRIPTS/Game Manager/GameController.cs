@@ -10,8 +10,10 @@ using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using Yarn.Unity;
 using System.IO;
+using System.Collections;
+using System.Security;
 
-public enum dayState { day1, day2, day3, gameEnd}
+public enum dayState { prologue ,day1, day2, day3, gameEnd}
 public class GameController : MonoBehaviour, IDataHandler
 {
     public static GameController instance { get; set; }
@@ -24,8 +26,21 @@ public class GameController : MonoBehaviour, IDataHandler
         public bool enteredOffice;
         public bool enteredDiningRoom;
     }
+
+    [Serializable]
+    public struct transitions
+    {
+        public string cutScene;
+        public string nodePrefix;
+    }
+
+    public transitions transition;
+
     [SerializeField] private DialogueRunner dialogRunner;
     [SerializeField] private InMemoryVariableStorage storage;
+    [SerializeField] private CanvasGroup _fadeTransitionGroup;
+    [SerializeField] private float _fadeTransitionDuration;
+    private bool _isTransitioningFade;
 
     public string IntroNode;
     public bool firstEntry;
@@ -47,6 +62,9 @@ public class GameController : MonoBehaviour, IDataHandler
     [SerializeField] private LoadRoom _loadRoomCache;
     [SerializeField] private string PrologueCutscene;
 
+    public bool roomsLocked;
+    public void LockRooms() => roomsLocked = true;
+    public void UnlockRooms() => roomsLocked = false;
 
 
     public string MainHouse, Prologue, Apartment, Bedroom, Office, DiningRoom, MainMenu, Credits;
@@ -60,38 +78,12 @@ public class GameController : MonoBehaviour, IDataHandler
         //if (!TryGetPlayerCC()) return;
         if(_playerCC == null) _playerCC = PlayerController.instance;
 
-        //if (GameObject.FindGameObjectWithTag("camHolder") == null)
-        //{
-        //    Debug.Log("SPAWNED CAM");
-        //    _playerCC._pActiveCam = null;
-        //    Instantiate(cameraPrefab, new Vector3(0f, 0f, 0f), Quaternion.identity);
-        //    _playerCC.ReloadPlayerVariables();
-        //}
-        //else
-        //{
-        //    Debug.Log("CAM PREFAB ALREADY EXISTS");
-        //}
 
         if (_loadRoomCache == null)
         {
             _loadRoomCache = FindFirstObjectByType<LoadRoom>();
         }
 
-        //if (Keyboard.current.iKey.wasPressedThisFrame)
-        //{
-           
-
-
-        //    Debug.Log("load room cache is " + _loadRoomCache
-        //            + "\n loadroom spawn position is : " + _loadRoomCache.spawnPoint.position);
-           
-
-            
-        //    _playerCC.transform.position = _loadRoomCache.spawnPoint.position;
-
-        //    //_playerCC.transform.position = lastPlayerSpawn;
-            
-        //}
     }
 
     private bool TryGetPlayerCC()
@@ -162,16 +154,92 @@ public class GameController : MonoBehaviour, IDataHandler
         }
     }
 
+    private IEnumerator FadeAndLoad(string sceneToLoad)
+    {
+        _isTransitioningFade = true;
+        // only save pos if leaving main house
+
+        if (SceneManager.GetActiveScene().name == MainHouse)
+        {
+            lastPlayerSpawn = _playerCC.transform.position;
+            _hasSavedPosition = true;
+        }
+        //fade to black
+        for(float t = 0; t < _fadeTransitionDuration; t+= Time.unscaledDeltaTime)
+        {
+            _fadeTransitionGroup.alpha = t / _fadeTransitionDuration;
+            yield return null;
+        }
+
+        _fadeTransitionGroup.alpha = 1;
+
+        NavMeshAgent agent = _playerCC.GetComponent<NavMeshAgent>();
+        agent.enabled = false;
+
+        yield return SceneManager.LoadSceneAsync(sceneToLoad);
+        yield return null;
+
+        //fade back in 
+        for (float t = 0; t < _fadeTransitionDuration; t += Time.unscaledDeltaTime)
+        {
+            _fadeTransitionGroup.alpha = 1f - t / _fadeTransitionDuration;
+            yield return null;
+        }
+
+        _fadeTransitionGroup.alpha = 0;
+        _isTransitioningFade = false;
+
+
+
+    }
+
+    [YarnCommand("EndDay")]
+    public void EndDay()
+    {
+        //transition to next day 
+        switch (currentDay)
+        {
+            case dayState.prologue:
+                currentDay = dayState.day1;
+                break;
+            case dayState.day1:
+                currentDay = dayState.day2;
+                break;
+            case dayState.day2:
+                currentDay = dayState.day3;
+                break;
+            case dayState.day3:
+                currentDay = dayState.gameEnd;
+                break;
+        }
+
+        setDay(currentDay);
+        
+    }
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         //if (TryGetPlayerCC()) _playerCC.GetComponent<NavMeshAgent>().enabled = true;
+        Debug.Log(transition.nodePrefix + currentDay.ToString());
 
-
-        if(scene.name == Prologue)
+        if (scene.name == Prologue)
         {
+            PillManager.instance.ToggleUI(false);
             PillManager.instance.beginDialogLine(PrologueCutscene);
             PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
+            return;
         }
+
+        if(scene.name ==  transition.cutScene)
+        {
+            // depending on what day it is invoke method ?
+            PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
+
+            PillManager.instance.beginDialogLine(transition.nodePrefix + currentDay.ToString());
+            return;
+        }
+
+       
+
 
 
         if (scene.name == MainMenu) return;
@@ -182,6 +250,9 @@ public class GameController : MonoBehaviour, IDataHandler
         if (scene.name == Bedroom) enterC.enteredBedroom = true;
         if (scene.name == Office) enterC.enteredOffice = true;
         if (scene.name == DiningRoom) enterC.enteredDiningRoom = true;
+
+        if (scene.name == Bedroom || scene.name == Office ||
+            scene.name == DiningRoom) roomsLocked = true;
 
         if (scene.name != MainHouse) firstEntry = true; //we've already seen intro dialog
 
@@ -202,9 +273,9 @@ public class GameController : MonoBehaviour, IDataHandler
         {
             if (!firstEntry) PillManager.instance.beginDialogLine(IntroNode);
             if (!firstEntry) MenusManager.instance.AddNpcClueFromData(victimNPCDATA);
-           // PlayerController.instance.fixedCamera = true;
+           PlayerController.instance.fixedCamera = true;
             Debug.Log(PlayerController.instance.fixedCamera);
-
+            PlayerController.instance.setPlayerInput(false);
             if (_hasSavedPosition)
             {
                 MovePlayerTo(lastPlayerSpawn);
@@ -256,38 +327,24 @@ public class GameController : MonoBehaviour, IDataHandler
        
     }
 
-
-    //we will toggle true/false in the event system to call whetehr we want to move or not
-
     public void setDay(dayState day)
     {
         currentDay = day;
-
+        UnlockRooms();
+        OnSceneLoad(MainHouse);
         //this is used to set which day dialog the npc does :D
-
-
 
     }
 
     public void OnSceneLoad(string sceneToLoad)
     {
-          if (sceneToLoad == "") Debug.LogWarning("DOOR IS MISSING STRING IN INSPECTOR \n CANNOT LOAD SCENE");
-    
-        // only save pos if leaving main house
+        Debug.Log("ATTEMPTING TO LOAD TO : " + sceneToLoad);
+        if (sceneToLoad == "") Debug.LogWarning("DOOR IS MISSING STRING IN INSPECTOR \n CANNOT LOAD SCENE");
+        if (string.IsNullOrEmpty(sceneToLoad) || _isTransitioningFade) return;
 
-        if(SceneManager.GetActiveScene().name == MainHouse)
-        {
-            lastPlayerSpawn = _playerCC.transform.position;
-            _hasSavedPosition = true;
-        }
+        StartCoroutine(FadeAndLoad(sceneToLoad));
 
-      
-        NavMeshAgent agent = _playerCC.GetComponent<NavMeshAgent>();
-        //agent.ResetPath();
-        agent.enabled = false;
-
-
-        SceneManager.LoadScene(sceneToLoad);
+        
     }
 
     public void SaveData(ref GameData data)
@@ -296,7 +353,8 @@ public class GameController : MonoBehaviour, IDataHandler
 
         if (saved == false) Debug.LogWarning("YS VARS FAILED TO SAVE");
 
-
+        data.enterC = enterC;
+        data.roomsLocked = roomsLocked;
         data.day = currentDay;
 
         data.scannedItems.Clear();
@@ -320,6 +378,23 @@ public class GameController : MonoBehaviour, IDataHandler
     }
     public void LoadData(GameData data)
     {
+        currentDay = data.day;
+        enterC = data.enterC;
+        roomsLocked = data.roomsLocked;
+
+
+        foreach (ItemData item in allItems)
+        {
+            if (data.scannedItems.Contains(item.ItemName))
+            {
+                item.wasScanned = true;
+            }
+            else
+            {
+                item.wasScanned = false;
+            }
+        }
+
         string fullPath = Path.Combine(Application.persistentDataPath, GetYarnFileName());
 
         if (File.Exists(fullPath) == false)
@@ -333,19 +408,7 @@ public class GameController : MonoBehaviour, IDataHandler
         if (loaded == false) Debug.LogWarning("YS FAIL TO LOAD");
 
 
-        currentDay = data.day;
 
-       foreach(ItemData item in allItems)
-        {
-            if (data.scannedItems.Contains(item.ItemName))
-            {
-                item.wasScanned = true;
-            }
-            else
-            {
-                item.wasScanned = false;
-            }
-        }
     }
 
     public void enablePlayerinput(bool on)

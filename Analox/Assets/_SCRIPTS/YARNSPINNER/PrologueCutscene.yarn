@@ -1,7 +1,6 @@
 ﻿title: PrologueIntro
 ---
 ???: ...
-<<wait 1.5>>
 <<ShowLennox Neutral>>
 <<ShowSprite Pharmacist Neutral>>
 PHARMACIST: Kutaa.. [whisper] hello [/whisper] sir…can I help you?
@@ -23,4 +22,7 @@ title: pNode2
 <<wait 0.5>>
 PHARMACIST: Mx.Lysander, are you aware that you could’ve retrieved this pickup at a contactless booth?
 LENNOX: I’m aware. I was… advised to retrieve it this way.
+<<HideSprite>>
+<<HideLennox>>
+<<EndDay GAMEMANAGER>>
 ===

@@ -81,7 +81,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
         //_pActiveCam = null;
         _pActiveCam = Camera.main;
         _cameraHolder = null;
-        currentState = playerState.isIdle;
+        //currentState = playerState.isIdle;
         _cameraHolder = GameObject.FindGameObjectWithTag("camHolder").GetComponent<Transform>();
       
 
@@ -227,11 +227,11 @@ public class PlayerController : MonoBehaviour, IDataHandler
     {
         playerActions.Enable();
         Debug.Log("LOADED SCENE " + scene.name);
-        setPlayerInput(false);
+        // setPlayerInput(false);
         _clickAction = playerActions.FindAction("Player/Click");
         _pointAction = playerActions.FindAction("Player/Point");
         _rotateCamAction = playerActions.FindAction("Player/RotateCam");
-        setPlayerState(playerState.isIdle);
+        //setPlayerState(playerState.isIdle);
     }
 
     private void OnDisable()

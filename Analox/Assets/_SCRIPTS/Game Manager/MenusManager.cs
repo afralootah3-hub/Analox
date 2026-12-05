@@ -83,6 +83,9 @@ public class MenusManager : MonoBehaviour, IDataHandler
         _sbClosedPos = _sBEndPos.anchoredPosition;
         //sideBarRECT.anchoredPosition = _sbClosedPos;
 
+        _charPortraitIMG.enabled = false;
+        _lennoxPortraitIMG.enabled = false;
+
         if (instance != null && instance != this)
         {
             Destroy(this.gameObject);
@@ -310,7 +313,7 @@ public class MenusManager : MonoBehaviour, IDataHandler
         drawingCam.enabled = true;
         _corkMenuOpen = true;
         _playercc.setPlayerState(PlayerController.playerState.isDisabled);
-        PillManager.instance.pillButton.SetActive(false);
+        PillManager.instance.uiToHide.SetActive(false);
          
 
         
@@ -319,7 +322,7 @@ public class MenusManager : MonoBehaviour, IDataHandler
 
     public void CloseCork()
     {
-        PillManager.instance.pillButton.SetActive(true);
+        PillManager.instance.uiToHide.SetActive(true);
         if (_playercc == null) _playercc = FindFirstObjectByType<PlayerController>();
         _playercc.setPlayerState(PlayerController.playerState.isIdle);
         _corkMenuOpen = false;
