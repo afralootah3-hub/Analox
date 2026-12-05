@@ -44,13 +44,14 @@ public class LoadRoom : MonoBehaviour
 
     private void Awake()
     {
-        InitalizeDoor();
-        //doorChoiceHolder.SetActive(false);
-        col = GetComponent<SphereCollider>();
+        
         
     }
     private void Start()
     {
+        InitalizeDoor();
+        //doorChoiceHolder.SetActive(false);
+        col = GetComponent<SphereCollider>();
         if (entered && _lockDoor) col.enabled = false;   
     }
 

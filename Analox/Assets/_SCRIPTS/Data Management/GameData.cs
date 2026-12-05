@@ -29,7 +29,7 @@ public class GameData
     {
         //this.yarnVars = new List<YarnVars>();
         this.playerPos = Vector3.zero;
-        this.day = dayState.day1;
+        this.day = dayState.prologue;
         this.sanity = 5;
         this.pills = 5;
         this.inventory = new List<string>();

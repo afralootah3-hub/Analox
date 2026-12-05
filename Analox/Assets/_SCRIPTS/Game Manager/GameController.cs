@@ -11,8 +11,9 @@ using UnityEngine.SceneManagement;
 using Yarn.Unity;
 using System.IO;
 using System.Collections;
+using System.Security;
 
-public enum dayState { day1, day2, day3, gameEnd}
+public enum dayState { prologue ,day1, day2, day3, gameEnd}
 public class GameController : MonoBehaviour, IDataHandler
 {
     public static GameController instance { get; set; }
@@ -25,6 +26,16 @@ public class GameController : MonoBehaviour, IDataHandler
         public bool enteredOffice;
         public bool enteredDiningRoom;
     }
+
+    [Serializable]
+    public struct transitions
+    {
+        public string cutScene;
+        public string nodePrefix;
+    }
+
+    public transitions transition;
+
     [SerializeField] private DialogueRunner dialogRunner;
     [SerializeField] private InMemoryVariableStorage storage;
     [SerializeField] private CanvasGroup _fadeTransitionGroup;
@@ -182,17 +193,53 @@ public class GameController : MonoBehaviour, IDataHandler
 
     }
 
+    [YarnCommand("EndDay")]
+    public void EndDay()
+    {
+        //transition to next day 
+        switch (currentDay)
+        {
+            case dayState.prologue:
+                currentDay = dayState.day1;
+                break;
+            case dayState.day1:
+                currentDay = dayState.day2;
+                break;
+            case dayState.day2:
+                currentDay = dayState.day3;
+                break;
+            case dayState.day3:
+                currentDay = dayState.gameEnd;
+                break;
+        }
 
+        setDay(currentDay);
+        
+    }
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         //if (TryGetPlayerCC()) _playerCC.GetComponent<NavMeshAgent>().enabled = true;
-     
+        Debug.Log(transition.nodePrefix + currentDay.ToString());
 
         if (scene.name == Prologue)
         {
+            PillManager.instance.ToggleUI(false);
             PillManager.instance.beginDialogLine(PrologueCutscene);
             PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
+            return;
         }
+
+        if(scene.name ==  transition.cutScene)
+        {
+            // depending on what day it is invoke method ?
+            PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
+
+            PillManager.instance.beginDialogLine(transition.nodePrefix + currentDay.ToString());
+            return;
+        }
+
+       
+
 
 
         if (scene.name == MainMenu) return;
@@ -226,9 +273,9 @@ public class GameController : MonoBehaviour, IDataHandler
         {
             if (!firstEntry) PillManager.instance.beginDialogLine(IntroNode);
             if (!firstEntry) MenusManager.instance.AddNpcClueFromData(victimNPCDATA);
-           // PlayerController.instance.fixedCamera = true;
+           PlayerController.instance.fixedCamera = true;
             Debug.Log(PlayerController.instance.fixedCamera);
-
+            PlayerController.instance.setPlayerInput(false);
             if (_hasSavedPosition)
             {
                 MovePlayerTo(lastPlayerSpawn);
@@ -284,6 +331,7 @@ public class GameController : MonoBehaviour, IDataHandler
     {
         currentDay = day;
         UnlockRooms();
+        OnSceneLoad(MainHouse);
         //this is used to set which day dialog the npc does :D
 
     }
@@ -305,8 +353,8 @@ public class GameController : MonoBehaviour, IDataHandler
 
         if (saved == false) Debug.LogWarning("YS VARS FAILED TO SAVE");
 
-        enterC = data.enterC;
-        roomsLocked = data.roomsLocked;
+        data.enterC = enterC;
+        data.roomsLocked = roomsLocked;
         data.day = currentDay;
 
         data.scannedItems.Clear();

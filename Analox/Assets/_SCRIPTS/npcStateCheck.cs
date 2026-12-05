@@ -29,6 +29,10 @@ public class npcStateCheck : MonoBehaviour
                 currentPlayerState = "startDay2";
                 Debug.Log("CURRENT DAY IS DAY 2");
                 break;
+            case dayState.day3:
+                currentPlayerState = "startDay3";
+                Debug.Log("CURRENT DAY IS DAY 3");
+                break;
         }
 
         return currentPlayerState;

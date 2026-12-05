@@ -33,7 +33,7 @@ public class PillManager : MonoBehaviour, IDataHandler
    // public CanvasGroup vignetteEffect; //debug temp effect//
     private float _sanityIncrement; // automatically calculated based on maxSanity
     public GameObject pillChoiceHolder;
-    public GameObject pillButton;
+    public GameObject uiToHide;
 
     ///////////////////////////////////////////
 
@@ -119,9 +119,9 @@ public class PillManager : MonoBehaviour, IDataHandler
 
     }
 
-    public void TogglePillBottleUI(bool enable)
+    public void ToggleUI(bool enable)
     {
-        if (enable) pillButton.SetActive(true); else pillButton.SetActive(false);
+        if (enable) uiToHide.SetActive(true); else uiToHide.SetActive(false);
     }
 
     public void Awake()
