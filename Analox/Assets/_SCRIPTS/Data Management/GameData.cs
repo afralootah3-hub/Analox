@@ -18,6 +18,9 @@ public class GameData
     public List<string> scannedNpcs;
     public int stealth;
 
+    public GameController.enteredCheck enterC;
+    public bool roomsLocked;
+
     //public List<YarnVars> yarnVars;
 
     //this is the constructor of this class
@@ -36,6 +39,8 @@ public class GameData
         this.clueLayouts = new List<ClueLayout>();
         this.scannedNpcs = new List<string>();
         this.stealth = 5;
+        this.enterC = new GameController.enteredCheck();
+        this.roomsLocked = false;
     }
 }
 

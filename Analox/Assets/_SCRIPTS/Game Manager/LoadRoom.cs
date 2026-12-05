@@ -17,16 +17,18 @@ public class LoadRoom : MonoBehaviour
    // public Transform roomSpawn; //if we dont need to track lastpos
 
     public GameObject doorChoiceHolder;
+    public TextMeshProUGUI doorHeaderTMP;
 
     [Header("The camera for this door's zone")]
     public CameraSwap cameraSwap;
-  
-    
+
+    public static LoadRoom _activeDoor;
 
     public Button leaveButton, stayButton;
     public bool entered;
     private PlayerController _playercc;
-
+    [Header("This is shown when trying to enter a room from mainhouse")]
+    [SerializeField] private string _roomName;
     private Collider col;
     private bool canInteractDoor;
 
@@ -51,15 +53,49 @@ public class LoadRoom : MonoBehaviour
     {
         if (entered && _lockDoor) col.enabled = false;   
     }
+
+    private bool IsRoomDoor =>
+        doorTo == DoorType.DiningRoomDoor ||
+        doorTo == DoorType.BedroomDoor ||
+        doorTo == DoorType.OfficeDoor;
+
+    private bool HasBeenEntered()
+    {
+        var e = GameController.instance.enterC;
+        switch (doorTo)
+        {
+            case DoorType.BedroomDoor: return e.enteredBedroom;
+            case DoorType.OfficeDoor: return e.enteredOffice;
+            case DoorType.DiningRoomDoor: return e.enteredDiningRoom;
+            default: return false;
+        }
+    }
+
     public void OpenDoorMenu()
     {
         if (entered) return; // display a ui maybe 
+
+        if (GameController.instance.roomsLocked && IsRoomDoor && _lockDoor)
+        {
+            Debug.Log("rooms are locked.");
+            //add a ui message that the door is locked? 
+            //possinbly show notification
+            return;
+        }
+
         if (_playercc == null) _playercc = PlayerController.instance;
 
+        _activeDoor = this;
         _playercc.setPlayerState(PlayerController.playerState.isDisabled);
         doorChoiceHolder.SetActive(true);
+
+
+        leaveButton.onClick.RemoveAllListeners();
+        stayButton.onClick.RemoveAllListeners();
         leaveButton.onClick.AddListener(EnterDoor);
         stayButton.onClick.AddListener(CloseDoorMenu);
+        
+        
     }
 
 
@@ -71,14 +107,17 @@ public class LoadRoom : MonoBehaviour
 
     public void Update()
     {
-        //if (Keyboard.current.tKey.wasPressedThisFrame)
-        //{
-        //    EnterDoor(); 
-        //}
+        
     }
 
     public void EnterDoor()
     {
+        if (_activeDoor != this) return;
+        _activeDoor = null;
+
+
+        leaveButton.onClick.RemoveAllListeners();
+        stayButton.onClick.RemoveAllListeners();
         //dont fire ontriggerexit of the cameraswap
         entered = true;
         if(cameraSwap != null)
@@ -99,6 +138,7 @@ public class LoadRoom : MonoBehaviour
 
     public void CloseDoorMenu()
     {
+        if (_activeDoor == this) _activeDoor = null;
         _playercc.setPlayerState(PlayerController.playerState.isIdle);
         doorChoiceHolder.SetActive(false);
         leaveButton.onClick.RemoveListener(EnterDoor);
@@ -113,6 +153,7 @@ public class LoadRoom : MonoBehaviour
         //doorChoiceHolder = GameObject.FindGameObjectWithTag("DoorHolder");
         _playercc = FindFirstObjectByType<PlayerController>();
 
+        /*
         switch (doorTo)
         {
             case DoorType.BedroomDoor:
@@ -137,24 +178,37 @@ public class LoadRoom : MonoBehaviour
                 }
                 break;
         }
+        */
 
-        //if(doorChoiceHolder == null) GameObject.FindGameObjectWithTag("DoorHolder");
+        if (HasBeenEntered())
+        {
+            entered = true;
+            Lockdoor();
+        }
+        
+        
         doorChoiceHolder.SetActive(false);
         Debug.Log("Loaded Door");
 
 
 
         if (doorChoiceHolder == null || _playercc == null) Debug.LogWarning("DOOR FAILED TO GRAB COMPONENT");
-    }
+    
+        
+        }
 
     private void OnTriggerEnter(Collider other)
     {
         canInteractDoor = true;
+        if (_roomName == null || doorHeaderTMP == null) return;
+        doorHeaderTMP.text = _roomName;
     }
 
     private void OnTriggerExit(Collider other)
     {
         canInteractDoor = false;
+        if (_roomName == null || doorHeaderTMP == null) return;
+        doorHeaderTMP.text = "";
 
     }
 
