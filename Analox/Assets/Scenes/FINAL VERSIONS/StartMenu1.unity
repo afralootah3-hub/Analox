@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DataManager
   menuSceneName: StartMenu1
-  fileName: hi
+  fileName: beess
 --- !u!4 &61495591
 Transform:
   m_ObjectHideFlags: 0
@@ -336,7 +336,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45d2379d49eeb4d4c9ff46978774e704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttons
-  startScene: RefHouse A
+  startScene: PROLOGUE
 --- !u!114 &213473956
 MonoBehaviour:
   m_ObjectHideFlags: 0

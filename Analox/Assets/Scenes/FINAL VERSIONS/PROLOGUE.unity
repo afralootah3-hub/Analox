@@ -136,13 +136,69 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
-      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: onDialogueComplete.m_PersistentCalls.m_Calls.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 749945242}
+    - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 276837006}
+    - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 749945244}
     - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
       propertyPath: onDialogueComplete.m_PersistentCalls.m_Calls.Array.data[3].m_Target
       value: 
       objectReference: {fileID: 276837002}
+    - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ToggleUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: setPlayerInput
+      objectReference: {fileID: 0}
+    - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: enablePlayerinput
+      objectReference: {fileID: 0}
+    - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: onDialogueComplete.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: ToggleUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PillManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: PlayerController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: GameController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 910434396016930277, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: onDialogueStart.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 918942519500663252, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -0.0000076293945
@@ -567,6 +623,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7721df10d44b32d4da5af59e39c91cc8, type: 3}
+--- !u!114 &749945242 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8578202448136777140, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+  m_PrefabInstance: {fileID: 95118540}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7047be2e084791b4fa9e4c54f957243b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PillManager
+--- !u!114 &749945244 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4204703489631836850, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+  m_PrefabInstance: {fileID: 95118540}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d07a10c8f0080e4e9d6431006a2ee48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameController
 --- !u!1 &866254237
 GameObject:
   m_ObjectHideFlags: 0

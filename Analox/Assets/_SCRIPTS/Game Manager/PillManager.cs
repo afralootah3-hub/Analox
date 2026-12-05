@@ -272,6 +272,7 @@ public class PillManager : MonoBehaviour, IDataHandler
     public void CloseQTEMenu()
     {
         pillChoiceHolder.SetActive(false);
+        if (_pCC == null) _pCC = PlayerController.instance;
         _pCC.setPlayerState(PlayerController.playerState.isIdle);
     }
 

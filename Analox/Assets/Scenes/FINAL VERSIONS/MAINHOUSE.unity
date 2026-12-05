@@ -2182,7 +2182,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1432093731128560925, guid: 8fa61d0d7b014fa49b9281ac97100b24, type: 3}
       propertyPath: m_Size.z
-      value: 8.6
+      value: 7.6669416
       objectReference: {fileID: 0}
     - target: {fileID: 1432093731128560925, guid: 8fa61d0d7b014fa49b9281ac97100b24, type: 3}
       propertyPath: m_Center.x
@@ -2194,7 +2194,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1432093731128560925, guid: 8fa61d0d7b014fa49b9281ac97100b24, type: 3}
       propertyPath: m_Center.z
-      value: 0.5869465
+      value: 0.12041712
       objectReference: {fileID: 0}
     - target: {fileID: 1613629143203055368, guid: 8fa61d0d7b014fa49b9281ac97100b24, type: 3}
       propertyPath: m_Name
@@ -4836,7 +4836,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f757b95cb30ac64ea4ca9650fd21f04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  loadTo: PROLOGUE
+  loadTo: DAYEND
   spawnPoint: {fileID: 1291303737}
   returnSpawn: {fileID: 800491985}
   doorChoiceHolder: {fileID: 1825621378}
@@ -7740,7 +7740,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 918942519500663252, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -0.000009536743
       objectReference: {fileID: 0}
     - target: {fileID: 1858509280857938910, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
       propertyPath: m_AnchorMax.y
@@ -8074,15 +8074,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4764809217967637816}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.038382176, z: -0, w: 0.99926317}
-  m_LocalPosition: {x: 593.95, y: 290.87, z: 58.97}
+  m_LocalRotation: {x: -0, y: 0.156366, z: -0, w: 0.9876992}
+  m_LocalPosition: {x: 595.45, y: 290.87, z: 64.69}
   m_LocalScale: {x: 1.038222, y: 1.038222, z: 1.038222}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8468668910198714099}
   - {fileID: 5302194493018143133}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -4.399, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 17.992, z: 0}
 --- !u!4 &7062998749665805823
 Transform:
   m_ObjectHideFlags: 0
