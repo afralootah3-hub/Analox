@@ -1,6 +1,7 @@
 ﻿title: eof_day1
 ---
 end of day 1 dialog here, and then transition to next scene
+<<EndDay GAMEMANAGER>>
 ===
 title: eof_day2
 ---

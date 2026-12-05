@@ -42,3 +42,9 @@ title: testIntroSequence
 intro sequence will go here.
 <<declare $next_node = "">>
 ===
+title: blockExit
+---
+// this dialog will play if the player is attempting to leave the house but
+// hasn't entered a room that day. 
+I should look around more before leaving.
+===

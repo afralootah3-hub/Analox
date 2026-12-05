@@ -25,6 +25,10 @@ public class MenusManager : MonoBehaviour, IDataHandler
     5. player can draw red lines conecting evidence (WHICH SHOULD PERSIST ACROSS SCENES) -> use logic from mail game / last year midterm (render on diff 
     */
 
+    [Header("CAM BUTTONS STUFF")]
+    public Button leftButton;
+    public Button rightButton;
+
     private Coroutine notifRoutine;
     // corkboard var // 
     // restructured later to use tags and custom inspector for easy assinging in inspector//
@@ -76,6 +80,9 @@ public class MenusManager : MonoBehaviour, IDataHandler
    [HideInInspector] public List<ItemData> allClueItems;
    [HideInInspector] public List<npcData> allNpcData;
   [HideInInspector] public List<CorkboardItem> allCorkItems;
+
+
+
 
     private void Awake()
     {

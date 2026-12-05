@@ -34,6 +34,7 @@ public class PillManager : MonoBehaviour, IDataHandler
     private float _sanityIncrement; // automatically calculated based on maxSanity
     public GameObject pillChoiceHolder;
     public GameObject uiToHide;
+    public GameObject cameraButtonHolder;
 
     ///////////////////////////////////////////
 
@@ -122,6 +123,11 @@ public class PillManager : MonoBehaviour, IDataHandler
     public void ToggleUI(bool enable)
     {
         if (enable) uiToHide.SetActive(true); else uiToHide.SetActive(false);
+    }
+
+    public void ToggleCamButtons(bool enable)
+    {
+        if (enable) cameraButtonHolder.SetActive(true); else cameraButtonHolder.SetActive(false);
     }
 
     public void Awake()

@@ -220,7 +220,9 @@ public class PlayerController : MonoBehaviour, IDataHandler
         _clickAction.performed += OnClickPerformed;
         SceneManager.sceneLoaded += OnSceneLoaded;
         currentState = playerState.isIdle;
-    
+        MenusManager.instance.leftButton.onClick.AddListener(CamButtonLeft);
+        MenusManager.instance.rightButton.onClick.AddListener(CamButtonRight);
+        
     }
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -242,10 +244,12 @@ public class PlayerController : MonoBehaviour, IDataHandler
         _rotateCamAction = playerActions.FindAction("Player/RotateCam");
         _clickAction.performed -= OnClickPerformed;
         SceneManager.sceneLoaded -= OnSceneLoaded;
+        MenusManager.instance.leftButton.onClick.RemoveListener(CamButtonLeft);
+        MenusManager.instance.rightButton.onClick.RemoveListener(CamButtonRight);
+
     }
 
-    //          PLAYER STATE MACHINE        //
-
+    #region PLAYER STATES
     public void setPlayerState(playerState newstate)
     {
 
@@ -292,10 +296,11 @@ public class PlayerController : MonoBehaviour, IDataHandler
     }
 
 
+
     // a bool for blocking input (shortens if statements and helps with readabilty)
     // THIS IS AUTOMATICALLY SET BY STATE MACHINE AND DOES NOT GET EDITED BY OTHER SCRIPTS
     public bool _InputBlocked => currentState == playerState.isDisabled || (PillManager.instance != null && PillManager.instance._qteActive);
-
+    #endregion
 
     // handles movement AND checks if we click on an object and are WITHIN RANGE
 
@@ -486,6 +491,39 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     }
 
+    #region CAMERA BUTTON 
+    public void CamButtonRight()
+    {
+        if (_cameraHolder == null) ReloadPlayerVariables();
+
+        agent.ResetPath();
+        if (_InputBlocked || _isRotating || fixedCamera || _cameraHolder == null)
+        {
+            Debug.Log(_InputBlocked + "" + _isRotating + fixedCamera + _cameraHolder);
+
+            return;
+        }
+
+        StartCoroutine(RotateCamera(true));
+    }
+    public void CamButtonLeft()
+    {
+        agent.ResetPath();
+
+        if (_cameraHolder == null) ReloadPlayerVariables();
+
+
+        if (_InputBlocked || _isRotating || fixedCamera || _cameraHolder == null)
+        {
+            Debug.Log(_InputBlocked + "" + _isRotating + fixedCamera + _cameraHolder);
+
+            return;
+        }
+
+        StartCoroutine(RotateCamera(false));
+    }
+    #endregion
+
 
 
     public IEnumerator RotateCamera(bool right)
@@ -552,7 +590,6 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     }
 
- 
     private void OnTriggerExit(Collider other)
     {
         if (other.tag == "iObj")

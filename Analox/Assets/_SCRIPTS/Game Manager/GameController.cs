@@ -276,6 +276,7 @@ public class GameController : MonoBehaviour, IDataHandler
            PlayerController.instance.fixedCamera = true;
             Debug.Log(PlayerController.instance.fixedCamera);
             PlayerController.instance.setPlayerInput(false);
+            PillManager.instance.ToggleCamButtons(false);
             if (_hasSavedPosition)
             {
                 MovePlayerTo(lastPlayerSpawn);
@@ -289,6 +290,7 @@ public class GameController : MonoBehaviour, IDataHandler
         else
         {
             PlayerController.instance.fixedCamera = false;
+            PillManager.instance.ToggleCamButtons(true);
         }
 
         if(_loadRoomCache == null)

@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel.Design;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -23,6 +24,8 @@ public class LoadRoom : MonoBehaviour
     public CameraSwap cameraSwap;
 
     public static LoadRoom _activeDoor;
+    public TextMeshProUGUI subheaderTMPPro;
+    public string subheaderSTR = "INVESTIGATE THIS ROOM FOR THE DAY?";
 
     public Button leaveButton, stayButton;
     public bool entered;
@@ -32,7 +35,11 @@ public class LoadRoom : MonoBehaviour
     private Collider col;
     private bool canInteractDoor;
 
+    [Header("ONLY FOR DOORS LEADING TO ROOMS \n DO NOT TICK FOR HOUSE ENTRANCE DOOR")]
     public bool _lockDoor;
+
+    [Header("ENTRANCE DOOR MESSAGE IF PLAYER HASN'T \n ENTERED A ROOM")]
+    [SerializeField] private string _blockedExitNode;
 
     [Serializable]
     public enum DoorType
@@ -75,6 +82,21 @@ public class LoadRoom : MonoBehaviour
     public void OpenDoorMenu()
     {
         if (entered) return; // display a ui maybe 
+
+        // if its an entrance door play a dialog line if player
+        // hasn't enetered any of the rooms but is trying to leave 
+
+        if(doorTo == DoorType.EntranceDoor && !GameController.instance.roomsLocked)
+        {
+            Debug.Log("Unable to leave, no room entered today");
+            if(_blockedExitNode != null)
+            {
+                PillManager.instance.beginDialogLine(_blockedExitNode);
+                return;
+            }
+        }
+
+
 
         if (GameController.instance.roomsLocked && IsRoomDoor && _lockDoor)
         {
@@ -203,6 +225,7 @@ public class LoadRoom : MonoBehaviour
         canInteractDoor = true;
         if (_roomName == null || doorHeaderTMP == null) return;
         doorHeaderTMP.text = _roomName;
+        subheaderTMPPro.text = subheaderSTR;
     }
 
     private void OnTriggerExit(Collider other)
@@ -210,7 +233,7 @@ public class LoadRoom : MonoBehaviour
         canInteractDoor = false;
         if (_roomName == null || doorHeaderTMP == null) return;
         doorHeaderTMP.text = "";
-
+        subheaderTMPPro.text = "";
     }
 
 }
