@@ -124,6 +124,7 @@ public class ActionWheel : MonoBehaviour
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             CloseWheel(-1);
+            Debug.Log(this.name + "set player as idle");
             _playercc.setPlayerState(PlayerController.playerState.isIdle);
             return;
         }

@@ -1,12 +1,68 @@
 ﻿title: eof_day1
 ---
 end of day 1 dialog here, and then transition to next scene
+
+//      SCENE IV AFTER DEBRIEF OF REEVES        //
+LENNOX: Is that all for the day?
+REEVES: Seems so. You’re free to return home for the day.
+LENNOX: Excellent.
+// 
+???: ...
+LENNOX: You, there. This is a crime scene. Take your smokes elsewhere.
+// 
+???: Relax there, young blood. It ain’t gonna hurt nobody.
+//
+LENNOX: What exactly brings you here, Mr.Sync?
+TOKEN: I’m pretty sure the expression you’re looking for is “Pissangmat[whisper] (How are you?) [/whisper], Token?”
+LENNOX: I don’t exactly think I was, sir.
+//
+TOKEN: Loosen up, Lenny. And you can drop the formality. We’re off the clock.
+//
+LENNOX: You still didn’t answer my question.
+TOKEN: I was just checking in on ya. Heard you were wrapping up the case for me and I figured I'd come by and make sure you weren’t working yourself half to death.
+//
+LENNOX: I’m just fine, sir, thank you, sir.
+TOKEN: Well good! I know you just came back from your leave, so if ya need any help, I can come back and wrangle together any leftover issues.
+LENNOX: …sure.
+//
+TOKEN: Cool, cool. I’ll leave you be then. Good luck, young blood. Báay [whisper](Bye)  [/whisper] ~!
+// hide token sprite show reeves sprite, change lennox sprite
+REEVES: You ought to be a bit less abrasive with your superiors.
+LENNOX: And you ought to mind your own business, Eve.
+REEVES: …understood. Have a good night then, Lysen.
+//
+// wait and then jump
+<<wait 1.5>>
+<<jump day2Start>>
+
+===
+title: day2Start
+---
+// this dialog plays right after eof_day1
+// REFERENCING ACT 2 SCENE ZERO
+
+//
+LENNOX: Eve, it's hardly 8:30.
+REEVES: I’m aware. But our guests decided they wanted to get to the manor early?
+LENNOX: English, please.
+REEVES: The suspects are fighting; please get here as soon as possible.
+// 
+
+<<EndDay GAMEMANAGER>>
 ===
 title: eof_day2
 ---
 end of day 2 dialog here
+<<EndDay GAMEMANAGER>>
+
 ===
 title: eof_day3
 ---
+
+
 final dialog you have with reeves before the game ends
+
+// call game end yarncommand
 ===
+
+// is signifying sprite change * update later

@@ -297,7 +297,7 @@ public class UiManager : MonoBehaviour
     #region object inspection stuff
     public void EnterInspect(GameObject targetOBJ)
     {
-
+        if (holdpoint == null) holdpoint = GameObject.FindGameObjectWithTag("mainHoldPoint").transform;
         camSpaceCanvas.worldCamera = Camera.main;
         camSpaceCanvas.planeDistance = holdpoint.localPosition.z + 0.5f;
 
@@ -508,6 +508,7 @@ public class UiManager : MonoBehaviour
         _npcDataCache = null;
         npcInspectPanel.gameObject.SetActive(false);
         reportInfoTMP.text = "";
+        Debug.Log(this.name + "set player as idle");
         _playerCC.setPlayerState(PlayerController.playerState.isIdle);
         scanInfoTMP.text = "";
         npcScanDesc.alpha = 0;
@@ -603,6 +604,7 @@ public class UiManager : MonoBehaviour
         // delta is 0,0 if mouse is held still
 
         Vector2 delta = Mouse.current.delta.ReadValue();
+        if (activeCam == null) activeCam = Camera.main;
         Transform cam = activeCam.transform;
 
         //rotate around CAMERAS axes so obj follows drag on screen
@@ -751,6 +753,8 @@ public class UiManager : MonoBehaviour
 
         Transform t = promptCanvas.transform;
         t.position = _promptTarget.position + _popUpOffset;
+
+        if (activeCam == null) activeCam = Camera.main;
 
         if(activeCam != null)
         {

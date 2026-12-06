@@ -25,7 +25,7 @@ public class SlidingDoor : MonoBehaviour
             if (_slideDoor != null) StopCoroutine(_slideDoor);
             _doorIsOpen = true;
             _slideDoor = StartCoroutine(SlideDoor(_closedPos.transform.position));
-            Debug.Log(other.name + "Collided with door trigger");
+            //Debug.Log(other.name + "Collided with door trigger");
         }
     }
 
@@ -36,7 +36,7 @@ public class SlidingDoor : MonoBehaviour
             if (_slideDoor != null) StopCoroutine(_slideDoor);
             _doorIsOpen = false;
             _slideDoor = StartCoroutine(SlideDoor(_openPos.transform.position));
-            Debug.Log(other.name + "exited door trigger");
+            //Debug.Log(other.name + "exited door trigger");
         }
     }
 

@@ -13,6 +13,8 @@ public class DataManager : MonoBehaviour
     private FileDataManager fileManager;
     private bool loadPending = false;
     [SerializeField] private string menuSceneName;
+    [SerializeField] private GameObject playerPrefab;
+    [SerializeField] private GameObject gameControllerPrefab;
 
     [SerializeField]
     private string fileName;
@@ -34,6 +36,40 @@ public class DataManager : MonoBehaviour
         Application.wantsToQuit -= OnWantsToQuit;
     }
 
+    //private bool spawnSingletons()
+    //{
+    //    bool spawned = false;
+
+    //    if(PlayerController.instance == null)
+    //    {
+    //        Instantiate(playerPrefab);
+    //        spawned = true;
+    //    }
+
+    //    if(GameController.instance == null)
+    //    {
+    //        Instantiate(gameControllerPrefab);
+    //        spawned = true;
+    //    }
+
+    //    if (spawned) Debug.LogWarning("spawned missing singletons");
+    //    return spawned;
+    //}
+
+    //private void destroySingleTons()
+    //{
+    //    if (PlayerController.instance != null) Destroy(PlayerController.instance.gameObject);
+    //    if (GameController.instance != null) Destroy(GameController.instance.gameObject);
+    //}
+
+    // hook up to button 
+    public void SaveAndQuitToMain()
+    {
+        SaveGame();
+        //destroySingleTons();
+        SceneManager.LoadScene(menuSceneName);
+    }
+
     private bool OnWantsToQuit()
     {
         if(instance != this)
@@ -51,7 +87,18 @@ public class DataManager : MonoBehaviour
         {
             return;
         }
+        if (scene.name == menuSceneName) return; //dont refresh/spawn in mainmenu
 
+        bool wasHidden = !GameController.instance.gameObject.activeSelf;
+        SetSingleTonsActive(true);
+        if (wasHidden) GameController.instance.SetupScene(scene);
+
+        /*
+        if (spawnSingletons())
+        {
+            GameController.instance.SetupScene(scene);
+        }
+        */
         StartCoroutine(Refresh());
 
     }
@@ -99,10 +146,18 @@ public class DataManager : MonoBehaviour
         {
             return;
         }
-      
+
         // for editor testing through a game scene //
+        //spawnSingletons();
         getAllDataObj();
         LoadGame();
+    }
+
+    private void SetSingleTonsActive(bool active)
+    {
+        if (GameController.instance != null) GameController.instance.gameObject.SetActive(active);
+        if (PlayerController.instance != null) PlayerController.instance.gameObject.SetActive(active);
+
     }
 
     public void getAllDataObj()
@@ -118,6 +173,19 @@ public class DataManager : MonoBehaviour
             }
         }
     }
+
+    public void StartNewGame()
+    {
+
+        string savePath = Path.Combine(Application.persistentDataPath, fileName);
+        if (File.Exists(savePath)) File.Delete(savePath);
+
+        NewGame();
+        loadPending = true;
+
+        SceneManager.LoadScene(gameData.sceneName);
+    }
+
 
     public void NewGame()
     {
@@ -155,6 +223,7 @@ public class DataManager : MonoBehaviour
         }
 
     }
+
 
     public void SaveGame()
     {

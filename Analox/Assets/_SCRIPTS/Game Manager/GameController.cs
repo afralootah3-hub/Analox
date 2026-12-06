@@ -32,7 +32,10 @@ public class GameController : MonoBehaviour, IDataHandler
     {
         public string cutScene;
         public string nodePrefix;
+
     }
+
+    private bool playedOpeningLine;
 
     public transitions transition;
 
@@ -42,13 +45,13 @@ public class GameController : MonoBehaviour, IDataHandler
     [SerializeField] private float _fadeTransitionDuration;
     private bool _isTransitioningFade;
 
-    public string IntroNode;
     public bool firstEntry;
     public bool isEnteringScene;
 
     public enteredCheck enterC;
     public npcData victimNPCDATA;
     public dayState currentDay;
+
 
     [Header("Default spawn for MAINHOUSE upon first entry")]
     public Vector3 spawnPlayerPos; //where we load the player on sceneload
@@ -75,6 +78,14 @@ public class GameController : MonoBehaviour, IDataHandler
 
     private void Update()
     {
+        //                  DEBUG COMMANDS              //
+        if (Keyboard.current.yKey.wasPressedThisFrame)
+        {
+            OnSceneLoad(transition.cutScene);
+        }
+
+
+
         //if (!TryGetPlayerCC()) return;
         if(_playerCC == null) _playerCC = PlayerController.instance;
 
@@ -136,6 +147,23 @@ public class GameController : MonoBehaviour, IDataHandler
         }
     }
 
+    public void MarkRoomEntered(LoadRoom.DoorType door)
+    {
+        switch (door)
+        {
+            case LoadRoom.DoorType.BedroomDoor: 
+                enterC.enteredBedroom = true; 
+                break;
+            case LoadRoom.DoorType.OfficeDoor:
+                enterC.enteredOffice = true;
+                break;
+            case LoadRoom.DoorType.DiningRoomDoor:
+                enterC.enteredDiningRoom = true;
+                break;
+            default: return; // dont mark exit/entrance doors
+        }
+        roomsLocked = true; //locks till setday unlocks
+    }
 
   
     private void OnEnable()
@@ -216,10 +244,14 @@ public class GameController : MonoBehaviour, IDataHandler
         setDay(currentDay);
         
     }
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode) => SetupScene(scene);
+
+
+    public void SetupScene(Scene scene)
     {
-        //if (TryGetPlayerCC()) _playerCC.GetComponent<NavMeshAgent>().enabled = true;
-        Debug.Log(transition.nodePrefix + currentDay.ToString());
+
+      
 
         if (scene.name == Prologue)
         {
@@ -233,7 +265,7 @@ public class GameController : MonoBehaviour, IDataHandler
         {
             // depending on what day it is invoke method ?
             PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
-
+            playedOpeningLine = false;
             PillManager.instance.beginDialogLine(transition.nodePrefix + currentDay.ToString());
             return;
         }
@@ -245,6 +277,8 @@ public class GameController : MonoBehaviour, IDataHandler
         if (scene.name == MainMenu) return;
         if (scene.name == Credits) return;
 
+        /*      old logic for eenter check
+
         Scene currentScene = SceneManager.GetActiveScene();
 
         if (scene.name == Bedroom) enterC.enteredBedroom = true;
@@ -253,29 +287,43 @@ public class GameController : MonoBehaviour, IDataHandler
 
         if (scene.name == Bedroom || scene.name == Office ||
             scene.name == DiningRoom) roomsLocked = true;
+        */
 
-        if (scene.name != MainHouse) firstEntry = true; //we've already seen intro dialog
+        if (scene.name != MainHouse && firstEntry == false) firstEntry = true; //we've already seen intro dialog
 
         _loadRoomCache = FindFirstObjectByType<LoadRoom>();
         //InsantiateCameraSetup();
 
 
         PillManager.instance.SetSanity(0); //refreshes the visual effect
-        Debug.Log("player cc is " + _playerCC);
+        //Debug.Log("player cc is " + _playerCC);
 
         if (_playerCC == null) _playerCC = FindFirstObjectByType<PlayerController>();
 
 
-        PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
+        //PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
         MenusManager.instance.CloseCork();
 
         if(scene.name == MainHouse)
         {
-            if (!firstEntry) PillManager.instance.beginDialogLine(IntroNode);
+            if (currentDay == dayState.day3)
+            {
+                mainHouseManager mainHouseM = FindFirstObjectByType<mainHouseManager>();
+                mainHouseM.ReturnNPC();
+            }
+            if (playedOpeningLine == false)
+            {
+                //play opening line depending on the day
+                PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
+                Debug.Log(currentDay.ToString());
+                enablePlayerinput(false);
+                PillManager.instance.beginDialogLine("open" + currentDay.ToString());
+                playedOpeningLine = true;
+            }
+            
             if (!firstEntry) MenusManager.instance.AddNpcClueFromData(victimNPCDATA);
-           PlayerController.instance.fixedCamera = true;
-            Debug.Log(PlayerController.instance.fixedCamera);
-            PlayerController.instance.setPlayerInput(false);
+            PlayerController.instance.fixedCamera = true;
+            PillManager.instance.ToggleCamButtons(false);
             if (_hasSavedPosition)
             {
                 MovePlayerTo(lastPlayerSpawn);
@@ -285,10 +333,13 @@ public class GameController : MonoBehaviour, IDataHandler
             MovePlayerTo(spawnPlayerPos);
             return;
 
+            
+
         }
         else
         {
             PlayerController.instance.fixedCamera = false;
+            PillManager.instance.ToggleCamButtons(true);
         }
 
         if(_loadRoomCache == null)
@@ -339,6 +390,17 @@ public class GameController : MonoBehaviour, IDataHandler
     public void OnSceneLoad(string sceneToLoad)
     {
         Debug.Log("ATTEMPTING TO LOAD TO : " + sceneToLoad);
+        if (string.IsNullOrEmpty(sceneToLoad))
+        {
+            Debug.LogWarning("DOOR IS MISSING STRING IN INSPECTOR \n CANNOT LOAD SCENE");
+            return;
+        }
+        if (_isTransitioningFade)
+        {
+            Debug.LogWarning("Load to " + sceneToLoad + " ignored: fade already running");
+            return;
+        }
+        Debug.Log("ATTEMPTING TO LOAD TO : " + sceneToLoad);
         if (sceneToLoad == "") Debug.LogWarning("DOOR IS MISSING STRING IN INSPECTOR \n CANNOT LOAD SCENE");
         if (string.IsNullOrEmpty(sceneToLoad) || _isTransitioningFade) return;
 
@@ -358,7 +420,7 @@ public class GameController : MonoBehaviour, IDataHandler
         data.day = currentDay;
 
         data.scannedItems.Clear();
-
+        data.playedOpeningLine = playedOpeningLine;
        
 
         foreach(ItemData item in allItems)
@@ -381,7 +443,7 @@ public class GameController : MonoBehaviour, IDataHandler
         currentDay = data.day;
         enterC = data.enterC;
         roomsLocked = data.roomsLocked;
-
+        playedOpeningLine = data.playedOpeningLine;
 
         foreach (ItemData item in allItems)
         {
@@ -417,15 +479,21 @@ public class GameController : MonoBehaviour, IDataHandler
         Debug.Log("PLAYER STATE IS:  " + PlayerController.instance.currentState);
         if (on)
         {
+            Debug.Log(this.name + "set player as idle");
             PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
         }
         else
         {
+            Debug.Log(this.name + "set player as disabled");
             PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
         }
     }
- 
+    private void OnDestroy()
+    {
+        bool wasInstance = instance == this;
+        Debug.Log($"{name} destroyed in {SceneManager.GetActiveScene().name} | wasInstance: {wasInstance}", this);
+        if (wasInstance) instance = null;
+    }
 
- 
 
 }

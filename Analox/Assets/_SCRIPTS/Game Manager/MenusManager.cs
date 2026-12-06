@@ -25,6 +25,10 @@ public class MenusManager : MonoBehaviour, IDataHandler
     5. player can draw red lines conecting evidence (WHICH SHOULD PERSIST ACROSS SCENES) -> use logic from mail game / last year midterm (render on diff 
     */
 
+    [Header("CAM BUTTONS STUFF")]
+    public Button leftButton;
+    public Button rightButton;
+
     private Coroutine notifRoutine;
     // corkboard var // 
     // restructured later to use tags and custom inspector for easy assinging in inspector//
@@ -60,31 +64,46 @@ public class MenusManager : MonoBehaviour, IDataHandler
     private Vector2 _sbClosedPos;
     private Coroutine _slideRoutine;
     private bool _sideBarIsOpen;
-    [SerializeField] private List<ItemData> itemDatas;
+    
     [SerializeField] private List<npcData> npcDatas;
 
     [SerializeField] private CharacterPortraits[] characterPortraits;
     [SerializeField] private Image _charPortraitIMG;
     [SerializeField] private Image _lennoxPortraitIMG;
+    [SerializeField] private Image _reevesImg;
+    [Header("THIS IS THE BG DURING DIALOG, CHANGE TO CUTSCENE AS NEEDED")]
+    [SerializeField] private Image _dialogBGIMG;
+
+    [Header("ALL CUTSCENE TEXTURES \n DO NOT REARRANGE THE INDEX IS USED TO \n SHOW THE RIGHT IMAGE DURING CUTSCENES")]
+    public List<Sprite> cutsceneIndex;
     private Dictionary<string, CharacterPortraits> _lookupPortrait;
 
     private const string LennoxName = "Lennox";
-
+    private Coroutine _reevesIconRoutine;
+    [SerializeField] private Vector3 _rIconSize;
+    [SerializeField] private float _rIconAnimateDuration = 5f;
 
     // these are STORING the data recieved form ui manager and should not be assigned in inspector
     [Header("LEAVE EMPTY!!!")]
-   [HideInInspector] public List<ItemData> allClueItems;
-   [HideInInspector] public List<npcData> allNpcData;
-  [HideInInspector] public List<CorkboardItem> allCorkItems;
+    [HideInInspector] public List<ItemData> allClueItems;
+    [HideInInspector] public List<npcData> allNpcData;
+    [HideInInspector] public List<CorkboardItem> allCorkItems;
 
+    // the npc that storms out is saved here and reenabled on the next day 
+   
+
+    private List<ItemData> itemDatas => GameController.instance.allItems;
     private void Awake()
     {
         _sBStartPos = sideBarRECT.anchoredPosition;
         _sbClosedPos = _sBEndPos.anchoredPosition;
         //sideBarRECT.anchoredPosition = _sbClosedPos;
-
+        _rIconSize = _reevesImg.gameObject.transform.localScale;
         _charPortraitIMG.enabled = false;
         _lennoxPortraitIMG.enabled = false;
+        _reevesImg.rectTransform.localScale = Vector3.zero;
+        _reevesImg.enabled = false;
+        _dialogBGIMG.enabled = false;
 
         if (instance != null && instance != this)
         {
@@ -104,6 +123,39 @@ public class MenusManager : MonoBehaviour, IDataHandler
 
     }
     public bool IsCorkOpen => _corkMenuOpen;
+
+    private void SetReeves(bool on)
+    {
+        _reevesImg.enabled = true;
+        if (_reevesIconRoutine != null) StopCoroutine(_reevesIconRoutine);
+        Vector3 targetScale = on ? _rIconSize : Vector3.zero;
+        _reevesIconRoutine = StartCoroutine(AnimateReeves(targetScale, on));
+    }
+
+    private IEnumerator AnimateReeves(Vector3 size, bool show)
+    {
+        Vector3 startScale = _reevesImg.rectTransform.localScale;
+        float elapsed = 0f;
+
+        while(elapsed < _rIconAnimateDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            float t = Mathf.Clamp01(elapsed / _rIconAnimateDuration);
+            t = Mathf.SmoothStep(0f, 1f, t);
+
+            _reevesImg.rectTransform.localScale = Vector3.Lerp(startScale, size, t);
+            yield return null;
+        }
+
+        _reevesImg.rectTransform.localScale = size;
+        _reevesIconRoutine = null;
+        if (show) _reevesImg.enabled = true;
+        else _reevesImg.enabled = false;
+
+
+    }
+
 
     private void SetPortrait(Image slot, string character, string expression)
     {
@@ -128,6 +180,33 @@ public class MenusManager : MonoBehaviour, IDataHandler
     {
         if (instance == null) return;
         instance.SetPortrait(instance._charPortraitIMG, character, expression);
+    }
+
+    [YarnCommand("ShowReeves")]
+    public static void ShowReeves()
+    {
+        instance.SetReeves(true);
+    }
+
+    [YarnCommand("HideReeves")]
+    public static void HideReeves()
+    {
+        instance.SetReeves(false);
+    }
+
+  
+    
+
+    [YarnCommand("ShowCutsceneIndex")]
+    public static void showCutscene(int index)
+    {
+        instance._dialogBGIMG.enabled = true;
+        instance._dialogBGIMG.sprite = instance.cutsceneIndex[index];
+    }
+
+    public void HideCutsceneIMG()
+    {
+        _dialogBGIMG.enabled = false;
     }
 
     [YarnCommand("ShowLennox")]
@@ -178,6 +257,11 @@ public class MenusManager : MonoBehaviour, IDataHandler
 
     private void Start()
     {
+        if (_playercc == null) _playercc = FindFirstObjectByType<PlayerController>();
+
+        leftButton.onClick.AddListener(() => _playercc.CamButtonLeft());
+        rightButton.onClick.AddListener(() => _playercc.CamButtonRight());
+
         corkBoardHolder.SetActive(false);
         _corkMenuOpen = false;
         
@@ -236,6 +320,7 @@ public class MenusManager : MonoBehaviour, IDataHandler
     {
         if (_corkMenuOpen)
         {
+            Debug.Log(this.name + "set player as idle");
             PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
             CloseCork();
         }
@@ -323,6 +408,7 @@ public class MenusManager : MonoBehaviour, IDataHandler
     public void CloseCork()
     {
         PillManager.instance.uiToHide.SetActive(true);
+        Debug.Log(this.name + "set player as idle");
         if (_playercc == null) _playercc = FindFirstObjectByType<PlayerController>();
         _playercc.setPlayerState(PlayerController.playerState.isIdle);
         _corkMenuOpen = false;
@@ -453,6 +539,8 @@ public class MenusManager : MonoBehaviour, IDataHandler
         allNpcData.Clear();
         allCorkItems.Clear();
 
+        
+
         foreach(string id in data.inventory)
         {
             if (id.EndsWith("_scan")) continue; //base id only skip scan prefix
@@ -523,6 +611,7 @@ public class MenusManager : MonoBehaviour, IDataHandler
 
     public void SaveData(ref GameData data)
     {
+       
         data.clueLayouts.Clear();
 
         foreach(Transform child in itemsHolder.transform)

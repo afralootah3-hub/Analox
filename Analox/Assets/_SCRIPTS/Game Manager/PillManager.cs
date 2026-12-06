@@ -34,6 +34,7 @@ public class PillManager : MonoBehaviour, IDataHandler
     private float _sanityIncrement; // automatically calculated based on maxSanity
     public GameObject pillChoiceHolder;
     public GameObject uiToHide;
+    public GameObject cameraButtonHolder;
 
     ///////////////////////////////////////////
 
@@ -122,6 +123,11 @@ public class PillManager : MonoBehaviour, IDataHandler
     public void ToggleUI(bool enable)
     {
         if (enable) uiToHide.SetActive(true); else uiToHide.SetActive(false);
+    }
+
+    public void ToggleCamButtons(bool enable)
+    {
+        if (enable) cameraButtonHolder.SetActive(true); else cameraButtonHolder.SetActive(false);
     }
 
     public void Awake()
@@ -273,6 +279,7 @@ public class PillManager : MonoBehaviour, IDataHandler
     {
         pillChoiceHolder.SetActive(false);
         if (_pCC == null) _pCC = PlayerController.instance;
+        Debug.Log(this.name + "set player as idle");
         _pCC.setPlayerState(PlayerController.playerState.isIdle);
     }
 
@@ -378,7 +385,7 @@ public class PillManager : MonoBehaviour, IDataHandler
         if (_pCC == null) _pCC = FindFirstObjectByType<PlayerController>(); 
         if (_dialogRunner == null) _dialogRunner = FindFirstObjectByType<DialogueRunner>();
         _dialogRunner.StartDialogue(dialogNode);
-        _pCC.setPlayerState(PlayerController.playerState.isDisabled);
+        PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
         pillChoiceHolder.SetActive(false);
 
 

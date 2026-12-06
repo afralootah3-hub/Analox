@@ -296,6 +296,7 @@ public class NpcInteract : MonoBehaviour
         }
         else // out of list bounds or is 0 -> exit interaction
         {
+            Debug.Log(this.name + "set player as idle");
             _player.setPlayerState(PlayerController.playerState.isIdle);
             
             _wheel.CloseWheel(-1);

@@ -1,5 +1,6 @@
-using Unity.VisualScripting;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,7 +10,12 @@ public class Buttons : MonoBehaviour
     public void Play()
     {
         DataManager.instance.PlayGame();
-        SceneManager.LoadScene(startScene);
+        //SceneManager.LoadScene(startScene);
+    }
+
+    public void NewGame()
+    {
+        DataManager.instance.StartNewGame();
     }
 
 
