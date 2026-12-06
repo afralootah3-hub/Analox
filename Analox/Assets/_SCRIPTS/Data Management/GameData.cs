@@ -17,6 +17,7 @@ public class GameData
     public List<ClueLayout> clueLayouts;
     public List<string> scannedNpcs;
     public int stealth;
+    public bool playedOpeningLine;
 
     public GameController.enteredCheck enterC;
     public bool roomsLocked;
@@ -34,13 +35,14 @@ public class GameData
         this.pills = 5;
         this.inventory = new List<string>();
         this.strokes = new List<StrokesData>();
-        this.sceneName = "RefHouse A"; // default scene 
+        this.sceneName = "Prologue"; // default scene 
         this.scannedItems = new List<string>();
         this.clueLayouts = new List<ClueLayout>();
         this.scannedNpcs = new List<string>();
         this.stealth = 5;
         this.enterC = new GameController.enteredCheck();
         this.roomsLocked = false;
+        this.playedOpeningLine = false;
     }
 }
 

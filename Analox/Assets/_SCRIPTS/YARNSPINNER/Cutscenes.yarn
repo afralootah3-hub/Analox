@@ -1,0 +1,82 @@
+﻿title: PrologueIntro
+---
+???: ...
+<<ShowLennox Neutral>>
+<<ShowSprite Pharmacist Neutral>>
+PHARMACIST: Kutaa.. [whisper] hello [/whisper] sir…can I help you?
+???: Isn’t that your job?
+PHARMACIST: Well… It is…  but I need your name to do said job.
+<<wait 0.5>>
+PHARMACIST: Lysander… [pause=500/] so that's what you look like.
+LENNOX: Couldn’t look like anything else if I tried.
+PHARMACIST: You were the one that solved the case regarding the cyborg dogs, back in 2043, no? You were amazing.
+    -> It was nothing, so long as it helped.
+        LENNOX:  It was nothing, so long as it helped.
+        <<jump pNode2>>
+    -> Do you mind if we return to buisness?
+        LENNOX: Do you mind if we return to buisness?
+        <<jump pNode2>>
+===
+title: pNode2
+---
+<<wait 0.5>>
+PHARMACIST: Mx.Lysander, are you aware that you could’ve retrieved this pickup at a contactless booth?
+LENNOX: I’m aware. I was… advised to retrieve it this way.
+PHARMACIST: I see.
+PHARMACIST: From what I’ve been told, you can take your medication as needed. Though, overuse is ill-advised of course.
+LENNOX: …Is it meant to be in a container this large?
+PHARMACIST: No, it's inside the canister. 
+//
+LENNOX: Interesting system…now then, how much is it?
+PHARMACIST: Sorry?
+LENNOX: Pricing. I need to pay for this, no? How many dakros do I owe you?
+PHARMACIST: Is your insurance not covering this purchase?
+LENNOX: Absolutely not. Just give me the price point.
+PHARMACIST: Oh..its 225
+//
+PHARMACIST: It’s odd..usually the canister’s don’t come in such a sharp color.
+LENNOX: Hm.
+// display call from reeves, wait for routine to end 
+
+<<jump ReevesPrologue>>
+
+<<HideSprite>>
+
+===
+title: ReevesPrologue
+---
+// show reeves sprite and change lennox sprite
+<<ShowReeves>>
+LENNOX: Reeves?
+REEVES: Lysen. Qangali takugakkit [whisper] Long time no see [/whisper]
+LENNOX: It has been some time, yes. Has everything been well?
+REEVES: About that. Are you free for a case? There's been a…sensitive situation taking place.
+LENNOX: Ping me the location and fill me in. I’m already outside.
+REEVES: Eyes up ahead then. Info incoming.
+// 
+REEVES: I’m sure you’re familiar with Axiom Networks.
+LENNOX: Who isn’t in this city?
+REEVES: Well, the CEO just lost her eldest son. 
+LENNOX: Oh, condolences.
+REEVES: You don’t mean that
+REEVES: She wants to know who's responsible. The problem is, there were so many guests at this sweet baby boy’s party, we were strapped trying to go through all of them. 
+REEVES: We’ve finally got culprits narrowed down to four, but clients are growing impatient. So we wanna make sure this case is wrapped shut in the next 3 days. 
+LENNOX: Understood.
+
+<<HideReeves>>
+<<HideLennox>>
+<<EndDay GAMEMANAGER>>
+// end day
+===
+title: openday1
+---
+opening line for day 1
+===
+title: openday2
+---
+opening line for day 2
+===
+title: openday3
+---
+opening line for day 3
+===

@@ -9,6 +9,7 @@ using RangeAttribute = UnityEngine.RangeAttribute;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using System;
+using Yarn.Unity;
 
 [RequireComponent(typeof(NavMeshAgent))]
 public class PlayerController : MonoBehaviour, IDataHandler
@@ -78,6 +79,8 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     public void ReloadPlayerVariables()
     {
+
+
         //_pActiveCam = null;
         _pActiveCam = Camera.main;
         _cameraHolder = null;
@@ -122,6 +125,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
         _clickAction = playerActions.FindAction("Player/Click");
         _pointAction = playerActions.FindAction("Player/Point");
         _rotateCamAction = playerActions.FindAction("Player/RotateCam");
+
 
     }
 
@@ -216,12 +220,15 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     void OnEnable()
     {
-       // playerActions.Enable();
+        if (instance != this) return;
+
+        playerActions.Enable();
         _clickAction.performed += OnClickPerformed;
         SceneManager.sceneLoaded += OnSceneLoaded;
-        currentState = playerState.isIdle;
-        MenusManager.instance.leftButton.onClick.AddListener(CamButtonLeft);
-        MenusManager.instance.rightButton.onClick.AddListener(CamButtonRight);
+        //currentState = playerState.isIdle;
+        if (MenusManager.instance == null) return;
+
+       
         
     }
 
@@ -229,7 +236,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
     {
         playerActions.Enable();
         Debug.Log("LOADED SCENE " + scene.name);
-        // setPlayerInput(false);
+        //setPlayerInput(false);
         _clickAction = playerActions.FindAction("Player/Click");
         _pointAction = playerActions.FindAction("Player/Point");
         _rotateCamAction = playerActions.FindAction("Player/RotateCam");
@@ -238,6 +245,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     private void OnDisable()
     {
+        if (instance != this) return;
         playerActions.Disable();
         _clickAction = playerActions.FindAction("Player/Click");
         _pointAction = playerActions.FindAction("Player/Point");
@@ -290,6 +298,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
         }
         else if (!disabled)
         {
+            Debug.Log(this.name + "set player as idle");
             setPlayerState(playerState.isIdle);
             Debug.Log("set player input to bool: " + disabled);
         }
@@ -307,15 +316,17 @@ public class PlayerController : MonoBehaviour, IDataHandler
     #region INPUT AND RAYCAST
     public void OnClickPerformed(InputAction.CallbackContext context)
     {
+
+
         //  the actual logic where stuff happens when u click on it is handled in UI MANAGER  //
         // PlayerCC fires raycast and UI manager runs the logic //
-        Debug.Log("CLICK PERFORMED");
-        if (_InputBlocked) return;
+        //Debug.Log("CLICK PERFORMED");
+        if (_InputBlocked || currentState == playerState.isDisabled) return;
 
         if (_pActiveCam == null) _pActiveCam = Camera.main;
 
         if (_InputBlocked) return;
-        Debug.Log("CLICKED");
+       // Debug.Log("CLICKED");
 
         //read current screen position of mouse
         Vector2 mouseSPos = _pointAction.ReadValue<Vector2>();
@@ -453,7 +464,7 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
         if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, groundLayerMask))
         {
-            Debug.Log(hit);
+            //Debug.Log(hit);
             agent.SetDestination(hit.point);
             _ui.ShowCursorPrompt(hit.point);
         }
@@ -612,7 +623,24 @@ public class PlayerController : MonoBehaviour, IDataHandler
 
     public void LoadData(GameData data)
     {
-        transform.position = data.playerPos;
+        if (data.playerPos == Vector3.zero) return; //fresh game spawn point
+
+        if (agent == null) agent = GetComponent<NavMeshAgent>();
+
+        if(NavMesh.SamplePosition(data.playerPos, out NavMeshHit hit, 50f, NavMesh.AllAreas))
+        {
+            if (agent.enabled) agent.Warp(hit.position);
+            else transform.position = hit.position;
+        }
+        else
+        {
+            transform.position = data.playerPos;
+        }
+
+
+    
+
+        
     }
 
     public void SaveData(ref GameData data)
@@ -620,7 +648,12 @@ public class PlayerController : MonoBehaviour, IDataHandler
         data.playerPos = transform.position;
     }
 
-
+    private void OnDestroy()
+    {
+        bool wasInstance = instance == this;
+        Debug.Log($"{name} destroyed in {SceneManager.GetActiveScene().name} | wasInstance: {wasInstance}", this);
+        if (wasInstance) instance = null;
+    }
 
 
 }

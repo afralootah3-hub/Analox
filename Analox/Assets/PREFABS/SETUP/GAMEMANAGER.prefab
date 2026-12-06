@@ -2138,7 +2138,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.0000019073486}
+  m_AnchoredPosition: {x: 0, y: -0.000015258789}
   m_SizeDelta: {x: 0, y: 28}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &1623796135827391999
@@ -2989,21 +2989,9 @@ MonoBehaviour:
   onDialogueStart:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4204703489631836850}
-        m_TargetAssemblyTypeName: GameController, Assembly-CSharp
-        m_MethodName: UnlockRooms
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 8578202448136777140}
         m_TargetAssemblyTypeName: PillManager, Assembly-CSharp
-        m_MethodName: TogglePillBottleUI
+        m_MethodName: ToggleUI
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3013,9 +3001,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
-        m_MethodName: setPlayerInput
+      - m_Target: {fileID: 4204703489631836850}
+        m_TargetAssemblyTypeName: GameController, Assembly-CSharp
+        m_MethodName: enablePlayerinput
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3028,6 +3016,18 @@ MonoBehaviour:
   onDialogueComplete:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 8578202448136777140}
+        m_TargetAssemblyTypeName: PillManager, Assembly-CSharp
+        m_MethodName: ToggleUI
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
       - m_Target: {fileID: 4204703489631836850}
         m_TargetAssemblyTypeName: GameController, Assembly-CSharp
         m_MethodName: enablePlayerinput
@@ -3035,42 +3035,6 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 8578202448136777140}
-        m_TargetAssemblyTypeName: PillManager, Assembly-CSharp
-        m_MethodName: CloseQTEMenu
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 8578202448136777140}
-        m_TargetAssemblyTypeName: PillManager, Assembly-CSharp
-        m_MethodName: TogglePillBottleUI
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PillManager, Assembly-CSharp
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -3783,8 +3747,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 770246262754861972}
   m_HandleRect: {fileID: 712680537460655291}
   m_Direction: 2
-  m_Value: 0
-  m_Size: 1
+  m_Value: 1
+  m_Size: 0.8133332
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -4948,6 +4912,7 @@ RectTransform:
   m_Children:
   - {fileID: 8357138746373650452}
   - {fileID: 839156708044353909}
+  - {fileID: 1983290890052395771}
   - {fileID: 3434998327921489701}
   - {fileID: 8705398692532466120}
   m_Father: {fileID: 3277247651973697094}
@@ -6477,7 +6442,7 @@ MonoBehaviour:
   Apartment: 
   Bedroom: BEDROOM
   Office: OFFICE
-  DiningRoom: 
+  DiningRoom: DININGROOM
   MainMenu: 
   Credits: 
   allItems:
@@ -6706,13 +6671,14 @@ MonoBehaviour:
   _sBEndPos: {fileID: 3909925157184801157}
   _sideBDuration: 0.3
   _SideBspeed: 2
-  itemDatas: []
   npcDatas: []
   characterPortraits:
   - {fileID: 11400000, guid: 923f1366ae2218745a9f9e6dff6f1c39, type: 2}
   - {fileID: 11400000, guid: fc79b447782963d4a9a4205811fa1bbe, type: 2}
   _charPortraitIMG: {fileID: 6241445303468902352}
   _lennoxPortraitIMG: {fileID: 7929336070518259048}
+  _reevesImg: {fileID: 6868475886703856582}
+  _rIconSize: {x: 0, y: 0, z: 0}
   allClueItems: []
   allNpcData: []
   allCorkItems: []
@@ -7253,8 +7219,8 @@ RectTransform:
   m_GameObject: {fileID: 5617778758684969491}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.195, y: 2.195, z: 2.195}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.69, y: 1.69, z: 1.69}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5984126150187161974}
   m_Father: {fileID: 151814612855687279}
@@ -12181,6 +12147,81 @@ RectTransform:
   m_AnchoredPosition: {x: 13.9, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &8660799715677625798
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1983290890052395771}
+  - component: {fileID: 661765272976807436}
+  - component: {fileID: 6868475886703856582}
+  m_Layer: 5
+  m_Name: ReevesSprite
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1983290890052395771
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8660799715677625798}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 2.2374, y: 2.2374, z: 2.2374}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7036761774461684309}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 804, y: 379}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &661765272976807436
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8660799715677625798}
+  m_CullTransparentMesh: 1
+--- !u!114 &6868475886703856582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8660799715677625798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 00c8b5a099e157b478619a02d28079b7, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &8710244371958692851
 GameObject:
   m_ObjectHideFlags: 0

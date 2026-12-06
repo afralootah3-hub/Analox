@@ -28,15 +28,13 @@ public class LoadRoom : MonoBehaviour
     public string subheaderSTR = "INVESTIGATE THIS ROOM FOR THE DAY?";
 
     public Button leaveButton, stayButton;
-    public bool entered;
+   
     private PlayerController _playercc;
     [Header("This is shown when trying to enter a room from mainhouse")]
     [SerializeField] private string _roomName;
     private Collider col;
     private bool canInteractDoor;
 
-    [Header("ONLY FOR DOORS LEADING TO ROOMS \n DO NOT TICK FOR HOUSE ENTRANCE DOOR")]
-    public bool _lockDoor;
 
     [Header("ENTRANCE DOOR MESSAGE IF PLAYER HASN'T \n ENTERED A ROOM")]
     [SerializeField] private string _blockedExitNode;
@@ -49,6 +47,9 @@ public class LoadRoom : MonoBehaviour
 
     public DoorType doorTo;
 
+    private bool isLocked => IsRoomDoor && (HasBeenEntered() 
+        || GameController.instance.roomsLocked);
+
     private void Awake()
     {
         
@@ -58,8 +59,8 @@ public class LoadRoom : MonoBehaviour
     {
         InitalizeDoor();
         //doorChoiceHolder.SetActive(false);
-        col = GetComponent<SphereCollider>();
-        if (entered && _lockDoor) col.enabled = false;   
+        col = GetComponent<Collider>();
+        if (isLocked && col != null) col.enabled = false;   
     }
 
     private bool IsRoomDoor =>
@@ -69,6 +70,8 @@ public class LoadRoom : MonoBehaviour
 
     private bool HasBeenEntered()
     {
+        if (doorTo == DoorType.ExitroomDoor) return false;
+
         var e = GameController.instance.enterC;
         switch (doorTo)
         {
@@ -81,28 +84,23 @@ public class LoadRoom : MonoBehaviour
 
     public void OpenDoorMenu()
     {
-        if (entered) return; // display a ui maybe 
-
+        
         // if its an entrance door play a dialog line if player
         // hasn't enetered any of the rooms but is trying to leave 
 
         if(doorTo == DoorType.EntranceDoor && !GameController.instance.roomsLocked)
         {
             Debug.Log("Unable to leave, no room entered today");
-            if(_blockedExitNode != null)
+            if(!string.IsNullOrEmpty(_blockedExitNode))
             {
                 PillManager.instance.beginDialogLine(_blockedExitNode);
-                return;
             }
+             return;
         }
 
-
-
-        if (GameController.instance.roomsLocked && IsRoomDoor && _lockDoor)
+        if (isLocked)
         {
-            Debug.Log("rooms are locked.");
-            //add a ui message that the door is locked? 
-            //possinbly show notification
+            Debug.Log("door locked" + doorTo);
             return;
         }
 
@@ -123,18 +121,10 @@ public class LoadRoom : MonoBehaviour
 
 
     #region button functions
-    public void Lockdoor()
-    {
-        this.enabled = false;
-    }
-
-    public void Update()
-    {
-        
-    }
-
+   
     public void EnterDoor()
     {
+
         if (_activeDoor != this) return;
         _activeDoor = null;
 
@@ -142,12 +132,12 @@ public class LoadRoom : MonoBehaviour
         leaveButton.onClick.RemoveAllListeners();
         stayButton.onClick.RemoveAllListeners();
         //dont fire ontriggerexit of the cameraswap
-        entered = true;
+
         if(cameraSwap != null)
         cameraSwap.saveCamera = true;
         //called by button and invokes method in gamecontroller
         //  doorChoiceHolder.SetActive(false);
-
+        Debug.Log(this.name + "set player as idle");
         PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
 
         //if(returnSpawn != null)
@@ -155,7 +145,7 @@ public class LoadRoom : MonoBehaviour
         //    GameController.instance.lastPlayerSpawn = returnSpawn.position;
         //}
 
-        if (_lockDoor) Lockdoor();
+        GameController.instance.MarkRoomEntered(doorTo);
         GameController.instance.OnSceneLoad(loadTo);
     }
 
@@ -176,52 +166,21 @@ public class LoadRoom : MonoBehaviour
         //doorChoiceHolder = GameObject.FindGameObjectWithTag("DoorHolder");
         _playercc = FindFirstObjectByType<PlayerController>();
 
-        /*
-        switch (doorTo)
-        {
-            case DoorType.BedroomDoor:
-                if (GameController.instance.enterC.enteredBedroom)
-                {
-                    entered = true;
-                    Lockdoor();
-                }
-                break;
-            case DoorType.OfficeDoor:
-                if (GameController.instance.enterC.enteredOffice)
-                {
-                    entered = true;
-                    Lockdoor();
-                }
-                break;
-            case DoorType.DiningRoomDoor:
-                if (GameController.instance.enterC.enteredDiningRoom)
-                {
-                    entered = true;
-                    Lockdoor();
-                }
-                break;
-        }
-        */
 
-        if (HasBeenEntered())
-        {
-            entered = true;
-            Lockdoor();
-        }
-        
-        
         doorChoiceHolder.SetActive(false);
         Debug.Log("Loaded Door");
 
 
 
-        if (doorChoiceHolder == null || _playercc == null) Debug.LogWarning("DOOR FAILED TO GRAB COMPONENT");
+        if (doorChoiceHolder == null || _playercc == null) 
+            Debug.LogWarning("DOOR FAILED TO GRAB COMPONENT");
     
         
-        }
+    }
 
     private void OnTriggerEnter(Collider other)
     {
+        if (isLocked) return;
         canInteractDoor = true;
         if (_roomName == null || doorHeaderTMP == null) return;
         doorHeaderTMP.text = _roomName;
@@ -230,6 +189,7 @@ public class LoadRoom : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
+        
         canInteractDoor = false;
         if (_roomName == null || doorHeaderTMP == null) return;
         doorHeaderTMP.text = "";
