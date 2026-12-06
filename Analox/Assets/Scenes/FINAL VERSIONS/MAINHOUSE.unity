@@ -6403,6 +6403,58 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1506814275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2040064276
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2040064278}
+  - component: {fileID: 2040064277}
+  m_Layer: 0
+  m_Name: MAINHOUSE_MANAGER
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2040064277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2040064276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e21ffddf0c9e3654c8ace0e1828bf667, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  Voss: {fileID: 4764809217967637816}
+  Draco: {fileID: 1506814269}
+  Echo: {fileID: 0}
+  Riddick: {fileID: 0}
+  vossSTR: VOSS
+  dracoSTR: DRACO
+  echoSTR: ECHO
+  riddickSTR: RIDDICK
+--- !u!4 &2040064278
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2040064276}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 341.47565, y: 222.24506, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2102352975
 GameObject:
   m_ObjectHideFlags: 0
@@ -7640,7 +7692,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 918942519500663252, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.0000019073486
+      value: -0.0000038146973
       objectReference: {fileID: 0}
     - target: {fileID: 1858509280857938910, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
       propertyPath: m_AnchorMax.y
@@ -7734,6 +7786,42 @@ PrefabInstance:
       propertyPath: m_Value
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4834372636092618775, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: characterPortraits.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4834372636092618775, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: 'characterPortraits.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: d3091d15e34db1347b9a480c7082867c, type: 2}
+    - target: {fileID: 4834372636092618775, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: 'characterPortraits.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 6699e1620dc52514c8f8832b93e750f7, type: 2}
+    - target: {fileID: 4834372636092618775, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: 'characterPortraits.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 923f1366ae2218745a9f9e6dff6f1c39, type: 2}
+    - target: {fileID: 4834372636092618775, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: 'characterPortraits.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: fc79b447782963d4a9a4205811fa1bbe, type: 2}
+    - target: {fileID: 4834372636092618775, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: 'characterPortraits.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5e9133614a691f64e918d7771d3eb747, type: 2}
+    - target: {fileID: 4834372636092618775, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: 'characterPortraits.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 883c88ed793846f4faab8955c5b5a12e, type: 2}
+    - target: {fileID: 4834372636092618775, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: 'characterPortraits.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a9af50f3412c01b48b19064df29799d6, type: 2}
+    - target: {fileID: 4834372636092618775, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
+      propertyPath: 'characterPortraits.Array.data[7]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 650f77cb329035a40ada7a32e827a9fa, type: 2}
     - target: {fileID: 5209308161889444432, guid: e25553ee0a0e1f14caf70cd3a4737988, type: 3}
       propertyPath: m_Name
       value: GAMEMANAGER
@@ -8294,3 +8382,4 @@ SceneRoots:
   - {fileID: 548739169}
   - {fileID: 1234518884}
   - {fileID: 9075183191935150068}
+  - {fileID: 2040064278}

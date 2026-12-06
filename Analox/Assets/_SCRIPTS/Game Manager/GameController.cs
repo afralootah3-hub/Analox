@@ -52,6 +52,7 @@ public class GameController : MonoBehaviour, IDataHandler
     public npcData victimNPCDATA;
     public dayState currentDay;
 
+
     [Header("Default spawn for MAINHOUSE upon first entry")]
     public Vector3 spawnPlayerPos; //where we load the player on sceneload
     public Vector3 lastPlayerSpawn; // for when entering main house, so we leave from the room we came into
@@ -305,7 +306,12 @@ public class GameController : MonoBehaviour, IDataHandler
 
         if(scene.name == MainHouse)
         {
-            if(playedOpeningLine == false)
+            if (currentDay == dayState.day3)
+            {
+                mainHouseManager mainHouseM = FindFirstObjectByType<mainHouseManager>();
+                mainHouseM.ReturnNPC();
+            }
+            if (playedOpeningLine == false)
             {
                 //play opening line depending on the day
                 PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
@@ -326,6 +332,8 @@ public class GameController : MonoBehaviour, IDataHandler
 
             MovePlayerTo(spawnPlayerPos);
             return;
+
+            
 
         }
         else

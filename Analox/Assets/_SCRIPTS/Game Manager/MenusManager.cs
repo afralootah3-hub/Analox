@@ -71,6 +71,11 @@ public class MenusManager : MonoBehaviour, IDataHandler
     [SerializeField] private Image _charPortraitIMG;
     [SerializeField] private Image _lennoxPortraitIMG;
     [SerializeField] private Image _reevesImg;
+    [Header("THIS IS THE BG DURING DIALOG, CHANGE TO CUTSCENE AS NEEDED")]
+    [SerializeField] private Image _dialogBGIMG;
+
+    [Header("ALL CUTSCENE TEXTURES \n DO NOT REARRANGE THE INDEX IS USED TO \n SHOW THE RIGHT IMAGE DURING CUTSCENES")]
+    public List<Sprite> cutsceneIndex;
     private Dictionary<string, CharacterPortraits> _lookupPortrait;
 
     private const string LennoxName = "Lennox";
@@ -84,7 +89,8 @@ public class MenusManager : MonoBehaviour, IDataHandler
     [HideInInspector] public List<npcData> allNpcData;
     [HideInInspector] public List<CorkboardItem> allCorkItems;
 
-
+    // the npc that storms out is saved here and reenabled on the next day 
+   
 
     private List<ItemData> itemDatas => GameController.instance.allItems;
     private void Awake()
@@ -97,6 +103,7 @@ public class MenusManager : MonoBehaviour, IDataHandler
         _lennoxPortraitIMG.enabled = false;
         _reevesImg.rectTransform.localScale = Vector3.zero;
         _reevesImg.enabled = false;
+        _dialogBGIMG.enabled = false;
 
         if (instance != null && instance != this)
         {
@@ -185,6 +192,21 @@ public class MenusManager : MonoBehaviour, IDataHandler
     public static void HideReeves()
     {
         instance.SetReeves(false);
+    }
+
+  
+    
+
+    [YarnCommand("ShowCutsceneIndex")]
+    public static void showCutscene(int index)
+    {
+        instance._dialogBGIMG.enabled = true;
+        instance._dialogBGIMG.sprite = instance.cutsceneIndex[index];
+    }
+
+    public void HideCutsceneIMG()
+    {
+        _dialogBGIMG.enabled = false;
     }
 
     [YarnCommand("ShowLennox")]
@@ -517,6 +539,8 @@ public class MenusManager : MonoBehaviour, IDataHandler
         allNpcData.Clear();
         allCorkItems.Clear();
 
+        
+
         foreach(string id in data.inventory)
         {
             if (id.EndsWith("_scan")) continue; //base id only skip scan prefix
@@ -587,6 +611,7 @@ public class MenusManager : MonoBehaviour, IDataHandler
 
     public void SaveData(ref GameData data)
     {
+       
         data.clueLayouts.Clear();
 
         foreach(Transform child in itemsHolder.transform)

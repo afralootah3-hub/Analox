@@ -18,6 +18,7 @@ public class GameData
     public List<string> scannedNpcs;
     public int stealth;
     public bool playedOpeningLine;
+    public GameObject removedNPC;
 
     public GameController.enteredCheck enterC;
     public bool roomsLocked;
@@ -43,6 +44,7 @@ public class GameData
         this.enterC = new GameController.enteredCheck();
         this.roomsLocked = false;
         this.playedOpeningLine = false;
+        this.removedNPC = null;
     }
 }
 

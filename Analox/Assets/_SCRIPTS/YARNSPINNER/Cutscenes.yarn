@@ -1,5 +1,6 @@
 ﻿title: PrologueIntro
 ---
+<<ShowCutsceneIndex 0>>
 ???: ...
 <<ShowLennox Neutral>>
 <<ShowSprite Pharmacist Neutral>>
@@ -37,18 +38,16 @@ PHARMACIST: Oh..its 225
 PHARMACIST: It’s odd..usually the canister’s don’t come in such a sharp color.
 LENNOX: Hm.
 // display call from reeves, wait for routine to end 
-
-<<jump ReevesPrologue>>
-
 <<HideSprite>>
-
+<<jump ReevesPrologue>>
 ===
 title: ReevesPrologue
 ---
 // show reeves sprite and change lennox sprite
 <<ShowReeves>>
+<<HideSprite>>
 LENNOX: Reeves?
-REEVES: Lysen. Qangali takugakkit [whisper] Long time no see [/whisper]
+REEVES: Lysen. Qangali takugakkit [whisper] -Long time no see- [/whisper]
 LENNOX: It has been some time, yes. Has everything been well?
 REEVES: About that. Are you free for a case? There's been a…sensitive situation taking place.
 LENNOX: Ping me the location and fill me in. I’m already outside.
@@ -70,11 +69,179 @@ LENNOX: Understood.
 ===
 title: openday1
 ---
-opening line for day 1
+<<ShowReeves>>
+LENNOX: Colorful cast.
+REEVES: My thoughts exactly. How do you want to proceed
+<<jump opend1pt2>>
+===
+title: opend1pt2
+---
+LENNOX: Tell me about..
+    -> Voss
+        <<jump tellMeVoss>>
+    -> Draco
+        <<jump tellMeDraco>>
+    -> Echo
+        <<jump tellMeEcho>>
+    -> Riddick
+        <<jump tellMeRiddick>>
+    -> Nevermind.
+        <<jump tellNevermind>>
+===
+title: tellMeVoss
+---
+REEVES: Voss Axiom, 42. She’s the COO of AN.
+LENNOX: Nova Axiom’s eldest daughter, then?
+REEVES: She is. She supposedly helped organize the party; encouraged it even, with the help of her husband.
+LENNOX: Why would she even be on this list? Shouldn’t she have already been interviewed?
+REEVES: Should’ve been, yes. She refused to participate in any kind of interviews while in mourning. We had to press hard just for her to agree to come here today.
+LENNOX: Sounds like a delightful character.
+<<jump opend1pt2>>
+===
+title: tellMeDraco
+---
+REEVES: Dragomir “Draco” Drift, 35.
+LENNOX: …Please tell me the name is a joke?
+REEVES: Lysen.
+LENNOX: Sorry, proceed.
+REEVES: …They’re listed as a freelancer, though there isn’t any info for what. Originally from the anvil. They were pretty high on the invite list, though not being from any type of money.
+LENNOX: So…the victim invited a street rat off the street to a party of elites. How…generous.
+REEVES: LENNOX.
+LENNOX: …moving on.
+<<jump opend1pt2>>
+===
+title: tellMeEcho
+---
+REEVES: Echo Proxy, 26.
+LENNOX: Seems a little young to attend a 40 year old’s little celebration.
+REEVES: Young, sure, but she's rather adept, it seems like. She was a top student at Shield.
+LENNOX: You don’t say. Think she’s a prospective hire?
+REEVES: I guess we’ll have to see.
+<<jump opend1pt2>>
+===
+title: tellMeRiddick
+---
+REEVES: Riddick Vector, 37. 
+LENNOX: He looks excited to be here.
+REEVES: Vector’s from the steel, works directly with AN as a programmer of sorts. Apparently, was rather close to the deceased. 
+LENNOX: How so?
+REEVES: You and I both know that's not for us to know unless told by the suspect.
+...: …not if I have anything to say about it.
+<<jump opend1pt2>>
+===
+title: tellNevermind
+---
+LENNOX: We can move on, EVE. I’ve read the file.
+REEVES: Very well then. Let's get started.
+<<HideReeves>>
+<<HideLennox>>
 ===
 title: openday2
 ---
-opening line for day 2
+// someone walks out depending on what room you chose to enter 
+// bedroom -> voss
+// office -> echo
+// dining room -> draco
+<<if CheckEnter("Bedroom") == true>>
+<<jump vossStormOut>>
+<<endif>>
+
+<<if CheckEnter("Office") == true>>
+<<jump echoStormOut>>
+<<endif>>
+
+<<if CheckEnter("DiningRoom") == true>>
+<<jump dracoStormOut>>
+<<endif>>
+
+===
+title: vossStormOut
+---
+<<ShowReeves>>
+<<ShowCutsceneIndex 0>>
+VOSS: This is ridiculous.
+REEVES: Madame, please. We’re trying our best to—
+VOSS: You clueless f—cks spend over a week rummaging through all of my baby brother’s belongings and now you spend four more days accosting me? And on top of that, you have the nerve to rifle through his bedroom like it means nothing?!
+REEVES: Mrs.Axiom I assure you; we’re following the proper procedures. There was crucial evidence in that room. It will be extremely helpful for the process of finalizing the case…
+VOSS: This is just…you all are disgusting! Your questions, your careless “rifling”, all of it! We should’ve just called the police.
+REEVES: Are you sure you would want that? Theres more freedom and obligation with us then there is with law enforcement. Don’t—
+VOSS: You know what? You’re right; there is freedom here.
+VOSS begins to gather her belongings.
+REEVES: Madame, please, I can’t—
+VOSS: I don’t have to sit here and take this.
+//
+// show cutscene and wait
+//
+<<RemoveNPC MAINHOUSE_MANAGER "VOSS">>
+<<ShowLennox Neutral>>
+LENNOX: …well that went great.
+REEVES: Better than you would’ve handled it. You get aggressive when other people do.
+LENNOX: You won’t see me disagreeing with that
+<<HideReeves>>
+<<HideLennox>>
+===
+title: echoStormOut
+---
+<<ShowReeves>>
+// show sprite
+REEVES: Deep breaths, Ms.Proxy.
+ECHO: H-how much longer do I have to stay here..??
+REEVES: It’ll only be today and tomorrow, at most…
+ECHO: And if I’m b-blamed for this mess?!
+REEVES: Unless there's reason to believe you are, there’s no reason to see you detained. It’ll all be OK—
+ECHO: NO! It wont! You can’t guarantee that!!
+REEVES: Ech—
+ECHO, visibly in tears: My entire career is going to be tainted…all because I listened about attending this s-stupid party…
+ECHO: A-and I don’t even KNOW THE DECEASED!
+REEVES: I understand your fear, but—
+ECHO: Don’t lie to me! You couldn’t possibly understand the stress!!
+Before anyone can interject, ECHO begins to frantically gather her things.
+REEVES: Echo, please! Sit back down, this can be—
+<<RemoveNPC MAINHOUSE_MANAGER "ECHO">>
+//
+// cutscene and wait
+//
+<<ShowLennox Neutral>>
+LENNOX: …I know her file mentioned she was rather emotional, but I hadn’t expected that.
+REEVES: You make it seem like she’s unstable.
+LENNOX: No, no. It makes sense. I just didn’t expect such a display.
+REEVES: Do you think you’ll go after her?
+    -> Absolutely not. She can go cry by her lonesome. 
+        // 
+        REEVES: How heartless of you; get started. I’ll try to contact her.
+        <<HideReeves>>
+        <<HideLennox>>
+    -> No, there’s work to be done. I’ll come back to her later.
+        REEVES: Understood. I’ll try to reach out and see if she picks up.
+        <<HideReeves>>
+        <<HideLennox>>
+
+<<HideReeves>>
+<<HideLennox>>
+===
+title: dracoStormOut
+---
+REEVES: Mx.Drift, I understand this is all cutting into your time but please understand we would like to get all of this under control.
+DRACO: And? Please remind me what this has to do with me?
+REEVES: You are a suspect. You have to be here?
+DRACO: No, what I have to be doing is getting back to running my business. And you people aren’t efficient enough to allow me to go back to that. 
+REEVES: Because these things take time. It’s an individual business, Drift. You have your own schedule, no?
+DRACO: Rather insensitive for you to insinuate my time ain’t worth much in comparison to your cushy job for a major company.
+REEVES: I hadn’t meant any offense—
+DRACO: You think because someone gives you your paycheck instead of you forging your own you think you can boss me around?
+REEVES: No. I simply need cooperation for just a few more—
+DRACO: Nah. Not here, I’m outta here.
+//
+// cutscene and wait
+//
+<<RemoveNPC MAINHOUSE_MANAGER "DRACO">>
+<<ShowLennox Neutral>>
+LENNOX: Huh. That’s a first. You’re usually better with the brutish types.
+REEVES: Shut up.
+LENNOX: You didn't claim I was wrong.
+REEVES: Get to work, Lysen.
+<<HideReeves>>
+<<HideLennox>>
 ===
 title: openday3
 ---
