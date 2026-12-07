@@ -1,38 +1,48 @@
 ﻿title: eof_day1
 ---
-end of day 1 dialog here, and then transition to next scene
-
+<<declare $stormOut = "">>
+<<ShowReeves>>
+<<ShowLennox Neutral>>
 //      SCENE IV AFTER DEBRIEF OF REEVES        //
 LENNOX: Is that all for the day?
 REEVES: Seems so. You’re free to return home for the day.
 LENNOX: Excellent.
-// 
+<<HideReeves>>
+<<ShowLennox Frustrated>>
+<<ShowSprite Token Neutral>>
 ???: ...
 LENNOX: You, there. This is a crime scene. Take your smokes elsewhere.
 // 
+<<ShowSprite Token Question>>
 ???: Relax there, young blood. It ain’t gonna hurt nobody.
 //
+<<ShowSprite Token Neutral>>
+<<ShowLennox Question>>
 LENNOX: What exactly brings you here, Mr.Sync?
 TOKEN: I’m pretty sure the expression you’re looking for is “Pissangmat[whisper] (How are you?) [/whisper], Token?”
 LENNOX: I don’t exactly think I was, sir.
-//
+<<ShowSprite Token Upset>>
 TOKEN: Loosen up, Lenny. And you can drop the formality. We’re off the clock.
-//
+<<ShowLennox Frustrated>>
+<<ShowSprite Token Question>>
 LENNOX: You still didn’t answer my question.
 TOKEN: I was just checking in on ya. Heard you were wrapping up the case for me and I figured I'd come by and make sure you weren’t working yourself half to death.
-//
+<<ShowLennox Neutral>>
 LENNOX: I’m just fine, sir, thank you, sir.
 TOKEN: Well good! I know you just came back from your leave, so if ya need any help, I can come back and wrangle together any leftover issues.
 LENNOX: …sure.
-//
+<<ShowLennox Question>>
 TOKEN: Cool, cool. I’ll leave you be then. Good luck, young blood. Báay [whisper](Bye)  [/whisper] ~!
-// hide token sprite show reeves sprite, change lennox sprite
+<<ShowLennox Frustrated>>
+<<HideSprite>>
+<<ShowReeves>>
 REEVES: You ought to be a bit less abrasive with your superiors.
 LENNOX: And you ought to mind your own business, Eve.
 REEVES: …understood. Have a good night then, Lysen.
-//
+<<HideReeves>>
+<<HideLennox>>
 // wait and then jump
-<<wait 1.5>>
+<<wait 1>>
 <<jump day2Start>>
 
 ===
@@ -42,19 +52,175 @@ title: day2Start
 // REFERENCING ACT 2 SCENE ZERO
 
 //
+<<ShowLennox Frustrated>>
+<<ShowReeves>>
+
 LENNOX: Eve, it's hardly 8:30.
 REEVES: I’m aware. But our guests decided they wanted to get to the manor early?
 LENNOX: English, please.
 REEVES: The suspects are fighting; please get here as soon as possible.
 // 
 
+<<HideReeves>>
+<<HideLennox>>
+
 <<EndDay GAMEMANAGER>>
 ===
 title: eof_day2
 ---
-end of day 2 dialog here
+// scene II.i confront suspect who stormed out //
+
+<<if $stormOut is "Voss">>
+<<jump day2Voss>>
+<<endif>>
+
+<<if $stormOut is "Draco">>
+<<jump day2Draco>>
+<<endif>>
+
+<<if $stormOut is "Echo">>
+<<jump day2Echo>>
+<<endif>>
+
+
+
+===
+title: day2Voss
+---
+<<ShowLennox Neutral>>
+<<ShowSprite Voss Monotone>>
+VOSS: Lysander.
+LENNOX: Good evening. 
+<<ShowSprite Voss Neutral>>
+VOSS: Same to you, I suppose.
+VOSS: Nothing to say?
+LENNOX: Theres only something to say if you want there to be, ma’am.
+<<ShowSprite Voss Monotone>>
+VOSS: Hm.
+LENNOX: Is there something?
+<<ShowLennox Question>>
+<<ShowSprite Voss Ask>>
+VOSS: …What is your investment with this case?
+LENNOX: How do you mean?
+VOSS: I’ve seen your work. Who hasn’t, at this rate. You’re young , yet ultimately successful. You take on cases that most people wouldn’t even bother to look at even within Gamma. So why this one?
+<<ShowLennox Frustrated>>
+LENNOX: Is there a purpose to asking me that?
+<<ShowSprite Voss Monotone>>
+VOSS: Considering this case involves my family, I would think so. And you don’t seem to be the charitable or social type to do such work. 
+LENNOX: Hm. Well, to be quite honest, I simply enjoy the career path. Not much more, not much less. 
+<<ShowSprite Voss Neutral>>
+<<ShowLennox Neutral>>
+VOSS: Sounds to me like you just want to win. 
+LENNOX: If that’s what you want to think, so be it. 
+<<ShowSprite Voss Ask>>
+<<ShowLennox Question>>
+VOSS: …Here’s a cheat code for you then.
+VOSS: Cipher and Riddick had a falling out. 
+LENNOX: …
+<<ShowSprite Voss Monotone>>
+VOSS: They hadn’t spoken in six months, then suddenly shows up and they’re buddy buddy again.
+<<ShowLennox Frustrated>>
+LENNOX: You are aware that accusing another suspect also draws attention to yourself no? Especially considering your public opinion of your brother. 
+VOSS: Be that as it may, I simply felt the need to inform you.
+LENNOX: Hmph, I see.
+<<ShowSprite Voss Neutral>>
+<<ShowLennox Neutral>>
+VOSS: you may do what you want with that info. In any case, I’ll be returning home. Apologies for storming out earlier. 
+LENNOX: …Have a good night.
+
+<<HideLennox>>
+<<HideSprite>>
 <<EndDay GAMEMANAGER>>
 
+===
+title: day2Echo
+---
+// needs cutscene of echo seated alone //
+<<ShowLennox Neutral>>
+<<ShowSprite Echo Upset>>
+
+LENNOX:
+    -> Are you doing alright, Ms.Proxy?
+        <<ShowSprite Echo Shock>>
+        ECHO: O-oh, yes…I’m feeling much better. Thank you for asking…
+        <<jump day2EchoPT2>>
+    -> Have you gathered yourself yet, ma'am?
+        <<ShowSprite Echo Shock>>
+        <<ShowLennox Frustrated>>
+        ECHO: O-oh! Y-yes, I have. My apologies for my behavior.
+        <<jump day2EchoPT2>>
+
+
+===
+title: day2EchoPT2
+---
+<<ShowLennox Question>>
+<<ShowSprite Echo Upset>>
+LENNOX: Was the pressure that crushing?
+ECHO: Thats certainly a way to word it… but it certainly is a bit difficult to maintain composure when murder is involved…
+LENNOX: I can’t say I disagree. Though, I can’t say it exactly exhibits innocence either.
+ECHO: I-I’m aware. Sorry, again. 
+<<ShowLennox Neutral>>
+LENNOX: Hm.
+<<ShowLennox Question>>
+LENNOX: Tell me something; what’s your thoughts on all of this?
+<<ShowSprite Echo Neutral>>
+ECHO: Sorry? Do you mean…
+LENNOX: The case. For your sake, I’ll consider your answer to be off grid. I’m mostly curious to know since you seem to be overall unrelated to the parties involved. 
+<<ShowSprite Echo Upset>>
+ECHO: …Well it’s certainly scary. Especially since Mr.Axiom was rather kind from what I could gather. I don’t think he deserved to be killed for kindness.
+LENNOX: Hm, suppose that’s true enough.
+ECHO: Honestly, he’s a lot different than how Riddick described him to me.
+LENNOX: What makes you think that?
+<<ShowSprite Echo Neutral>>
+ECHO: Riddick has always been a bit blunt, and would sometimes comment on Cipher’s…foolishness, as he chose to phrase it. He even referred to Mr.Axiom as a lost cause a few times, though im not sure as to the reason.
+LENNOX: he seems to have strong feelings about it.
+ECHO: Well, they seemed to be friendly at some point. I guess with his sister in the hospital, Riddick has continued to spiral…
+<<ShowLennox Neutral>>
+LENNOX: I see…this was helpful. Thank you
+LENNOX: This is a great help. Thank you.
+<<EndDay GAMEMANAGER>>
+
+<<HideLennox>>
+<<HideSprite>>
+===
+title: day2Draco
+---
+<<ShowLennox Frustrated>>
+<<ShowSprite Draco Neutral>>
+// cutscene //
+LENNOX: You know, I didn’t expect you to be the type to storm out the way you did.
+DRACO: You say that like you know anythin’ about me, Lysander.
+<<ShowLennox Question>>
+<<ShowSprite Draco Question>>
+LENNOX: It’s just an observation.
+DRACO: I think you should save those skills for the rest of your case.
+<<ShowLennox Neutral>>
+LENNOX: You act as if I’m just standing around. Part of the job requires menial questions.
+DRACO: Can’t say I get it.
+LENNOX: Well, you aren’t working the job.
+<<ShowLennox Question>>
+<<ShowSprite Draco Sigh>>
+DRACO: I dunno. Seems pretty easy to me. Look at a few things, ask a few things, and boom, you’re golden. It should be especially easy with that little implant you got too.
+LENNOX: I’m sorry?
+<<ShowSprite Draco Neutral>>
+DRACO: Oh don’t worry, pretty boy. There’s no need to be shy about it.
+LENNOX: I don’t know what you’re talking about.
+<<ShowSprite Draco Sigh>>
+DRACO: Word of advice; if you’re taking your new toys for a spin, you may wanna do a little research on who's around to see it. I’m actively in this business, you know.
+LENNOX: …
+<<ShowLennox Frustrated>>
+<<ShowSprite Draco Neutral>>
+DRACO: Hey, there’s no shame in it. 
+LENNOX: That means nothing coming from you.
+DRACO: All I'm suggesting is that you use your little cheat sheet wisely. Considering the situation at hand, I’d even say it’s a good thing you have it. You get some extra insight on certain…people.
+LENNOX: …Go to hell.
+DRACO: You forget you’ve decided to be down here with me.
+DRACO: Good luck with the rest of your case, handsome.
+<<EndDay GAMEMANAGER>>
+
+<<HideLennox>>
+<<HideSprite>>
 ===
 title: eof_day3
 ---
@@ -63,6 +229,8 @@ title: eof_day3
 final dialog you have with reeves before the game ends
 
 // call game end yarncommand
+<<EndDay GAMEMANAGER>>
+
 ===
 
 // is signifying sprite change * update later

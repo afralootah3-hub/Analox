@@ -18,5 +18,7 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: eb7980cec740d344fbd4de1e6e3d657c, type: 3}
   - name: Neutral
     sprite: {fileID: 21300000, guid: 5c75eb187a2e02641aa79163bf6f3d87, type: 3}
-  - name: Asking
+  - name: Ask
     sprite: {fileID: 21300000, guid: 784fefa1cbe046140b2f7bdb6960a23e, type: 3}
+  - name: Angry
+    sprite: {fileID: 21300000, guid: 178219596970de147b1332302c6f7224, type: 3}

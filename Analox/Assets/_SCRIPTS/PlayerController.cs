@@ -235,6 +235,8 @@ public class PlayerController : MonoBehaviour, IDataHandler
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         playerActions.Enable();
+        if (agent == null) agent = GetComponent<NavMeshAgent>();
+        if (agent != null) agent.enabled = true;
         Debug.Log("LOADED SCENE " + scene.name);
         //setPlayerInput(false);
         _clickAction = playerActions.FindAction("Player/Click");
@@ -465,6 +467,21 @@ public class PlayerController : MonoBehaviour, IDataHandler
         if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, groundLayerMask))
         {
             //Debug.Log(hit);
+
+            if (!agent.enabled) agent.enabled = true;
+            if (!agent.isOnNavMesh)
+            {
+                if(NavMesh.SamplePosition(transform.position, out NavMeshHit navhit, 1f, NavMesh.AllAreas))
+                {
+                    agent.Warp(navhit.position);
+                }
+                else
+                {
+                    return;
+                }
+            }
+
+
             agent.SetDestination(hit.point);
             _ui.ShowCursorPrompt(hit.point);
         }
