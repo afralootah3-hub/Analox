@@ -36,31 +36,6 @@ public class DataManager : MonoBehaviour
         Application.wantsToQuit -= OnWantsToQuit;
     }
 
-    //private bool spawnSingletons()
-    //{
-    //    bool spawned = false;
-
-    //    if(PlayerController.instance == null)
-    //    {
-    //        Instantiate(playerPrefab);
-    //        spawned = true;
-    //    }
-
-    //    if(GameController.instance == null)
-    //    {
-    //        Instantiate(gameControllerPrefab);
-    //        spawned = true;
-    //    }
-
-    //    if (spawned) Debug.LogWarning("spawned missing singletons");
-    //    return spawned;
-    //}
-
-    //private void destroySingleTons()
-    //{
-    //    if (PlayerController.instance != null) Destroy(PlayerController.instance.gameObject);
-    //    if (GameController.instance != null) Destroy(GameController.instance.gameObject);
-    //}
 
     // hook up to button 
     public void SaveAndQuitToMain()
@@ -148,7 +123,7 @@ public class DataManager : MonoBehaviour
         }
 
         // for editor testing through a game scene //
-        //spawnSingletons();
+       
         getAllDataObj();
         LoadGame();
     }

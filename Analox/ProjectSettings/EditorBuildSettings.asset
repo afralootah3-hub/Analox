@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/FINAL VERSIONS/INITALIZE.unity
+    guid: 71535abe60d19a7408063d7ac2e514d5
+  - enabled: 1
     path: Assets/Scenes/FINAL VERSIONS/StartMenu1.unity
     guid: 372cc989914f5904099913f63087b995
   - enabled: 1
@@ -23,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/FINAL VERSIONS/DAYEND.unity
     guid: 85ba34771ca7a294ca53985ef86b1d1d
+  - enabled: 1
+    path: Assets/Scenes/FINAL VERSIONS/CREDITS.unity
+    guid: ae0d54bf497ff69409b048e313703971
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

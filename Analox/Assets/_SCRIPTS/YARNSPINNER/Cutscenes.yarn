@@ -2,12 +2,15 @@
 ---
 <<ShowCutsceneIndex 0>>
 ???: ...
-<<ShowLennox Neutral>>
-<<ShowSprite Pharmacist Neutral>>
+<<ShowLennox Question>>
+<<ShowSprite Pharmacist Sus>>
 PHARMACIST: Kutaa.. [whisper] hello [/whisper] sir…can I help you?
+<<ShowLennox Frustrated>>
 ???: Isn’t that your job?
 PHARMACIST: Well… It is…  but I need your name to do said job.
-<<wait 0.5>>
+<<wait 0.2>>
+<<ShowSprite Pharmacist Neutral>>
+<<ShowLennox Neutral>> 
 PHARMACIST: Lysander… [pause=500/] so that's what you look like.
 LENNOX: Couldn’t look like anything else if I tried.
 PHARMACIST: You were the one that solved the case regarding the cyborg dogs, back in 2043, no? You were amazing.
@@ -21,6 +24,7 @@ PHARMACIST: You were the one that solved the case regarding the cyborg dogs, bac
 title: pNode2
 ---
 <<wait 0.5>>
+<<ShowSprite Pharmacist HoldingPill>>
 PHARMACIST: Mx.Lysander, are you aware that you could’ve retrieved this pickup at a contactless booth?
 LENNOX: I’m aware. I was… advised to retrieve it this way.
 PHARMACIST: I see.
@@ -31,10 +35,11 @@ PHARMACIST: No, it's inside the canister.
 LENNOX: Interesting system…now then, how much is it?
 PHARMACIST: Sorry?
 LENNOX: Pricing. I need to pay for this, no? How many dakros do I owe you?
+<<ShowSprite Pharmacist Sus>>
 PHARMACIST: Is your insurance not covering this purchase?
 LENNOX: Absolutely not. Just give me the price point.
 PHARMACIST: Oh..its 225
-//
+<<ShowLennox Frustrated>>
 PHARMACIST: It’s odd..usually the canister’s don’t come in such a sharp color.
 LENNOX: Hm.
 // display call from reeves, wait for routine to end 
@@ -46,18 +51,20 @@ title: ReevesPrologue
 // show reeves sprite and change lennox sprite
 <<ShowReeves>>
 <<HideSprite>>
+<<ShowLennox Neutral>>
 LENNOX: Reeves?
 REEVES: Lysen. Qangali takugakkit [whisper] -Long time no see- [/whisper]
 LENNOX: It has been some time, yes. Has everything been well?
 REEVES: About that. Are you free for a case? There's been a…sensitive situation taking place.
 LENNOX: Ping me the location and fill me in. I’m already outside.
 REEVES: Eyes up ahead then. Info incoming.
-// 
+<<ShowLennox Question>>
 REEVES: I’m sure you’re familiar with Axiom Networks.
 LENNOX: Who isn’t in this city?
 REEVES: Well, the CEO just lost her eldest son. 
 LENNOX: Oh, condolences.
 REEVES: You don’t mean that
+<<ShowLennox Frustrated>>
 REEVES: She wants to know who's responsible. The problem is, there were so many guests at this sweet baby boy’s party, we were strapped trying to go through all of them. 
 REEVES: We’ve finally got culprits narrowed down to four, but clients are growing impatient. So we wanna make sure this case is wrapped shut in the next 3 days. 
 LENNOX: Understood.
@@ -70,6 +77,7 @@ LENNOX: Understood.
 title: openday1
 ---
 <<ShowReeves>>
+<<ShowLennox Question>>
 LENNOX: Colorful cast.
 REEVES: My thoughts exactly. How do you want to proceed
 <<jump opend1pt2>>
@@ -134,6 +142,7 @@ title: tellNevermind
 LENNOX: We can move on, EVE. I’ve read the file.
 REEVES: Very well then. Let's get started.
 <<HideReeves>>
+<<HideSprite>>
 <<HideLennox>>
 ===
 title: openday2
@@ -143,14 +152,17 @@ title: openday2
 // office -> echo
 // dining room -> draco
 <<if CheckEnter("Bedroom") == true>>
+<<set $stormOut = "Voss">>
 <<jump vossStormOut>>
 <<endif>>
 
 <<if CheckEnter("Office") == true>>
+<<set $stormOut = "Echo">>
 <<jump echoStormOut>>
 <<endif>>
 
 <<if CheckEnter("DiningRoom") == true>>
+<<set $stormOut = "Draco">>
 <<jump dracoStormOut>>
 <<endif>>
 
@@ -159,8 +171,10 @@ title: vossStormOut
 ---
 <<ShowReeves>>
 <<ShowCutsceneIndex 0>>
+<<ShowSprite Voss Ask>>
 VOSS: This is ridiculous.
 REEVES: Madame, please. We’re trying our best to—
+<<ShowSprite Voss Angry>>
 VOSS: You clueless f—cks spend over a week rummaging through all of my baby brother’s belongings and now you spend four more days accosting me? And on top of that, you have the nerve to rifle through his bedroom like it means nothing?!
 REEVES: Mrs.Axiom I assure you; we’re following the proper procedures. There was crucial evidence in that room. It will be extremely helpful for the process of finalizing the case…
 VOSS: This is just…you all are disgusting! Your questions, your careless “rifling”, all of it! We should’ve just called the police.
@@ -169,6 +183,7 @@ VOSS: You know what? You’re right; there is freedom here.
 VOSS begins to gather her belongings.
 REEVES: Madame, please, I can’t—
 VOSS: I don’t have to sit here and take this.
+<<HideSprite>>
 //
 // show cutscene and wait
 //
@@ -183,7 +198,7 @@ LENNOX: You won’t see me disagreeing with that
 title: echoStormOut
 ---
 <<ShowReeves>>
-// show sprite
+<<ShowSprite Echo Upset>>
 REEVES: Deep breaths, Ms.Proxy.
 ECHO: H-how much longer do I have to stay here..??
 REEVES: It’ll only be today and tomorrow, at most…
@@ -198,13 +213,16 @@ ECHO: Don’t lie to me! You couldn’t possibly understand the stress!!
 Before anyone can interject, ECHO begins to frantically gather her things.
 REEVES: Echo, please! Sit back down, this can be—
 <<RemoveNPC MAINHOUSE_MANAGER "ECHO">>
+<<HideSprite>>
 //
 // cutscene and wait
 //
 <<ShowLennox Neutral>>
 LENNOX: …I know her file mentioned she was rather emotional, but I hadn’t expected that.
+<<ShowLennox Question>>
 REEVES: You make it seem like she’s unstable.
 LENNOX: No, no. It makes sense. I just didn’t expect such a display.
+<<ShowLennox Frustrated>>
 REEVES: Do you think you’ll go after her?
     -> Absolutely not. She can go cry by her lonesome. 
         // 
@@ -221,9 +239,12 @@ REEVES: Do you think you’ll go after her?
 ===
 title: dracoStormOut
 ---
+<<ShowReeves>>
+<<ShowSprite Draco Question>>
 REEVES: Mx.Drift, I understand this is all cutting into your time but please understand we would like to get all of this under control.
 DRACO: And? Please remind me what this has to do with me?
 REEVES: You are a suspect. You have to be here?
+<<ShowSprite Draco Sigh>>
 DRACO: No, what I have to be doing is getting back to running my business. And you people aren’t efficient enough to allow me to go back to that. 
 REEVES: Because these things take time. It’s an individual business, Drift. You have your own schedule, no?
 DRACO: Rather insensitive for you to insinuate my time ain’t worth much in comparison to your cushy job for a major company.
@@ -231,6 +252,7 @@ REEVES: I hadn’t meant any offense—
 DRACO: You think because someone gives you your paycheck instead of you forging your own you think you can boss me around?
 REEVES: No. I simply need cooperation for just a few more—
 DRACO: Nah. Not here, I’m outta here.
+<<HideSprite>>
 //
 // cutscene and wait
 //

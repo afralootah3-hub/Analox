@@ -306,6 +306,10 @@ public class GameController : MonoBehaviour, IDataHandler
 
         if(scene.name == MainHouse)
         {
+
+            MovePlayerTo(_hasSavedPosition ? lastPlayerSpawn : spawnPlayerPos);
+
+
             if (currentDay == dayState.day3)
             {
                 mainHouseManager mainHouseM = FindFirstObjectByType<mainHouseManager>();
@@ -324,11 +328,7 @@ public class GameController : MonoBehaviour, IDataHandler
             if (!firstEntry) MenusManager.instance.AddNpcClueFromData(victimNPCDATA);
             PlayerController.instance.fixedCamera = true;
             PillManager.instance.ToggleCamButtons(false);
-            if (_hasSavedPosition)
-            {
-                MovePlayerTo(lastPlayerSpawn);
-                return;
-            }
+            
 
             MovePlayerTo(spawnPlayerPos);
             return;
@@ -363,17 +363,19 @@ public class GameController : MonoBehaviour, IDataHandler
 
         if(NavMesh.SamplePosition(position, out NavMeshHit hit, 50f, NavMesh.AllAreas))
         {
-            _playerCC.transform.position = hit.position;
+            //_playerCC.transform.position = hit.position;
             position = hit.position;
         }
         else
         {
-            _playerCC.transform.position = position;
+            //_playerCC.transform.position = position;
             Debug.LogWarning("NO NAVMESH NEAR SPAWN " + position);
         }
 
         _playerCC.transform.position = position;
         agent.enabled = true;
+        if (agent.isOnNavMesh) agent.ResetPath();
+        else agent.Warp(position);
 
        
     }
@@ -381,6 +383,12 @@ public class GameController : MonoBehaviour, IDataHandler
     public void setDay(dayState day)
     {
         currentDay = day;
+        if(day == dayState.gameEnd)
+        {
+            //credits will roll credits, end the game and clear the save data.
+            OnSceneLoad(Credits);
+            return;
+        }
         UnlockRooms();
         OnSceneLoad(MainHouse);
         //this is used to set which day dialog the npc does :D
