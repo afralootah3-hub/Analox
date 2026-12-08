@@ -1,4 +1,281 @@
-﻿title: Echo_DayOne
+﻿title: EchostartDay1
 ---
-This is an example of a Yarn Spinner script. Write your dialogue here!
+<<ShowLennox Neutral>>
+<<ShowSprite Echo Neutral>>
+ECHO: O-oh, did you need something from me?
+LENNOX: I have a few questions.
+<<jump EchoQuestions>>
+===
+title: EchoQuestions
+---
+<<ShowLennox Question>>
+    -> Present Item
+        ECHO: You wanted me to look at something..?
+        <<showDropdown GAMEMANAGER "Echo">>
+        <<jump {$next_node}>>
+    -> What do you know about the death?
+        <<ShowSprite Echo Shock>>
+        ECHO: I-I was at the table in the dining room, speaking to a few of the workers from Axiom Networks. They were surveying my work to s-see if I’d be able to intern for them.
+        <<ShowLennox Question>>
+        LENNOX: Was Cipher included in this conversation?
+        <<ShowSprite Echo Upset>>
+        <<ShowLennox Neutral>>
+        ECHO: N-no. But he did start the conversation for me. As a favor.
+        <<jump EchoQuestions>>
+    -> How do you know Cipher
+        LENNOX: Who was Cipher to you?
+        <<ShowSprite Echo Shock>>
+        ECHO: U-uhm..I-I actually don’t know him, like at all…
+        LENNOX: Oh?
+        <<ShowSprite Echo Neutral>>
+        ECHO: A-at least not beyond the few articles a-about him. But personally, we dont have any kind of r-relationship.
+        LENNOX: Why be an attendee at the party then? Are you a coworker?
+        ECHO: No, b-but my mentor Riddick is. He asked me to attend as a p-plus one.
+        <<ShowLennox Neutral>>
+        LENNOX: Curious.
+        <<jump EchoQuestions>>
+    -> Nevermind.
+        <<jump Echo_leave>>
+
+===
+
+//Interrogations (interrogations for ALL days live here :) //
+
+title: Echo_showChip_Dr1ve
+---
+<<ShowLennox Neutral>>
+<<ShowSprite Echo Shock>>
+ECHO: Oh! That’s an interesting model.
+<<ShowLennox Question>>
+
+LENNOX: What do you mean?
+<<ShowSprite Echo Neutral>>
+
+
+ECHO: O-oh! Just that, the build of the drive. I find it intriguing.
+
+LENNOX: Oh?
+<<ShowSprite Echo Shock>>
+
+
+ECHO: It isn’t a common model you’d find in many areas. But I suppose given the finances of the host it would make sense...
+<<ShowLennox Neutral>>
+
+LENNOX: You know a lot about these things, huh?
+<<ShowSprite Echo Neutral>>
+
+
+ECHO: I'm.. in grad school for these things…
+
+
+<<jump EchoQuestions>>
+===
+
+title: Echo_showWrist_Watch
+---
+<<ShowSprite Echo Neutral>>
+ECHO: ...a watch?
+<<ShowLennox Neutral>>
+
+LENNOX: Yes. It was located in the bedroom on the dresser. 
+
+ECHO: Ah..
+<<ShowLennox Question>>
+
+LENNOX: Ring any bells?
+
+ECHO: No, not personally at least
+
+LENNOX: Nothing at all?
+
+ECHO: Well, I only saw a glimpse of it on one of the other guests…though I honestly couldn’t tell if it was a pawn shop purchase or not.
+
+<<ShowLennox Question>>
+
+LENNOX: What did said person look like?
+
+ECHO: T-they were rather tall, and large in frame, but that's all I can recall…im sorry
+
+<<jump EchoQuestions>>
+===
+title: Echo_showEmptied_pill_bottle
+---
+<<ShowLennox Neutral>>
+
+LENNOX: May I ask if you know anything about these?
+<<ShowSprite Echo Shock>>
+ECHO: As in?
+<<ShowLennox Question>>
+LENNOX: I mean generally, if it helps.
+<<ShowSprite Echo Neutral>>
+ECHO: W-well, given my background , they’re to manage potential psychedelic aftereffects from new chipware.
+<<ShowLennox Frustrated>>
+LENNOX: Hm. 
+
+<<jump EchoQuestions>>
+===
+title: Echo_showBlueprints
+---
+<<ShowSprite Echo Shock>>
+<<ShowLennox Neutral>>
+
+
+ECHO: ...m-my notes…when did they…
+<<ShowLennox Frustrated>>
+
+LENNOX: Strike a cord, did I?
+<<ShowSprite Echo Upset>>
+
+
+ECHO: ...
+<<ShowLennox Neutral>>
+
+LENNOX: They’re impressively detailed. You seem to know your way around installs. Regardless of taboo.
+
+ECHO: -I was…
+<<ShowLennox Question>>
+
+LENNOX: —Out with it.
+<<ShowSprite Echo Shock>>
+
+
+ECHO: I-I had brought them with me to try and get them consulted potentially.
+
+LENNOX: –And what made you think it’d be wise to do that?
+<<ShowSprite Echo Neutral>>
+
+ECHO: Mr.V-Vector said he knew someone in a-attendance that could take a look. The f-feedback would’ve helped g-greatly with my studies..
+
+
+<<jump EchoQuestions>>
+
+===
+title: Echo_showBroken_glass
+---
+<<ShowSprite Echo Shock>>
+
+
+ECHO: That’s the glass the host was drinking out of...
+<<ShowLennox Question>>
+
+LENNOX: You saw?
+
+ECHO: Mhm. 
+<<ShowLennox Neutral>>
+
+LENNOX: What do you remember?
+<<ShowSprite Echo Neutral>>
+ECHO: There was a p-point where I saw him place the glass down while I was in the midst of a conversation. After a few minutes though, I swear I saw it in a different spot.
+
+LENNOX: -Oh? 
+
+ECHO: I’id also like to add that the volume I feel might've changed..but I’m not s-super positive about that.
+<<ShowLennox Frustrated>>
+
+LENNOX: You seem to notice a lot of things.
+
+ECHO: I-I can’t really help doing it.
+<<ShowLennox Question>>
+
+LENNOX: Did you say anything to the host?
+<<ShowSprite Echo Upset>>
+ECHO: Since I was u-unsure, I hadn’t
+<<ShowLennox Neutral>>
+
+<<jump EchoQuestions>>
+===
+title: Echo_showMiscellaneous_documents
+---
+<<ShowLennox Neutral>>
+LENNOX: I’ll ask, but I’m going to instinctually assume you don’t-
+<<ShowSprite Echo Shock>>
+ECHO: …i thought Mr.Axiom put those back in his office…
+<<ShowLennox Question>>
+LENNOX: What do you mean?
+
+ECHO: E-Earlier today, I had spoken with Mr. Axiom in his office. I saw the invoices and asked because…they’re for my friend.
+
+LENNOX: -Your friend?
+<<ShowSprite Echo Upset>>
+ECHO: Yes. Her name is Ruby…shes actually Riddick’s younger sister. I heard she was in the hospital due to an accident and that Mr.Axiom was paying for her stay whilst she recovers.
+<<ShowLennox Neutral>>
+LENNOX: ...I see. Im sorry for your hardship.
+
+<<jump EchoQuestions>>
+
+===
+title: Echo_showLogbook
+---
+<<ShowLennox Question>>
+LENNOX: Have you heard of anything related to ‘Night Wire’?
+<<ShowSprite Echo Shock>>
+ECHO: V-very little, and only neutral things. 
+<<ShowLennox Frustrated>>
+LENNOX: Do you know anyone who may have been involved? They would have had a reason to seek out Cipher.
+<<ShowLennox Neutral>>
+<<ShowSprite Echo Upset>>
+ECHO: Only Ruby...
+ECHO: A malfunction happened, and her medical providers were being d-difficult. So she went to Night Wire for a tip…
+
+LENNOX: What happened to her?
+
+ECHO: She's currently comatose…and her doctors refuse.. to help her outright. If not for Cipher, she’d still be forced into a struggle, o-or worse…
+
+<<jump EchoQuestions>>
+
+===
+title: Echo_showMedical_Records
+---
+LENNOX: Tell me, do you know anything about the type of procedure listed here?
+<<ShowSprite Echo Shock>>
+ECHO: Oh! Do you mind if I…?
+<<ShowLennox Question>>
+
+LENNOX: You may.
+<<ShowSprite Echo Neutral>>
+ECHO: …
+ECHO: F-from what I understand, these usually are just a simple direct insertion, then an internal scan to ensure all the s-systems are working optimally. 
+<<ShowSprite Echo Upset>>
+ECHO: Along with that, forced ejections can be extremely.. harmful... unless you know how to do one. 
+
+<<jump EchoQuestions>>
+
+===
+title: Echo_showEmpty_alcohol_bottle
+---
+<<ShowSprite Echo Neutral>>
+
+<<ShowLennox Neutral>>
+
+ECHO: Pricy bottle…
+
+LENNOX: Know something?
+<<ShowSprite Echo Shock>>
+
+
+ECHO: N-No, I don't drink. I know I saw it during the party. Then it was gone.
+<<ShowLennox Question>>
+
+LENNOX: Do you know who?
+
+ECHO: The tall, rogueish looking one.
+
+LENNOX: ...drift.
+<<ShowSprite Echo Neutral>>
+
+
+ECHO: S-sorry, should I know them?
+<<ShowLennox Neutral>>
+
+LENNOX: Oh, no it's fine ma’am
+
+<<jump EchoQuestions>>
+
+===
+title: Echo_leave
+---
+<<ShowLennox Neutral>>
+LENNOX: Nevermind.
+<<HideSprite>>
+<<HideLennox>>
 ===

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::npcData
   npcName: Echo
   imageTexture: {fileID: 2800000, guid: f1da4a08cd35ade498d580166933ed56, type: 3}
+  inspectSprite: {fileID: 0}
   basicDesc: Echo Proxy
   scanDesc: 'Echo is the mentee of Riddick. He has, in some form, taught her much
     of what she knows and understands about extensive tech. She has applied to Axiom
@@ -26,6 +27,6 @@ MonoBehaviour:
   reportInfoDesc: "Proxy, Echo\n26 years old\nGraduate student at xxx university
     \nOriginally from the Hammer\n\nA plus one at the party, brought by Riddick Vector.\n\nTestimonies
     state Echo was speaking to two other attendees about school-related subjects."
-  startingNode: 
+  startingNode: Echo
   currentPhase: 0
   hasScannedNPC: 0

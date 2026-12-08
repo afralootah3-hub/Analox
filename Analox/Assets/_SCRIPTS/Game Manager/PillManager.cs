@@ -473,8 +473,11 @@ public class PillManager : MonoBehaviour, IDataHandler
 
     public void StartCameraShake(float amplitude = 1f, float frequency = 1f)
     {
+
         // grab active cinemachine camera //
         ICinemachineCamera activeCam = _brain.ActiveVirtualCamera;
+        
+        
         if(_brain.ActiveVirtualCamera is CinemachineVirtualCameraBase activeVCam)
         {
             _cmNoise = activeVCam.GetComponentInChildren<CinemachineBasicMultiChannelPerlin>();
