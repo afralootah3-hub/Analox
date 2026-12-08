@@ -130,7 +130,7 @@ LENNOX: …Have a good night.
 
 <<HideLennox>>
 <<HideSprite>>
-<<EndDay GAMEMANAGER>>
+<<jump day3morningDialog>>
 
 ===
 title: day2Echo
@@ -179,7 +179,7 @@ ECHO: Well, they seemed to be friendly at some point. I guess with his sister in
 <<ShowLennox Neutral>>
 LENNOX: I see…this was helpful. Thank you
 LENNOX: This is a great help. Thank you.
-<<EndDay GAMEMANAGER>>
+<<jump day3morningDialog>>
 
 <<HideLennox>>
 <<HideSprite>>
@@ -217,10 +217,64 @@ DRACO: All I'm suggesting is that you use your little cheat sheet wisely. Consid
 LENNOX: …Go to hell.
 DRACO: You forget you’ve decided to be down here with me.
 DRACO: Good luck with the rest of your case, handsome.
-<<EndDay GAMEMANAGER>>
+<<jump day3morningDialog>>
 
 <<HideLennox>>
 <<HideSprite>>
+===
+title: day3morningDialog
+---
+<<wait 0.5>>
+<<ShowSprite Token Neutral>>
+TOKEN: Lenny, haluu, hvad så (Hello, what's up?)?
+
+LENNOX: Fine, thanks. What's the purpose of this sir?
+<<ShowLennox Frustrated>>
+TOKEN: For the upteenth time, kid, you can just call me TOKEN.
+LENNOX: I’ll pass. 
+<<ShowSprite Token Upset>>
+TOKEN: Fine, fine. Just wanted to check in. Last day of the case n all. 
+LENNOX: Oh…its been going fine, I suppose. Results should be in by end of day or tomorrow morning? Why? Are you worried?
+<<ShowSprite Token Question>>
+TOKEN: ...
+LENNOX: …sir?
+TOKEN: Listen, Lennox. Mrs.Axiom called late last night.
+LENNOX: …Oh? And she…
+<<ShowSprite Token Upset>>
+TOKEN: She wasn’t pleased. Her patience is thinner than a reed. Spent 20 ticks chewing me out regarding G.I.’s negligence and lack of efficiency with the case.
+<<ShowLennox Question>>
+LENNOX: Why would that be the case? We have the numbers.
+TOKEN: Yeah, and most of them are either about the city or international on their own jobs.
+LENNOX: oh…thats awfully frustrating.
+TOKEN: You’re right about that kid.
+<<ShowLennox Neutral>>
+LENNOX: …
+<<ShowSprite Token Question>>
+TOKEN: Look. I trust your judgement and your calls, you do good work. That's why I'm counting on you, here and now. You have to get this solved right, or it's messy for us.
+LENNOX: You…
+<<ShowSprite Token Upset>>
+TOKEN:  I knew you were on break. I’m sorry to have called you here on such short notice. With how much you work, I'm sure you could've used the rest.
+TOKEN: But please, I’m begging you…please, get this right. You have my well wishes.
+LENNOX:
+    -> I understand. I’ll do my best... Token.
+        <<ShowLennox Neutral>>
+        <<jump d3morningpt2>>
+    -> I have it handled, sir.
+        <<ShowLennox Frustrated>>
+        <<jump d3morningpt2>>
+    ->  …understood.
+        <<ShowLennox Neutral>>
+        <<jump d3morningpt2>>
+===
+title: d3morningpt2
+---
+<<ShowSprite Token Neutral>>
+TOKEN: I appreciate it, kid.
+TOKEN: Takuss’(See you)...and good luck. 
+
+<<HideLennox>>
+<<HideSprite>>
+<<EndDay GAMEMANAGER>>
 ===
 title: eof_day3
 ---
@@ -232,5 +286,3 @@ final dialog you have with reeves before the game ends
 <<EndDay GAMEMANAGER>>
 
 ===
-
-// is signifying sprite change * update later

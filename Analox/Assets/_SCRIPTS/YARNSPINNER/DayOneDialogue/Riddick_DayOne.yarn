@@ -72,7 +72,6 @@ LENNOX: I see… do you think he’d have a reason to take out the chipware?
 
 RIDDICK: It was a frantic party. Perhaps he needed a break from something scrambling his nerves.
 
-<<jump Riddick_Questions>>
 ===
 
 title: Riddick_showWrist_Watch
@@ -104,7 +103,6 @@ LENNOX: –And that means…?
 
 RIDDICK: Whatever you’d like it to, detective.
 
-<<jump Riddick_Questions>>
 
 ===
 title: Riddick_showEmptied_pill_bottle
@@ -135,7 +133,6 @@ LENNOX: Alright then. May I ask why you find this to be intriguing?
 
 RIDDICK: Well, if you asked me, id say the medication was inherently very strong, and would be taxing on the body. However, depending on how he obtained it, it’d probably be necessary.
 
-<<jump Riddick_Questions>>
 
 ===
 title: Riddick_showBlueprints
@@ -172,7 +169,6 @@ LENNOX: –I don’t think most people would be teaching a particular subject to
 
 RIDDICK: Believe what you want.
 <<endif>>
-<<jump Riddick_Questions>>
 
 ===
 title: Riddick_showBroken_glass
@@ -201,7 +197,6 @@ RIDDICK: The Grand Room.
 LENNOX: Did you ever see him drink out of this ?
 
 RIDDICK: I’m not sure. He had several drinks that night. I’m not sure of that.
-<<jump Riddick_Questions>>
 
 ===
 title: Riddick_showMiscellaneous_documents
@@ -244,7 +239,6 @@ RIDDICK: Go to hell.
 
 LENNOX: Fine, if that’s the answer you want to go with.
 <<endif>>
-<<jump Riddick_Questions>>
 
 ===
 title: Riddick_showLogbook
@@ -286,7 +280,6 @@ RIDDICK: So you assume because of that, I must have been there?
 
 LENNOX: Not exactly. Just piecing things together.
 <<endif>>
-<<jump Riddick_Questions>>
 
 ===
 title: Riddick_showMedical_Records
@@ -315,7 +308,6 @@ RIDDICK: You say, as if you know anything about our relationship.
 <<ShowLennox Neutral>>
 
 LENNOX: Fair enough, I suppose.
-<<jump Riddick_Questions>>
 
 ===
 title: Riddick_showEmpty_alcohol_bottle
@@ -347,7 +339,6 @@ LENNOX: And you didn’t see him drink from this?
 
 
 RIDDICK: No.
-<<jump Riddick_Questions>>
 
 ===
 title: Riddick_leave

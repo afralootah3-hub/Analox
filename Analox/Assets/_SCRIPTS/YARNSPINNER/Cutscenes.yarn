@@ -84,6 +84,17 @@ title: openday1
 <<AddNPC "ECHO">>
 <<AddNPC "RIDDICK">>
 
+// scan npc vars//
+<<declare $scannedVoss = false>>
+<<declare $scannedEcho = false>>
+<<declare $scannedDraco = false>>
+<<declare $scannedRiddick = false>>
+
+
+//whether u asked her abt her children
+<<declare $pesterVoss = false>>
+
+
 LENNOX: Colorful cast.
 REEVES: My thoughts exactly. How do you want to proceed
 <<jump opend1pt2>>
@@ -157,6 +168,12 @@ title: openday2
 // bedroom -> voss
 // office -> echo
 // dining room -> draco
+
+<<declare $vossD2seen = false>>
+<<declare $echoD2seen = false>>
+<<declare $dracoD2seen = false>>
+<<declare $riddickD2seen = false>>
+
 <<if CheckEnter("Bedroom") == true>>
 <<set $stormOut = "Voss">>
 <<jump vossStormOut>>

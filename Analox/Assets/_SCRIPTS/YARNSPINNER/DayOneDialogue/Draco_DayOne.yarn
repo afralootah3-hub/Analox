@@ -47,7 +47,6 @@ title: DracoQuestions1
             -> Really? You seem to not be that concerned.
                 DRACO: He ain't the first dead body I've seen in this biz.
                 DRACO: But I've already said too much.
-                <<jump DracoQuestions1>>
 -> *Ask about the victim.*
     <<ShowLennox Question>>
     LENNOX: Who was Cipher, in your opinion?
@@ -60,7 +59,6 @@ title: DracoQuestions1
     <<ShowSprite Draco Sigh>>
     DRACO: Lets just say trouble was extremely attracted to 'im.
     DRACO: He could never get away no matter how much he tried.
-     <<jump DracoQuestions1>>
 
 <<HideSprite>>
 <<HideLennox>>

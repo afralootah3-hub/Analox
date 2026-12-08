@@ -1,0 +1,69 @@
+﻿title: EchoDay2_part2
+---
+
+<<if $stormOut == "Voss">>
+<<ShowSprite Echo Upset>>
+<<ShowLennox Neutral>>
+
+ECHO: O-oh my. Is she ok?
+<<ShowLennox Question>>
+
+LENNOX: Beats me. What happened before I got here?
+<<ShowSprite Echo Shock>>
+
+
+ECHO: I-I think she was on the phone with someone before Ms.Reeves tried to calm her down.
+
+<<ShowLennox Frustrated>>
+LENNOX: Which didn’t work.
+<<ShowSprite Echo Upset>>
+
+
+ECHO: Do you know why she’d leave?
+<<ShowLennox Neutral>>
+
+LENNOX: Tensions are high. Not everyone can handle themselves.
+
+
+<<jump EchostartDay2>>
+<<endif>>
+
+<<if $stormOut == "Draco">>
+<<ShowSprite Echo Neutral>>
+
+
+LENNOX: Huh. They’re the last person I expected to leave. 
+ECHO: Hm?
+LENNOX: Did they do or say anything before I got here?
+<<ShowSprite Echo Shock>>
+
+
+ECHO: I think they were a-asking to get their watch back. But Ms.Reeves seemed to refuse since it was e-evidence. 
+LENNOX: I see. 
+
+
+<<jump EchostartDay2>>
+<<endif>>
+
+===
+title: EchostartDay2
+---
+ECHO: Um. Do you need something?
+    -> Show object
+        <<jump EchoD2_Questions>>
+    -> Who stormed out?
+        <<jump EchoDay2_part2>>
+    -> Nevermind,
+        <<jump Echo_leave>>
+
+===
+title: EchoD2_Questions
+---
+...
+<<ShowSprite Echo Neutral>>
+<<ShowLennox Question>>
+    -> Present Item
+        ECHO: You wanted me to look at something..?
+        <<showDropdown GAMEMANAGER "Echo">>
+        <<jump {$next_node}>>
+===

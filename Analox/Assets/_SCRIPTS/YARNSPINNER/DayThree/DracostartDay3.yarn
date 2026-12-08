@@ -1,0 +1,33 @@
+﻿title: DracostartDay3
+---
+DRACO: Hm..
+    -> What's your opinion on...
+        <<jump DracoD3Opinion>>
+    -> Present item
+        <<jump DracoQuestions>>
+    -> Nevermind.
+        <<jump Draco_leave>>
+===
+title: DracoD3Opinion
+---
+LENNOX: What's your opinion on..
+    -> Voss
+        LENNOX: What’s your opinion on Voss?
+        DRACO: Meh. She’s ok, I guess. I wouldn’t say she's a favorite of mine.
+        LENNOX: Would it matter if she were?
+        DRACO: Naw. I mean, she was just a safety net for Ci, in my opinion. Not much to say about that.
+        <<jump DracostartDay3>>
+    -> Echo
+        LENNOX: What’s your opinion on Echo?
+        DRACO: The little one? 
+        LENNOX: ...the…little one…?
+        DRACO: She seems good. I haven’t spoken to her at all so I don’t think there's much to say beyond that.
+        <<jump DracostartDay3>>
+    -> Riddick
+        LENNOX: What’s your opinion on Riddick?
+        DRACO: Whossat?
+        LENNOX: …sorry?
+        DRACO: I dunno who that is. I only remember those who are relevant.
+        LENNOX: …I see.
+        <<jump DracostartDay3>>
+===

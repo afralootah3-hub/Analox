@@ -1,5 +1,68 @@
-﻿title: VossDay2
+﻿title: VossDay2_part2
 ---
-VOSS:
 
+<<if $stormOut == "Echo">>
+<<ShowLennox Frustrated>>
+<<ShowSprite Voss Monotone>>
+VOSS: Poor thing.
+LENNOX: What did I miss?
+<<ShowSprite Voss Neutral>>
+VOSS: Internally, who knows? Externally, she seems to have had some form of mental breakdown. 
+<<ShowLennox Question>>
+LENNOX: I see. 
+VOSS: I’d go after her but, I’m sure you don’t need two missing suspects on your hand.
+<<ShowLennox Neutral>>
+LENNOX: No. I really don’t.
+
+<<jump VossSpeakstartDay2>>
+<<endif>>
+
+<<if $stormOut == "Draco">>
+<<ShowLennox Frustrated>>
+<<ShowSprite Voss Monotone>>
+LENNOX: Now what was that all about?
+<<ShowSprite Voss Ask>>
+VOSS: I don’t think I’m the right person to ask about that.
+<<ShowLennox Neutral>>
+LENNOX: You have no thoughts on the matter?
+<<ShowSprite Voss Neutral>>
+VOSS: Oh no, I do. I’m just choosing to keep them to myself.
+<<ShowLennox Question>>
+LENNOX: Hm. What if I wanted to know?
+<<ShowSprite Voss Monotone>>
+VOSS: Well. In another timeline, I would tell the detective that I think Draco simply lost their temper. After all, who isn’t a little sick of law enforcement?
+LENNOX: Despite us not being law enforcement?
+<<ShowSprite Voss Neutral>>
+VOSS: You’re close enough.
+
+
+<<jump VossSpeakstartDay2>>
+<<endif>>
+
+===
+title: VossSpeakstartDay2
+---
+<<ShowSprite Voss Monotone>>
+<<ShowLennox Question>>
+
+VOSS: Need something from me?
+    -> Who stormed out?
+        <<jump VossDay2_part2>>
+    -> Could you look at...
+        <<jump VossD2_Questions>>
+    -> nevermind.
+        <<jump Voss_leave>>
+
+<<if $scannedVoss == true>>
+    -> Your children...
+        <<jump VossScan>>
+<<endif>>
+===
+title: VossD2_Questions
+---
+    <<ShowSprite Voss Neutral>>
+    <<ShowLennox Question>>
+    VOSS: Oh? Did you want me to look at something?
+    <<showDropdown GAMEMANAGER "Voss">>
+    <<jump {$next_node}>>
 ===
