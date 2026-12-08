@@ -222,7 +222,7 @@ LENNOX: Is there a particular reason you feel entitled to question me on having 
 
 RIDDICK: …no.
 
-<<if HasItem("HospitalRecords_scan")>>
+<<if HasItem("Miscellaneous_documents_scan")>>
 <<ShowLennox Question>>
 
 LENNOX: Fine. Different question;

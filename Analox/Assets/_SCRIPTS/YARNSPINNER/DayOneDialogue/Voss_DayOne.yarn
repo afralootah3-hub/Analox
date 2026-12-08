@@ -122,7 +122,7 @@ title: VossQuestions
                  <<jump VossQuestions>>
 -> *Ask about the victim.*
     <<ShowLennox Question>>
-    LENNOX: Tell me abourt Cipher.
+    LENNOX: Tell me about Cipher.
     <<ShowSprite Voss Ask>>
     <<ShowLennox Frustrated>>
     VOSS: Don't you have a file for that?
@@ -140,6 +140,7 @@ title: VossQuestions
         <<ShowLennox Question>>
         LENNOX: Beyond being your brother; What did he mean to you?
         <<ShowSprite Voss Neutral>>
+        VOSS: …He was…reckless. Often made impulsive decisions for no other reason than to just see what would happen.
         VOSS: Sometimes, it's done him a lot of good, others, not so much. 
         VOSS: The last stupid thing he did…he was trying to make up for it. 
         -> Stupid thing?
@@ -217,7 +218,7 @@ LENNOX: We don’t have the means to eject media from a person.
 <<ShowSprite Voss Angry>>
 VOSS: Then HOW.
 
-<<if HasItem("ChipDrive_scan")>>
+<<if HasItem("ChipDr1ve_scan")>>
 <<ShowLennox Question>>
 LENNOX: It’s the original.
 VOSS: What? What do you mean?

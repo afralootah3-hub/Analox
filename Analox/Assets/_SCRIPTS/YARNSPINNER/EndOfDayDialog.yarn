@@ -278,11 +278,195 @@ TOKEN: Takuss’(See you)...and good luck.
 ===
 title: eof_day3
 ---
+//      PART 1  FINAL DECISION      //
+
+The culprit is.
+    -> DRACO DRIFT
+        <<jump badEnd_Draco>>
+    -> VOSS AXIOM
+        <<jump badEnd_Voss>>
+    -> RIDDICK VECTOR
+        <<jump goodEnd_Riddick>>
+    -> ECHO PROXY
+        <<jump badEnd_Echo>>
 
 
-final dialog you have with reeves before the game ends
 
-// call game end yarncommand
+===
+title: goodEnd_Riddick
+---
+After nearly two weeks, a culprit was decided on;
+RIDDICK VECTOR, 37
+
+During interrogation, RIDDICK confessed to his crime. RIDDICK alleges he wanted vengeance for the state of his younger sister, RUBY. 
+Though he claims he did not know his actions would cause Cipher’s death. 
+After his confession was brought to court, the Axiom family proceeded to press charges for homicide.
+RIDDICK won’t be leaving prison for a long time.
+
+<<jump finalReevesConvo>>
+
+===
+title: badEnd_Voss
+---
+After nearly two weeks, a culprit was decided on;
+VOSS AXIOM, 42
+Whilst detained, VOSS refused to speak on anything without the presence of her lawyer. 
+When said lawyer arrived, she proceeded to press charges to Gamma Intelligence for being wrongfully detained. 
+
+<<jump finalReevesConvo>>
+
+===
+title: badEnd_Echo
+---
+After nearly two weeks, a culprit was decided on; 
+ECHO PROXY, 26
+The young girl, in her distress, pleaded for her freedom to no avail. It wasn’t until court, and her lawyer making a case, that the evidence was brought into question. 
+
+<<jump finalReevesConvo>>
+
+===
+title: badEnd_Draco
+---
+
+After nearly two weeks, a culprit was decided on; 
+DRAGOMIR DRIFT, 35
+DRACO chose to remain silent all throughout being detained. They seemed to be deeply uninterested in questioning and only grinned at law enforcement when questioned.
+
+<<jump finalReevesConvo>>
+
+===
+title: finalReevesConvo
+---
+//      PART 3 REEVES CONVO         //
+<<ShowLennox Neutral>>
+LENNOX: Well, that wraps things up.
+<<ShowSprite Reeves Neutral>>
+REEVES: It does. Nice work as usual, Lysen.
+
+<<if $suspicion == 0>>
+    <<jump NoSus>>
+<<endif>>
+
+<<if $suspicion == 1>>
+    <<jump MidSus>>
+<<endif>>
+
+<<if $suspicion == 2>>
+    <<jump MidSus>>
+<<endif>>
+
+<<if $suspicion == 3>>
+    <<jump MidSus>>
+<<endif>>
+
+<<if $suspicion >= 4>>
+    <<jump HighSus>>
+<<endif>>
+
+
+===
+title: NoSus
+---
+//      NO SUSPICION        // 
+<<ShowLennox Frustrated>>
+
+LENNOX: Eve, can I level with you for a moment?
+
+REEVES: Hm? Lennox Lysander, getting personal? Never thought I'd see the day.
+<<ShowLennox Question>>
+
+LENNOX: It’s serious.
+
+REEVES: Oh. Sorry, go on then.
+<<ShowLennox Frustrated>>
+
+LENNOX: My brief time off wasn't a vacation. It was for me to get a procedure. 
+<<ShowSprite Reeves Question>>
+REEVES: A procedure? Are you ok?
+
+LENNOX: Not a medical one. An..an enhancement.
+<<ShowSprite Reeves Upset>>
+REEVES: …lysen…why would you do that?
+<<ShowLennox Neutral>>
+
+LENNOX: …To be entirely transparent, I felt like I was behind. I figured a chip drive would help me get ahead. 
+<<ShowSprite Reeves Neutral>>
+REEVES: Lennox, you do good work. You always have. You don’t need to get enhancements to prove something about yourself. So many people admire your honest work. You shouldn’t ruin that.
+
+LENNOX: I know. You’re right, I just…I’ll never be as far along as I want. 
+<<ShowSprite Reeves Upset>>
+REEVES: So? Is that worth your integrity?
+<<ShowLennox Frustrated>>
+
+LENNOX: …
+<<ShowSprite Reeves Neutral>>
+REEVES: I won’t press or admonish you for poor decision making…but I think you need to decide whether it’s really worth it.
+
+<<EndDay GAMEMANAGER>>
+
+===
+title: MidSus
+---
+//      SUSPICION is 1-3        //
+<<ShowSprite Reeves Question>>
+<<ShowLennox Neutral>>
+
+REEVES: Hey, have you been alright? You were acting pretty off during the investigation?
+<<ShowLennox Question>>
+LENNOX: Y-yeah, I’m alright.
+<<ShowSprite Reeves Upset>>
+
+REEVES: …I’m not sure how much I believe that. Are you saying that just because you want me to believe you’re ok?
+<<ShowLennox Frustrated>>
+
+LENNOX: …
+<<ShowSprite Reeves Upset>>
+REEVES: Our relationship has been built on trust at this point. If something is going on, I’d like to know if I can help you?
+
+LENNOX: I…I kind of did something foolish, wanting to get ahead of the game. 
+<<ShowSprite Reeves Question>>
+REEVES: Define ‘something’.
+<<ShowLennox Neutral>>
+
+LENNOX: ..an implant.
+<<ShowSprite Reeves Upset>>
+REEVES: …You…I thought you hated those?
+<<ShowLennox Frustrated>>
+LENNOX: I do. Really. Just…I don’t know. I suppose I felt desperate. 
+<<ShowSprite Reeves Question>>
+REEVES: For what? You make it sound as if no one in G.I. would approve of your work.
+
+LENNOX: I figure it’d make me more efficient. 
+<<ShowSprite Reeves Upset>>
+REEVES: Efficiency doesn’t matter if you’re going to sacrifice integrity for it. You may want to think about that.
+
+<<EndDay GAMEMANAGER>>
+
+===
+title: HighSus
+---
+//      SUSPICION is 4-5        //
+<<ShowSprite Reeves Question>>
+REEVES: Lysen?
+LENNOX: Yes, Eve?
+REEVES: Do you want to explain the medication you’ve been taking throughout the investigation?
+LENNOX: …I have no clue what you mean.
+<<ShowSprite Reeves Upset>>
+REEVES: Lennox, you are one of the worst liars known to the Aegis. Please cut the act.
+LENNOX: …
+<<ShowSprite Reeves Question>>
+REEVES: Please don’t tell me they're for what I think they’re for…
+LENNOX: …i’m sorry.
+<<ShowSprite Reeves Upset>>
+REEVES: Lysen, why? This could compromise your career.
+LENNOX: We have people like Token on this team that could handle these situations easily. His methods are madness, yet they're still methods that work. I guess I wanted a taste of what that felt like.
+<<ShowSprite Reeves Question>>
+REEVES: …Was it worth it?
+LENNOX: I…don’t know.
+<<ShowSprite Reeves Upset>>
+REEVES: It might be worth your time to think about that. For your sake, I won’t report this, but I think it’d do you some good to think over your actions. I hope you’ll make the right choice.
+
+
 <<EndDay GAMEMANAGER>>
 
 ===

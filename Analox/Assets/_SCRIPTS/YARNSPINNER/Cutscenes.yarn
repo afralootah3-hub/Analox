@@ -1,7 +1,7 @@
 ﻿title: PrologueIntro
 ---
 <<ShowCutsceneIndex 0>>
-<<declare $suspicion = 0>> //tracker for reeves goes from 0-10 or 0-5 and above 5 is bad endings 
+<<declare $suspicion = 0>> //tracker for reeves goes from 0-5 and above 5 is bad ending 
 ???: ...
 <<ShowLennox Question>>
 <<ShowSprite Pharmacist Sus>>
@@ -198,7 +198,7 @@ title: vossStormOut
 VOSS: This is ridiculous.
 REEVES: Madame, please. We’re trying our best to—
 <<ShowSprite Voss Angry>>
-VOSS: You clueless f—cks spend over a week rummaging through all of my baby brother’s belongings and now you spend four more days accosting me? And on top of that, you have the nerve to rifle through his bedroom like it means nothing?!
+VOSS: You clueless f—cks spend over a week rummaging through all of my baby brother’s belongings and now you spend four more days accusing me? And on top of that, you have the nerve to rifle through his bedroom like it means nothing?!
 REEVES: Mrs.Axiom I assure you; we’re following the proper procedures. There was crucial evidence in that room. It will be extremely helpful for the process of finalizing the case…
 VOSS: This is just…you all are disgusting! Your questions, your careless “rifling”, all of it! We should’ve just called the police.
 REEVES: Are you sure you would want that? Theres more freedom and obligation with us then there is with law enforcement. Don’t—
@@ -229,11 +229,10 @@ ECHO: And if I’m b-blamed for this mess?!
 REEVES: Unless there's reason to believe you are, there’s no reason to see you detained. It’ll all be OK—
 ECHO: NO! It wont! You can’t guarantee that!!
 REEVES: Ech—
-ECHO, visibly in tears: My entire career is going to be tainted…all because I listened about attending this s-stupid party…
+ECHO,: My entire career is going to be tainted…all because I listened about attending this s-stupid party…
 ECHO: A-and I don’t even KNOW THE DECEASED!
 REEVES: I understand your fear, but—
 ECHO: Don’t lie to me! You couldn’t possibly understand the stress!!
-Before anyone can interject, ECHO begins to frantically gather her things.
 REEVES: Echo, please! Sit back down, this can be—
 <<RemoveNPC MAINHOUSE_MANAGER "ECHO">>
 <<HideSprite>>
