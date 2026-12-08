@@ -35,8 +35,7 @@ title: NoPills
 ===
 title: NoItemsInInventory
 ---
-Placeholder line if the player chooses to interrogate a suspect on the action wheel
-but they don't have anything in their inventory.
+hm
 ===
 title: testIntroSequence
 ---
@@ -44,7 +43,6 @@ title: testIntroSequence
 ===
 title: blockExit
 ---
-// this dialog will play if the player is attempting to leave the house but
-// hasn't entered a room that day. 
+
 I should look around more before leaving.
 ===

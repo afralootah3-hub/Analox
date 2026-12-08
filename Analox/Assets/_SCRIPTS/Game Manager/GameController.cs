@@ -97,6 +97,28 @@ public class GameController : MonoBehaviour, IDataHandler
 
     }
 
+    public void OnScannedNPC(string name)
+    {
+
+        if(name == "Voss")
+        {
+            storage.SetValue("$scannedVoss", true);
+
+        }
+        if(name == "Draco")
+        {
+            storage.SetValue("$scannedDraco", true);
+        }
+        if(name == "Echo")
+        {
+            storage.SetValue("$scannedEcho", true);
+        }
+        if(name == "Riddick")
+        {
+            storage.SetValue("$scannedRiddick", true);
+        }
+    }
+
     private bool TryGetPlayerCC()
     {
         if(_playerCC != null)

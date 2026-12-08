@@ -1,0 +1,64 @@
+﻿title: RiddickDay2_part2
+---
+
+<<if $stormOut == "Voss">>
+
+<<ShowSprite Riddick Upset>>
+<<ShowLennox Neutral>>
+RIDDICK: Hm. Never thought I’d see Voss lose her composure like THAT.
+<<ShowLennox Question>>
+LENNOX: Is that not usual?
+<<ShowSprite Riddick Neutral>>
+RIDDICK: Not in the slightest. She’s usually extremely composed. Guess she must be really tired of all of this.
+LENNOX: Hm.
+
+<<jump RiddickstartDay2>>
+<<endif>>
+
+<<if $stormOut == "Draco">>
+<<ShowSprite Riddick Upset>>
+RIDDICK: And there goes the junkman. 
+<<ShowLennox Frustrated>>
+LENNOX: Wow. Didn’t think you had a rude bone in your body.
+<<ShowSprite Riddick Ask>>
+RIDDICK: It’s been there the whole time.
+LENNOX: Why did they leave?
+<<ShowSprite Riddick Neutral>>
+RIDDICK: Guess they felt they had better things to do then get accosted by rich folk.
+
+<<jump RiddickstartDay2>>
+<<endif>>
+
+<<if $stormOut == "Echo">>
+<<ShowSprite Riddick Upset>>
+<<ShowLennox Neutral>>
+
+RIDDICK: I should go after her.
+<<ShowLennox Frustrated>>
+LENNOX: I wouldn’t advise doing that.
+<<ShowSprite Riddick Neutral>>
+RIDDICK: Why? You’ll stop me?
+<<ShowLennox Question>>
+LENNOX: Do you want to test that theory?
+<<ShowSprite Riddick Upset>>
+RIDDICK: …You’re heartless.
+<<ShowLennox Frustrated>>
+LENNOX: I have a job to do. You leaving would make it harder.
+
+
+<<jump RiddickstartDay2>>
+<<endif>>
+===
+
+title: RiddickstartDay2
+---
+RIDDICK: ...need something?
+<<ShowLennox Neutral>>
+<<ShowSprite Riddick Neutral>>
+    -> present item
+        <<jump RiddickItem>>
+    -> Who stormed out?
+        <<jump RiddickDay2_part2>>
+    -> Nevermind.
+        <<jump Riddick_leave>>
+===

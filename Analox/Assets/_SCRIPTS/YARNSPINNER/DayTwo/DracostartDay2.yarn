@@ -1,0 +1,42 @@
+﻿title: DracoD2_part2
+---
+<<if $stormOut == "Echo">>
+<<ShowLennox Frustrated>>
+<<ShowSprite Draco Neutral>>
+DRACO: Well well, looks like little miss softie finally had enough.
+LENNOX: You do realize it's rude to name-call another suspect all due to having a different temperment, no?
+<<ShowSprite Draco Sigh>>
+DRACO: I could bet money on whether that actually made a difference to you, and come out rich. 
+LENNOX: Please. I’m not that heartless.
+DRACO: That seems a little hard to believe.
+
+<<jump DracostartDay2>>
+<<endif>>
+
+<<if $stormOut == "Voss">>
+<<ShowSprite Draco Sigh>>
+DRACO: Huh. I'm shocked she lasted this long.
+<<ShowLennox Question>>
+LENNOX: What makes you say that?
+<<ShowSprite Draco Question>>
+DRACO: I mean, think about it. Brother died, mom’s a wreck, dealing with the press. You’d think the pressure would’ve killed her by now.
+<<ShowLennox Neutral>>
+LENNOX: Hm. She's a strong person.
+<<ShowSprite Draco Sigh>>
+DRACO: Don’t matter how strong you are or think you are. Everyone’s got a breaking point.
+
+
+<<jump DracostartDay2>>
+<<endif>>
+
+===
+title: DracostartDay2
+---
+DRACO: Need something?
+    -> Present item
+        <<jump DracoQuestions>>
+    -> Who stormed out?
+        <<jump DracoD2_part2>>
+    -> Nevermind.
+        <<jump Draco_leave>>
+===

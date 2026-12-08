@@ -1,0 +1,36 @@
+﻿title: RiddickstartDay3
+---
+RIDDICK: ...
+    -> What's your opinion on..
+        <<jump RiddickOpinion>>
+    -> Present item
+        <<jump RiddickItem>>
+    -> Nevermind.
+        <<jump Riddick_leave>>
+
+===
+title: RiddickOpinion
+---
+LENNOX: What's your opinion on...
+    -> Voss
+        LENNOX: What’s your opinion on Voss?
+        RIDDICK: She's a reliable woman. Even when she's sick of someone, she’ll go out of her way to help in some fashion. I can see where Cipher got the inclination from.
+        LENNOX: Oh?
+        RIDDICK: He looked up to her a lot. While I think she’d deny it, a lot of her good qualities, Cipher took up. She's just a good person who cares about her family.
+        <<jump RiddickstartDay3>>
+    -> Draco
+       LENNOX: What’s your opinion on Draco?
+        RIDDICK: They…do I have to answer that?
+        LENNOX: I’d prefer if you did. 
+        RIDDICK: …they seem…I don’t know what to make of them to be honest. Not bad but, they rub me the wrong way. 
+        LENNOX: How come?
+        RIDDICK: They just seem…shady.
+        <<jump RiddickstartDay3>>
+    -> Echo
+        LENNOX: What’s your opinion on Echo?
+        RIDDICK: She’s brilliant. An excellent mentee with a lot ahead of her. 
+        LENNOX: You seem to hold her in high regard.
+        RIDDICK: Why wouldn't I? She learned from the best. She deserves success. 
+        LENNOX: Assuming she isn’t found guilty, I hope she gets that success you believe she's owed.
+        <<jump RiddickstartDay3>>
+===

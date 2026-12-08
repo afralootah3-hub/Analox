@@ -437,18 +437,10 @@ public class UiManager : MonoBehaviour
     #region NPC Interaction stuff
     public void OnScannedNPC() //called by button 
     {
-        // pull the scan desc (AND UPDATE TO CORKBOARD INFO? Or this gets updated on  manager?? i forgot)
-        /*
-        npcInspectPanel.gameObject.SetActive(true);
-        scanInfoTMP.text = nData.scanDesc;
-        isInspectingNPC = true;
-        if (nData.hasScannedNPC) return;
-        MenusManager.instance.notifPopUp("Updated corkboard \n [TAB]");
-        _pillmanager.SetSanity(-1);
-        nData.hasScannedNPC = true;
-        */
+        
+        
+        GameController.instance.OnScannedNPC(_npcDataCache.npcName);
 
-        // when hit the button to scan display text, and later add some cool animations or smth 
         if (_npcDataCache == null) return;
         if (_npcDataCache.hasScannedNPC) return;
         isInspectingNPC = true;
@@ -488,6 +480,7 @@ public class UiManager : MonoBehaviour
 
         if (_npcDataCache.hasScannedNPC)
         {
+            GameController.instance.OnScannedNPC(_npcDataCache.npcName);
             scanInfoTMP.text = _npcDataCache.scanDesc;
             npcScanDesc.alpha = 1; // make it visible
             scanNpcButton.SetActive(false); //get rid of button

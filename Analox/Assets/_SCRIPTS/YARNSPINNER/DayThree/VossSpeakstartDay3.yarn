@@ -1,0 +1,72 @@
+﻿title: VossSpeakstartDay3
+---
+<<ShowSprite Voss Monotone>>
+VOSS: When will this end..
+    -> Present item
+        <<jump VossD2_Questions>>
+    -> What's your opinion on..
+        <<jump VossD3_Questions>>
+    -> nevermind.
+        <<jump Voss_leave>>
+===
+title: VossD3_Questions
+---
+LENNOX: What's your opinion on..
+    -> Draco
+        <<ShowLennox Question>>
+        LENNOX: What’s your opinion on Draco?
+        <<ShowSprite Voss Neutral>>
+        VOSS: What’s there to say about him?
+        <<ShowLennox Neutral>>
+        LENNOX: Whatever you feel inclined to say, I suppose.
+        VOSS: They’re scum of the worst variety.
+        LENNOX: Oh. Those are strong feelings you have there.
+        <<ShowSprite Voss Neutral>>
+        VOSS: You’re the one that asked for my opinion on them. That’s my opinion.
+        <<ShowLennox Question>>
+        LENNOX: Fair enough. Is there a particular reason you feel that way?
+        <<ShowSprite Voss Monotone>>
+        VOSS: If Cipher wasn’t involved with them, then he wouldn’t have died this early into his life.
+        LENNOX: What do you mean by that?
+        <<ShowSprite Voss Ask>>
+        VOSS: Cipher was an investor in Draco’s business. Always trying to help them in some way. 
+        <<ShowSprite Voss Monotone>>
+        VOSS: No matter how kind it was, though, it always got him into more trouble than necessary.
+        VOSS: In my opinion, had Cipher left Night Wire when he originally said he would, maybe he would still be alive today. 
+        <<jump VossSpeakstartDay3>>
+    -> Riddick
+        LENNOX: What’s your opinion on Riddick?
+        <<ShowSprite Voss Ask>>
+        VOSS: He’s…fine, I guess.
+        <<ShowLennox Question>>
+        LENNOX: Just ‘fine’?
+        <<ShowSprite Voss Monotone>>
+        VOSS: I don’t see any reason to have much of an opinion on him. That’s Cipher’s friend, not mine. 
+        <<ShowLennox Neutral>>
+        LENNOX: It’s a little hard to believe you have absolutely no opinion of Riddick. They were friends for decades, no? You must have some thoughts about him.
+        VOSS: I guess..I don’t really know why he’s here. Or at least, why he attended the afterparty.
+        LENNOX: Oh? Why do you say that?
+        VOSS: The two of them had a bit of a falling out. Stopped talking for months. Then suddenly, they’re back to being friendly. It..puzzles me.
+        <<ShowLennox Question>>
+        LENNOX: Interesting.
+        <<ShowLennox Neutral>>
+        VOSS: Men, I tell you.
+        LENNOX: …
+        VOSS: What?
+        LENNOX: Nothing.
+        <<jump VossSpeakstartDay3>>
+    -> Echo
+        <<ShowLennox Neutral>>
+        LENNOX: What’s your opinion on Echo?
+        <<ShowSprite Voss Ask>>
+        VOSS: From what little I’ve seen of her? I don’t have much to say.
+        LENNOX: Not much doesn’t exactly mean nothing. 
+        <<ShowSprite Voss Neutral>>
+        VOSS: Well, she strikes me as a bright mind. Genuinely kind. It’s frightening.
+        <<ShowLennox Question>>
+        LENNOX: Interesting word choice.
+        <<ShowSprite Voss Monotone>>
+        VOSS: In a world like this one, pure kindness is terrifying nowadays. That’s how you get hurt.
+        LENNOX: I can’t say I disagree.
+        <<jump VossSpeakstartDay3>>
+===

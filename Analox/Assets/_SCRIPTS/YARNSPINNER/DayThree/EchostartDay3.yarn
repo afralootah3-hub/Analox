@@ -1,0 +1,39 @@
+﻿title: EchostartDay3
+---
+ECHO: ...um 
+    -> What's your opinion on..
+        <<jump EchoD3Opinion>>
+    -> Present Item
+        <<jump EchoD2_Questions>>
+    -> Nevermind.
+        <<jump Echo_leave>>
+===
+title: EchoD3Opinion
+---
+LENNOX: What's your opinion on..
+    -> Voss
+        LENNOX: What’s your opinion on Voss?
+        ECHO: Ms.Axiom strikes me as a g-generous woman. A-at least, with all things considered. 
+        LENNOX: Is that opinion based on the party or public opinion?
+        ECHO: Both? I mean, from how little we interacted, she was just very respectful. A-and kind. I feel horrible for her family having to experience this.
+        <<jump EchostartDay3>>
+    -> Draco
+        LENNOX: What’s your opinion on Draco?
+        ECHO: …they make me uncomfortable.
+        LENNOX: Huh. Any particular reason?
+        ECHO: I don’t know…they just give me really…really bad vibes. I don’t think I like them..
+        LENNOX: Hm. I see.
+        ECHO: I-is that bad?
+        LENNOX: You’re a grown woman entitled to your opinion. So I'd say no.
+        <<jump EchostartDay3>>
+    -> Riddick
+        LENNOX: What’s your opinion on Riddick?
+        ECHO: He’s a good teacher…
+        LENNOX: That’s it?
+        ECHO: Well, personally, he remains rather closed off. It’s hard to approximate anything about him beyond his work. 
+        LENNOX: How long have you been his mentee?
+        ECHO: 2 years.
+        LENNOX: But you don;’t have much to say about him?
+        ECHO: W-with all due respect, he doesn’t give me much to be a-able to   
+        <<jump EchostartDay3>>
+===
