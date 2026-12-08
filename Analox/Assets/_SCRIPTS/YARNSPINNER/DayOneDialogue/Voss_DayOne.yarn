@@ -1,150 +1,102 @@
-﻿title: VossstartDay1
+﻿title: VossSpeakstartDay1
 ---
-<<jump playtestNode>>
-This is an example/Reference of how to set up dialog
-
-The first node of Dialog MUST be named in this manner
-The Starting Node set in the NPCData scriptable object attached
-to the npcInteract
-AND 'startDay1' or 'startDay2/3/4' depending on what day this dialog is for
-
-! its best to keep all dialog for a character across days on one big YS script,
-and break it up into different days instead of multiple scripts
-
-How to check if player has an item?
-
-You can check if the player has obtained evidence that has either been
-SCANNED or NOT SCANNED using this command. 
-
-<<if HasItem("objectID")>>
-if the player has that object then anything written here
-will be run 
-
-! the objectID is the OBJECT HOLDERS NAME 
-^ the inspectable object that has the interactableObj script 
-NOT ITS CHILD 
-<<endif>>
-
-! if you want to check if the player has an item that 
-WAS SCANNED. then you run this command a little differently.
-<<if HasItem("objectID_scan")>>
-
-! this will be the same objectID but with _scan 
-^^^ do not edit the gameobject's name to include _scan,
-the scripts will automatically add it to inventory with that 
-
-<<endif>>
-
-<<jump VOSSintro>>
-===
-title: VOSSintro
----
-<<AddNPC "VOSS">>
-REEVES: Voss Axiom, 42. She’s the COO of Axiom Networks.
-LENNOX: Nova Axiom’s eldest daughter, then?
-REEVES: She is. She supposedly helped organize the party; encouraged it even, with the help of her husband.
-LENNOX: Why would she even be on this list? Shouldn’t she have already been interviewed?
-REEVES: Should’ve been, yes. She refused to participate in any kind of interviews while in mourning. We had to press hard just for her to agree to come here today.
-LENNOX: Sounds like a delightful character.
--> *Approach.*
-    VOSS: Hm? Can I help you?
-    LENNOX: Considering this an investigation, I assume we can help each other, actually.
-    VOSS: Oh? Are you the new investigator? 
-    LENNOX: For the remainder of this case, yes.
-    VOSS: How delightful. I hope you aren't as incompetent as the others.
--> *Move on.*
-    LENNOX: Let's move on.
-    //<<jump ActOneSceneTwoDashTwo>>
-===
-
-title: VossSpeakstartDay1
----
+<<ShowSprite Voss Monotone>>
 VOSS: I see you're done with your snooping around, Lysander.
+<<ShowLennox Neutral>>
 VOSS: In which case I suppose I'm next on the chopping block?
+    -> I have some questions for you
+        <<jump VossQuestions>>
+    -> nevermind.
+        <<jump Voss_leave>>
+===
+title: VossQuestions
+---
+...
 -> *Present item*
+    <<ShowSprite Voss Neutral>>
+    <<ShowLennox Question>>
     VOSS: Oh? Did you want me to look at something?
     <<showDropdown GAMEMANAGER "Voss">>
     <<jump {$next_node}>>
 -> *Ask about her*
+    <<ShowSprite Voss Ask>>
     VOSS: What business do you have to know about me? You’re here to find out what happened to my idiot brother.
-    //LENNOX:
     -> *Persist.*
+        <<ShowLennox Question>>
+        <<ShowSprite Voss Monotone>>
         VOSS: Lovely, you’re one of those.
         VOSS: What would you even want to know that isn't already globally known?
+        <<ShowSprite Voss Neutral>>
         VOSS: Eldest Daughter of Nova Axiom, PR rep, planning, syncing. 
         VOSS: There’s nothing special to it. I’m just a woman who keeps up with her job.
+         <<jump VossQuestions>>
     -> *Let up.*
+        <<ShowSprite Voss Monotone>>
         VOSS: That's what I figured.
 -> *Ask about the party.*
+        <<ShowLennox Neutral>>
         LENNOX: Where were you located during the after party?
+        <<ShowSprite Voss Ask>>
         VOSS: Wouldn't that be in one of your little files?
+        <<ShowLennox Frustrated>>
         LENNOX: I want to hear from you directly where you were during the party.
+        <<ShowSprite Voss Neutral>>
         VOSS: I was speaking to my mother and Cipher in the dining room. 
+        <<ShowSprite Voss Ask>>
         VOSS: We were discussing logistics about Cipher taking the new position.
+        <<ShowLennox Question>>
         LENNOX: I see.
         -> What of when he passed on, then?
-            VOSS: ...I was franyly taken aback.
+            <<ShowSprite Voss Monotone>>
+            <<ShowLennox Neutral>>
+            VOSS: ...I was frankly taken aback.
             VOSS: I watched him take a sip of his drink then choke.
+            <<ShowSprite Voss Neutral>>
             VOSS: He dropped his glass, scratched at his neck, then fell to the ground.
             VOSS: It was...
             VOSS: ..I-I don't have words.
+            <<ShowLennox Question>>
             -> And afterwards?
+                <<ShowSprite Voss Monotone>>
                 VOSS: I didn't stay for "an afterwards".
                 VOSS: I just, left.
+                 <<jump VossQuestions>>
 -> *Ask about the victim.*
+    <<ShowLennox Question>>
     LENNOX: Tell me abourt Cipher.
+    <<ShowSprite Voss Ask>>
+    <<ShowLennox Frustrated>>
     VOSS: Don't you have a file for that?
     LENNOX: I believe personal relationships matter here as well.
+    <<ShowLennox Neutral>>
+    <<ShowSprite Voss Monotone>>
     VOSS: ...as a person, he's stupid. Reckless, and impulsive.
+    <<ShowSprite Voss Neutral>>
     VOSS: But he has a heart of gold. Which is rare to see in this city.
     VOSS: Always wanting to help those who couldn't help themselves.
     VOSS: Had mom not wanted to retire, I'm sure he would've kept on with what he was doing.
     -> Who was Cipher to you?
+        <<ShowSprite Voss Ask>>
         VOSS: …How do you mean?
+        <<ShowLennox Question>>
         LENNOX: Beyond being your brother; What did he mean to you?
+        <<ShowSprite Voss Neutral>>
         VOSS: Sometimes, it's done him a lot of good, others, not so much. 
         VOSS: The last stupid thing he did…he was trying to make up for it. 
         -> Stupid thing?
             VOSS: Monumentally. 
+            <<ShowLennox Neutral>>
+            <<ShowSprite Voss Ask>>
             VOSS: He never told me the specifics, but I trusted him. 
             VOSS: I know he just wanted to help someone who didn't have the means.
+            <<ShowSprite Voss Monotone>>
             VOSS: It feels as if him having a big heart got him targeted and killed.
             VOSS: As stupid as he was…Cipher didn’t deserve that. At all.
-
-
+             <<jump VossQuestions>>
+-> Nevermind.
+    <<jump Voss_leave>>
 
 ===
-title: VossQuestions
----
-<<if HasItem("Wrist Watch")>>
--> *Show her the wrist watch.*
-    VOSS: Oh. That old thing? It was a gift Cipher gave to the sleazeball a few years back.
-    -> Drift?
-        VOSS: Precisely
-        -> A gift? For what?
-            VOSS: From what Cipher said, Draco pulled off something huge for him. That watch was a thank you. 
-            VOSS: Besides, let's be realistic. Drift couldn’t afford something like this.
-            -> You're implying the existence of an interesting bond.
-                VOSS: Who am I to say? Cipher always had an interesting fixation for strays. Much to the family’s dismay. 
-                VOSS: It’s never ended well, and now look at him.
-
-<<endif>>
-
-<<if HasItem("Emptied pill bottle")>>
--> *Show her the emptied pill bottle.*
-    VOSS: He still hasn’t thrown out the damn-
-    VOSS: ...slob of a man.
-    -> You know what these are?
-        VOSS: Of course I do; those are Cipher’s old meds.
-        –> For?
-            VOSS: His install. But he stopped needing to take them about half a year ago. Guess he never finished them until somewhat recently.
-            -> May I ask how and why you know that?
-                VOSS: Is that actually any of your business?
-                -> Considering its an install that killed him, I think it’s at least fair to know if the medicine had anything to do with it.
-                    VOSS: …you investigators are so, incredibly stingy. Look it up.
-<<endif>>
-===
-
         //LENNOX: Classic life you have there.
         //VOSS: What are you saying?
         //LENNOX: Husband, two children. Good job. 
@@ -175,17 +127,244 @@ title: VossQuestions
        // VOSS: I’m done talking to you.
 title: Voss_showWrist_Watch
 ---
+<<ShowSprite Voss Monotone>>
+<<ShowLennox Neutral>>
 VOSS: Oh. That old thing? It was a gift Cipher gave to the sleazeball a few years back.
+-> Drift?
+    <<ShowSprite Voss Neutral>>
+    <<ShowLennox Question>>
+    VOSS: Precisely
+    -> A gift? For what?
+        <<ShowSprite Voss Ask>>
+        VOSS: From what Cipher said, Draco pulled off something huge for him. That watch was a thank you. 
+        <<ShowSprite Voss Monotone>>
+        <<ShowLennox Neutral>>
+        VOSS: Besides, let's be realistic. Drift couldn’t afford something like this.
+        -> You're implying the existence of an interesting bond.
+            <<ShowSprite Voss Neutral>>
+            VOSS: Who am I to say? Cipher always had an interesting fixation for strays. Much to the family’s dismay. 
+            VOSS: It’s never ended well, and now look at him.
 ===
 title: Voss_showEmptied_pill_bottle
 ---
-VOSS: He still hasn’t thrown out the—...slob of a man.
+<<ShowSprite Voss Angry>>
+<<ShowLennox Question>>
+VOSS: He still hasn’t thrown out the damn-
+VOSS: ...slob of a man.
+    -> You know what these are?
+        <<ShowSprite Voss Monotone>>
+        <<ShowLennox Neutral>>
+        VOSS: Of course I do; those are Cipher’s old meds.
+        –> For?
+            <<ShowSprite Voss Neutral>>
+            VOSS: His install. But he stopped needing to take them about half a year ago. Guess he never finished them until somewhat recently.
+            -> May I ask how and why you know that?
+                <<ShowSprite Voss Ask>>
+                VOSS: Is that actually any of your business?
+                -> Considering its an install that killed him, I think it’s at least fair to know if the medicine had anything to do with it.
+                    <<ShowSprite Voss Monotone>>
+                    <<ShowLennox Frustrated>>
+                    VOSS: …you investigators are so, incredibly stingy. Look it up.
+                    <<if HasItem("Pills_scan")>>
+                    VOSS: Besides, you seem like you’re asking questions you already have the answer to at this point. Don’t waste my time.
+                    <<endif>>
 ===
 title: Voss_showChip_Dr1ve
 ---
+<<ShowLennox Neutral>>
+<<ShowSprite Voss Neutral>>
 VOSS: …how do you have that?
+
+LENNOX: do you mean?
+<<ShowLennox Question>>
+<<ShowSprite Voss Ask>>
+VOSS: It was…he… it was in his neck. HOW do you HAVE that?
+
+VOSS: Did you force an ejection?
+<<ShowLennox Frustrated>>
+LENNOX: We don’t have the means to eject media from a person.
+<<ShowSprite Voss Angry>>
+VOSS: Then HOW.
+
+<<if HasItem("ChipDrive_scan")>>
+<<ShowLennox Question>>
+LENNOX: It’s the original.
+VOSS: What? What do you mean?
+<<ShowSprite Voss Neutral>>
+LENNOX: This one has Cipher’s actual data on it. 
+VOSS: And how would you reckon that's possible?
+LENNOX: what we’re here to find out.
+<<endif>>
+
+<<HideSprite>>
+<<HideLennox>>
+
+===
+title: Voss_showBlueprints
+---
+<<ShowSprite Voss Neutral>>
+<<ShowLennox Neutral>>
+VOSS: Whose are those?
+<<ShowLennox Question>>
+
+LENNOX: I was hoping you’d tell me that.
+<<ShowSprite Voss Ask>>
+<<ShowLennox Neutral>>
+
+VOSS: I have no clue. I did see the Proxy girl that’s here holding onto it? 
+<<ShowSprite Voss Monotone>>
+LENNOX: don’t say…
+
+VOSS: She at least showed him a notebook similar to this one.
+
+LENNOX: When was this?
+
+VOSS: During the main party. Say, just before 9 if i had to recall specifics.
+
+LENNOX:  see. Noted.
+<<HideSprite>>
+<<HideLennox>>
+
+===
+title: Voss_showBroken_glass
+---
+<<ShowSprite Voss Monotone>>
+<<ShowLennox Question>>
+
+LENNOX: you know if Cipher was ever drinking from this glass?
+
+VOSS: If it was near where he collapsed, then I’d assume so.
+<<ShowSprite Voss Neutral>>
+LENNOX: ...Question; what were his drinking habits like?
+
+VOSS: He isn’t supposed to drink anything above a certain ABV content. Side effects of his installation. -How so?
+<<ShowSprite Voss Monotone>>
+VOSS: The alcohol causes an instability in the nervous system that directly affects the systems of his chip. It could cause a crash.
+<<ShowLennox Neutral>>
+LENNOX: Hm.
+<<ShowSprite Voss Neutral>>
+VOSS: Why do you ask?
+
+LENNOX:  whatever he drank had to have had quite a bit in it. It reeks.
+<<ShowSprite Voss Ask>>
+VOSS: But…he had cider that night, not a drink.
+<<ShowSprite Voss Monotone>>
+<<ShowLennox Frustrated>>
+
+LENNOX:  means he was spiked.
+
+VOSS: …i-i think I need a moment…
+<<HideSprite>>
+<<HideLennox>>
+
+===
+title: Voss_showMiscellaneous_documents
+---
+<<ShowLennox Neutral>>
+<<ShowSprite Voss Monotone>>
+LENNOX: idea what these are?
+<<ShowLennox Question>>
+VOSS: Invoices. 
+
+LENNOX: whom? Cipher?
+<<ShowSprite Voss Neutral>>
+VOSS: No.
+<<ShowLennox Neutral>>
+LENNOX: whose then?
+<<ShowSprite Voss Ask>>
+VOSS: Did you hear news about the shooting on fifth, six months ago?
+
+LENNOX: recall, yes.
+<<ShowSprite Voss Neutral>>
+VOSS: That’s where Cipher decided to be. 
+
+LENNOX: see. Then why aren’t the invoices for him.
+<<ShowSprite Voss Monotone>>
+VOSS: They're for someone who got caught in the crossfire. A family friend. He felt responsible, so he chose to pay the literal price
+<<HideSprite>>
+<<HideLennox>>
+
+===
+title: Voss_showLogbook
+---
+<<ShowSprite Voss Monotone>>
+<<ShowLennox Neutral>>
+LENNOX: like your brother was a busy man.
+<<ShowLennox Question>>
+VOSS: You’d do well not to remind me of that fact.
+
+LENNOX: why's that?
+
+VOSS: I’m simply not invested in what he does in his free time.
+<<ShowLennox Frustrated>>
+LENNOX: find that a bit hard to believe considering how many of these objects have strings back to you
+<<ShowSprite Voss Angry>>
+
+VOSS: That sounds like an accusation.
+LENNOX: ...
+<<ShowSprite Voss Neutral>>
+VOSS: Listen, for what it’s worth, I’m uninvolved from this because I didn’t want to know anything about the underground nonsense that he does.That’s Draco’s domain.
+<<ShowLennox Neutral>>
+LENNOX: You seem to dislike Mx.Drift.
+<<ShowSprite Voss Monotone>>
+VOSS: Don’t even get me started.
+<<HideSprite>>
+<<HideLennox>>
+
+===
+title: Voss_showMedical_Records
+---
+<<ShowLennox Neutral>>
+<<ShowSprite Voss Monotone>>
+LENNOX: These belong to Cipher?
+
+VOSS: They do. But not where they’re supposed to be. 
+<<ShowSprite Voss Neutral>>
+LENNOX: where are they usually?
+<<ShowLennox Question>>
+
+VOSS: In a folder kept in a lockbox. 
+<<ShowLennox Neutral>>
+LENNOX: Curious. Do you think anyone would have a reason to break into your brothers’ lockbox?
+
+VOSS: Not that I know of? It’s not like he has any business secrets to be keeping his hands on. Or at least, not of AN.
+<<HideSprite>>
+<<HideLennox>>
+
+===
+title: Voss_showEmpty_alcohol_bottle
+---
+<<ShowLennox Question>>
+
+<<ShowSprite Voss Ask>>
+VOSS: I'm shocked he still has that.
+
+LENNOX: How long has this been around?
+<<ShowSprite Voss Neutral>>
+VOSS: A few years; it was a housewarming gift from a relative.
+<<ShowLennox Neutral>>
+
+LENNOX: Was Cipher a collector of some kind?
+
+VOSS: not really. If so, it’d be for house parties, and not for himself.
+
+
+<<if HasItem("BrokenGlass")>>
+<<ShowSprite Voss Ask>>
+<<ShowLennox Question>>
+LENNOX: Do you think this would’ve caused his collapse?
+
+VOSS: Something that strong? Easily
+
+<<endif>>
+<<HideSprite>>
+<<HideLennox>>
+
 ===
 title: Voss_leave
 ---
 LENNOX: Nevermind.
+<<HideSprite>>
+<<HideLennox>>
+
 ===

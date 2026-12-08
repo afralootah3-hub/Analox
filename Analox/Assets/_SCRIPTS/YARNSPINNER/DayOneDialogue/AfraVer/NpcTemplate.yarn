@@ -1,0 +1,60 @@
+﻿title: characterstartDay
+---
+<<ShowLennox Neutral>>
+
+
+<<AddNPC "Tester">>
+
+===
+title: character_Show
+---
+
+<<showDropdown GAMEMANAGER “NpcPrefix”>>
+<<jump {$next_node}>>
+
+
+===
+
+//Interrogations (interrogations for ALL days live here :) //
+
+title: character_showChip_Dr1ve // BEDROOM
+---
+
+===
+
+title: character_showWrist_Watch // BEDROOM
+---
+VOSS: Oh. That old thing? It was a gift Cipher gave to the sleazeball a few years back.
+===
+title: character_showEmptied_pill_bottle // BEDROOM
+---
+VOSS: He still hasn’t thrown out the—...slob of a man.
+===
+title: character_showBlueprints // DINING ROOM (draughting plans)
+---
+VOSS: …how do you have that?
+===
+title: character_showBroken_glass // DINING ROOM
+---
+VOSS: …how do you have that?
+===
+title: character_showMiscellaneous_documents // DINING ROOM COPIES OF HOSPITAL INVOICES FOR RUBY
+---
+VOSS: …how do you have that?
+===
+title: character_showLogbook //  OFFICE logboook of underground jobs
+---
+VOSS: …how do you have that?
+===
+title: character_showMedical_Records  //OFFICE (medical records of cipher)
+---
+VOSS: …how do you have that?
+===
+title: character_showEmpty_alcohol_bottle //OFFICE
+---
+VOSS: …how do you have that?
+===
+title: character_leave
+---
+LENNOX: Nevermind.
+===

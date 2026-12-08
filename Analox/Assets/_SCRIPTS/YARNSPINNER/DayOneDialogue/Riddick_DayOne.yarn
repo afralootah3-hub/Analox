@@ -1,4 +1,359 @@
-﻿title: Riddick_DayOne
+﻿title: RiddickstartDay1
 ---
-This is an example of a Yarn Spinner script. Write your dialogue here!
+<<ShowLennox Neutral>>
+<<ShowSprite Riddick Neutral>>
+
+RIDDICK: Is this really necessary? It’s not as if you’re here for me, sir
+LENNOX: I think it’d be necessary to learn about all the people I’m going to be asking questions to for the next few days.
+RIDDICK: Hm…fine, if you must know.
+
+    -> I have some questions
+        <<jump Riddick_Questions>>
+    -> Nevermind
+        LENNOX: I suppose not
+        RIDDICK: Hm.
+        <<jump Riddick_leave>>
+
+===
+title: Riddick_Questions
+---
+<<ShowLennox Neutral>>
+RIDDICK: ...
+    -> Present Item
+        <<jump RiddickItem>>
+    -> Where were you at the time of death?
+        <<ShowSprite Riddick Neutral>>
+        <<ShowLennox Question>>
+        RIDDICK: Grand room.
+        <<ShowLennox Neutral>>
+        LENNOX: And what were you doing there?
+        <<ShowSprite Riddick Ask>>
+        RIDDICK: A coworker who was attending the afterparty needed help with her arm. It had been giving her some trouble, so I stepped in to help.
+        LENNOX: That’s rather nice of you.
+        RIDDICK: Its the decent thing to do.
+        LENNOX: How do you feel you responded to the death.
+        <<ShowSprite Riddick Neutral>>
+        RIDDICK: Surprised, and confused. I couldn’t place how that would have happened. Not much to say beyond that.
+        <<jump Riddick_Questions>>
+    -> Who was Cipher to you?
+        <<ShowLennox Question>>
+        LENNOX: Who was Cipher to you?
+        RIDDICK: He was a good friend. We grew up together for most of our lives, and his family has done a lot for mine.
+        <<jump Riddick_Questions>>
+    -> Nevermind.
+        <<jump Riddick_leave>>
+===
+title: RiddickItem
+---
+<<ShowSprite Riddick Upset>>
+RIDDICK: What is it.
+<<showDropdown GAMEMANAGER "Riddick">>
+<<jump {$next_node}>>
+
+===
+//Interrogations (interrogations for ALL days live here :) //
+
+title: Riddick_showChip_Dr1ve
+---
+<<ShowSprite Riddick Upset>>
+RIDDICK: Now whats that doing in your hands?
+<<ShowLennox Neutral>>
+LENNOX: Found it in the victim’s bedroom. 
+<<ShowSprite Riddick Neutral>>
+RIDDICK: Ah, curious.
+<<ShowLennox Frustrated>>
+LENNOX: You seem rather unbothered by all of this.
+<<ShowSprite Riddick Ask>>
+RIDDICK: The poor choices of a grown man fails to concern me all too much.
+
+LENNOX: I see… do you think he’d have a reason to take out the chipware?
+
+<<ShowSprite Riddick Neutral>>
+
+RIDDICK: It was a frantic party. Perhaps he needed a break from something scrambling his nerves.
+
+<<jump Riddick_Questions>>
+===
+
+title: Riddick_showWrist_Watch
+---
+RIDDICK: Huh, that’s a nice brand. Same one as Cipher’s.
+<<ShowLennox Question>>
+
+LENNOX: -Does that mean something to you?
+<<ShowSprite Riddick Ask>>
+
+RIDDICK: Nothing except someone at this party must’ve been a best mate of his. In which case, that has nothing to do with me.
+<<ShowLennox Frustrated>>
+
+LENNOX: If you ask me, you seem a bit bothered by that notion.
+<<ShowSprite Riddick Neutral>>
+
+
+RIDDICK: Well, can’t say I’m not disappointed.
+<<ShowLennox Neutral>>
+
+LENNOX: –Whatever for?
+<<ShowSprite Riddick Upset>>
+
+RIDDICK: You’d think the man would have more loyalty.
+
+LENNOX: –And that means…?
+<<ShowSprite Riddick Neutral>>
+
+
+RIDDICK: Whatever you’d like it to, detective.
+
+<<jump Riddick_Questions>>
+
+===
+title: Riddick_showEmptied_pill_bottle
+---
+<<ShowSprite Riddick Neutral>>
+
+
+RIDDICK: Huh. Those are an interesting color.
+<<ShowLennox Question>>
+
+LENNOX: What do you mean by that?
+<<ShowSprite Riddick Ask>>
+RIDDICK:  I used to work in pharmaceuticals. Most bottles are plain white or grey. 
+<<ShowLennox Frustrated>>
+
+
+LENNOX: And may I ask why any of this might be important to me?
+<<ShowSprite Riddick Neutral>>
+
+
+RIDDICK: I don’t know, detective. I dont think thats for me to decide. 
+<<ShowLennox Neutral>>
+
+
+LENNOX: Alright then. May I ask why you find this to be intriguing?
+<<ShowSprite Riddick Upset>>
+
+
+RIDDICK: Well, if you asked me, id say the medication was inherently very strong, and would be taxing on the body. However, depending on how he obtained it, it’d probably be necessary.
+
+<<jump Riddick_Questions>>
+
+===
+title: Riddick_showBlueprints
+---
+<<ShowSprite Riddick Neutral>>
+
+
+RIDDICK: Hm. Blueprints?
+<<ShowLennox Neutral>>
+
+
+LENNOX: Is that what they are?
+
+RIDDICK: Thats what it seems like.
+
+LENNOX: You don’t seem very interested.
+<<ShowSprite Riddick Ask>>
+
+
+RIDDICK: Why would I be?
+
+LENNOX: Awful harsh opinion to have when its the work of your understudy.
+
+RIDDICK: Maybe, but they weren’t brought here for my observation. I have no reason to be interested. 
+
+<<if HasItem("ChipDrive")>>
+LENNOX: –It’s your area of expertise, in many ways. You said so yourself.
+<<ShowSprite Riddick Upset>>
+RIDDICK: ...
+
+LENNOX: –I don’t think most people would be teaching a particular subject to someone if they weren’t interested in it themselves.
+<<ShowSprite Riddick Neutral>>
+
+
+RIDDICK: Believe what you want.
+<<endif>>
+<<jump Riddick_Questions>>
+
+===
+title: Riddick_showBroken_glass
+---
+<<ShowSprite Riddick Neutral>>
+RIDDICK: Glass? 
+<<ShowLennox Neutral>>
+
+LENNOX: Thats what it seems like. 
+
+RIDDICK: Ok?
+
+LENNOX: Were you in the same room as Cipher when he died?
+
+<<ShowSprite Riddick Upset>>
+
+RIDDICK: Nearby, but no.
+<<ShowLennox Question>>
+
+LENNOX: Where, then?
+<<ShowSprite Riddick Ask>>
+
+
+RIDDICK: The Grand Room.
+<<ShowSprite Riddick Neutral>>
+LENNOX: Did you ever see him drink out of this ?
+
+RIDDICK: I’m not sure. He had several drinks that night. I’m not sure of that.
+<<jump Riddick_Questions>>
+
+===
+title: Riddick_showMiscellaneous_documents
+---
+<<ShowLennox Neutral>>
+RIDDICK: ...
+<<ShowSprite Riddick Upset>>
+RIDDICK: …why do you have those?
+<<ShowLennox Frustrated>>
+
+LENNOX: is that meant to be a rhetorical question?
+
+RIDDICK: Those don’t belong to you.
+<<ShowLennox Question>>
+
+LENNOX: Nothing in this house is yours either.
+
+RIDDICK: ...
+
+LENNOX: Is there a particular reason you feel entitled to question me on having found this?
+<<ShowSprite Riddick Neutral>>
+
+
+RIDDICK: …no.
+
+<<if HasItem("HospitalRecords_scan")>>
+<<ShowLennox Question>>
+
+LENNOX: Fine. Different question;
+LENNOX: Who is Ruby?
+
+RIDDICK: …
+
+LENNOX: well?
+<<ShowSprite Riddick Upset>>
+
+
+RIDDICK: Go to hell.
+<<ShowLennox Frustrated>>
+
+LENNOX: Fine, if that’s the answer you want to go with.
+<<endif>>
+<<jump Riddick_Questions>>
+
+===
+title: Riddick_showLogbook
+---
+<<ShowLennox Question>>
+
+LENNOX: Do you have any involvement in this?
+<<ShowSprite Riddick Ask>>
+
+
+RIDDICK: Would it matter if I did?
+<<ShowLennox Frustrated>>
+
+LENNOX: To an extent, but probably not personally.
+<<ShowSprite Riddick Neutral>>
+
+
+RIDDICK: Well, in both instances, no. I don’t have any involvement.
+
+LENNOX: Even indirectly?
+
+RIDDICK: No.
+
+<<if HasItem("Logbook_scan")>>
+
+LENNOX: That’s a lie.
+<<ShowSprite Riddick Upset>>
+<<ShowLennox Neutral>>
+
+
+
+RIDDICK: What makes you say that?
+<<ShowLennox Frustrated>>
+
+LENNOX: If you weren’t, then your last name wouldn’t appear in the logbook. Most recent entry too.
+
+RIDDICK: So you assume because of that, I must have been there?
+<<ShowLennox Question>>
+
+LENNOX: Not exactly. Just piecing things together.
+<<endif>>
+<<jump Riddick_Questions>>
+
+===
+title: Riddick_showMedical_Records
+---
+<<ShowLennox Question>>
+
+LENNOX: Would these have any kind of meaning to you?
+<<ShowSprite Riddick Neutral>>
+
+
+RIDDICK: No.
+
+LENNOX: That was quick.
+<<ShowSprite Riddick Ask>>
+
+
+RIDDICK: I'm sure of my answer.
+
+<<ShowLennox Frustrated>>
+
+LENNOX: You know, for being a best friend, you seem rather unconcerned about Cipher.
+<<ShowSprite Riddick Upset>>
+
+
+RIDDICK: You say, as if you know anything about our relationship.
+<<ShowLennox Neutral>>
+
+LENNOX: Fair enough, I suppose.
+<<jump Riddick_Questions>>
+
+===
+title: Riddick_showEmpty_alcohol_bottle
+---
+
+<<ShowSprite Riddick Neutral>>
+
+
+RIDDICK: That looks expensive.
+<<ShowLennox Question>>
+
+LENNOX: You think so?
+
+RIDDICK: I do.
+<<ShowLennox Frustrated>>
+
+LENNOX: Is that supposed to mean something?
+
+RIDDICK: Nothing more than what I said.
+
+LENNOX: Does Cipher drink at all to your knowledge?
+<<ShowSprite Riddick Ask>>
+
+
+RIDDICK: No. He abstains, though he never told me why.
+
+LENNOX: And you didn’t see him drink from this?
+<<ShowSprite Riddick Neutral>>
+
+
+RIDDICK: No.
+<<jump Riddick_Questions>>
+
+===
+title: Riddick_leave
+---
+<<ShowLennox Neutral>>
+LENNOX: Nevermind.
+<<HideSprite>>
+<<HideLennox>>
 ===

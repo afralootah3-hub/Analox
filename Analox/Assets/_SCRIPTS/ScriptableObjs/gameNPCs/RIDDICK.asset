@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::npcData
   npcName: Riddick
   imageTexture: {fileID: 2800000, guid: 097eacbe07f72eb43aa0632e9b3c3dcf, type: 3}
+  inspectSprite: {fileID: 0}
   basicDesc: Riddick Vector
   scanDesc: 'Riddick has a younger sister known as Ruby. There has not been any significantly
     documented contact between the two over the past decade.
@@ -44,6 +45,6 @@ MonoBehaviour:
     dining room, helping a guest at the afterparty fix one of their biomods.
 
 '
-  startingNode: 
+  startingNode: Riddick
   currentPhase: 0
   hasScannedNPC: 0

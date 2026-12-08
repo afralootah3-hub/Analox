@@ -17,6 +17,7 @@ I don't feel the need to take anything right now.
 ===
 title: QteFail
 ---
+<<set $suspicion += 1>>
 REEVES: Lennox? Whats going on over there?
 LENNOX: W-What do you mean?
 REEVES: Your hands are shaking. Is everything OK?
@@ -39,7 +40,6 @@ but they don't have anything in their inventory.
 ===
 title: testIntroSequence
 ---
-intro sequence will go here.
 <<declare $next_node = "">>
 ===
 title: blockExit
