@@ -41,7 +41,7 @@ title: EchoQuestions
 
 //Interrogations (interrogations for ALL days live here :) //
 
-title: Echo_showChip_Dr1ve // BEDROOM
+title: Echo_showChip_Dr1ve
 ---
 <<ShowLennox Neutral>>
 <<ShowSprite Echo Shock>>
@@ -71,7 +71,7 @@ ECHO: I'm.. in grad school for these things…
 <<jump EchoQuestions>>
 ===
 
-title: Echo_showWrist_Watch // BEDROOM
+title: Echo_showWrist_Watch
 ---
 <<ShowSprite Echo Neutral>>
 ECHO: ...a watch?
@@ -98,7 +98,7 @@ ECHO: T-they were rather tall, and large in frame, but that's all I can recall�
 
 <<jump EchoQuestions>>
 ===
-title: Echo_showEmptied_pill_bottle // BEDROOM
+title: Echo_showEmptied_pill_bottle
 ---
 <<ShowLennox Neutral>>
 
@@ -114,7 +114,7 @@ LENNOX: Hm.
 
 <<jump EchoQuestions>>
 ===
-title: Echo_showBlueprints // DINING ROOM (draughting plans)
+title: Echo_showBlueprints
 ---
 <<ShowSprite Echo Shock>>
 <<ShowLennox Neutral>>
@@ -150,7 +150,7 @@ ECHO: Mr.V-Vector said he knew someone in a-attendance that could take a look. T
 <<jump EchoQuestions>>
 
 ===
-title: Echo_showBroken_glass // DINING ROOM
+title: Echo_showBroken_glass
 ---
 <<ShowSprite Echo Shock>>
 
@@ -184,7 +184,7 @@ ECHO: Since I was u-unsure, I hadn’t
 
 <<jump EchoQuestions>>
 ===
-title: Echo_showMiscellaneous_documents // DINING ROOM COPIES OF HOSPITAL INVOICES FOR RUBY
+title: Echo_showMiscellaneous_documents
 ---
 <<ShowLennox Neutral>>
 LENNOX: I’ll ask, but I’m going to instinctually assume you don’t-
@@ -204,7 +204,7 @@ LENNOX: ...I see. Im sorry for your hardship.
 <<jump EchoQuestions>>
 
 ===
-title: Echo_showLogbook //  OFFICE logboook of underground jobs
+title: Echo_showLogbook
 ---
 <<ShowLennox Question>>
 LENNOX: Have you heard of anything related to ‘Night Wire’?
@@ -224,7 +224,7 @@ ECHO: She's currently comatose…and her doctors refuse.. to help her outright. 
 <<jump EchoQuestions>>
 
 ===
-title: Echo_showMedical_Records  //OFFICE (medical records of cipher)
+title: Echo_showMedical_Records
 ---
 LENNOX: Tell me, do you know anything about the type of procedure listed here?
 <<ShowSprite Echo Shock>>
@@ -241,7 +241,7 @@ ECHO: Along with that, forced ejections can be extremely.. harmful... unless you
 <<jump EchoQuestions>>
 
 ===
-title: Echo_showEmpty_alcohol_bottle //OFFICE
+title: Echo_showEmpty_alcohol_bottle
 ---
 <<ShowSprite Echo Neutral>>
 

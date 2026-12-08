@@ -1,8 +1,19 @@
 ﻿title: DracostartDay1
 ---
 <<ShowSprite Draco Neutral>>
-<<ShowLennox Neutral>>
+
 DRACO: Ah, the hotshot wants to know about little ‘ol me now?
+<<ShowLennox Neutral>>
+-> I have some questions.
+    <<jump DracoQuestions1>>
+-> nevermind.
+    <<jump Draco_leave>>
+
+
+===
+title: DracoQuestions1
+---
+...
     -> Present item
         <<jump DracoQuestions>>
     -> *Persist*
@@ -16,11 +27,8 @@ DRACO: Ah, the hotshot wants to know about little ‘ol me now?
         DRACO: Unless, of course, someone is willing to put in a little risk for a maaajor reward~
         <<ShowSprite Draco Neutral>>
         DRACO: In which case, I’m your guy!
-    -> *Stop*
-        <<ShowLennox Frustrated>>
-        LENNOX: You know, never mind. Maybe I don’t want to know.
-        <<ShowSprite Draco Sigh>>
-        DRACO: Suit yourself.
+    -> Nevermind,
+        <<jump Draco_leave>>
 
 -> *Ask about the party.*
     <<ShowLennox Question>>
@@ -39,6 +47,7 @@ DRACO: Ah, the hotshot wants to know about little ‘ol me now?
             -> Really? You seem to not be that concerned.
                 DRACO: He ain't the first dead body I've seen in this biz.
                 DRACO: But I've already said too much.
+                <<jump DracoQuestions1>>
 -> *Ask about the victim.*
     <<ShowLennox Question>>
     LENNOX: Who was Cipher, in your opinion?
@@ -51,6 +60,7 @@ DRACO: Ah, the hotshot wants to know about little ‘ol me now?
     <<ShowSprite Draco Sigh>>
     DRACO: Lets just say trouble was extremely attracted to 'im.
     DRACO: He could never get away no matter how much he tried.
+     <<jump DracoQuestions1>>
 
 <<HideSprite>>
 <<HideLennox>>
@@ -64,7 +74,7 @@ DRACO: Something for me?
 <<jump {$next_node}>>
 ===
 //Interrogations (interrogations for ALL days live here :) //
-title: Draco_showChip_Dr1ve // BEDROOM
+title: Draco_showChip_Dr1ve
 ---
 <<ShowSprite Draco Neutral>>
 
@@ -95,7 +105,7 @@ DRACO: That', sweetheart,' is for me to know, and for you to mind your business 
 
 ===
 
-title: Draco_showWrist_Watch // BEDROOM
+title: Draco_showWrist_Watch
 ---
 <<ShowSprite Draco Neutral>>
 
@@ -120,7 +130,7 @@ DRACO: OH! You actually want the name of it. It was a brand called ‘Fairy Dust
 <<HideLennox>>
 
 ===
-title: Draco_showEmptied_pill_bottle // BEDROOM
+title: Draco_showEmptied_pill_bottle
 ---
 <<ShowSprite Draco Sigh>>
 
@@ -138,7 +148,7 @@ LENNOX: Interesting
 <<HideSprite>>
 <<HideLennox>>
 ===
-title: Draco_showBlueprints // DINING ROOM (draughting plans)
+title: Draco_showBlueprints
 ---
 <<ShowSprite Draco Neutral>>
 
@@ -166,7 +176,7 @@ DRACO: Well, let's just say the one who made it knows what they’re doin’
 <<HideSprite>>
 <<HideLennox>>
 ===
-title: Draco_showBroken_glass // DINING ROOM
+title: Draco_showBroken_glass
 ---
 <<ShowLennox Neutral>>
 
@@ -214,7 +224,7 @@ LENNOX: I see. Noted.
 <<HideSprite>>
 <<HideLennox>>
 ===
-title: Draco_showMiscellaneous_documents //DIING ROOM COPIES OF RUBY INVOICES
+title: Draco_showMiscellaneous_documents
 ---
 <<ShowLennox Question>>
 
@@ -241,7 +251,7 @@ DRACO: I don't usually meddle in his personal biz, so not really. BUUUT, I do re
 <<HideSprite>>
 <<HideLennox>>
 ===
-title: Draco_showLogbook //  OFFICE
+title: Draco_showLogbook
 ---
 <<ShowSprite Draco Question>>
 
@@ -284,7 +294,7 @@ LENNOX: That, we can agree on.
 <<HideSprite>>
 <<HideLennox>>
 ===
-title: Draco_showMedical_Records //OFFICE medical records of cipher
+title: Draco_showMedical_Records
 ---
 <<ShowLennox Question>>
 
@@ -314,7 +324,7 @@ DRACO: he suffered a gunshot wound. Recovered pretty okay, but solidified his op
 <<HideSprite>>
 <<HideLennox>>
 ===
-title: Draco_showEmpty_alcohol_bottle //OFFICE
+title: Draco_showEmpty_alcohol_bottle
 ---
 <<ShowSprite Draco Neutral>>
 

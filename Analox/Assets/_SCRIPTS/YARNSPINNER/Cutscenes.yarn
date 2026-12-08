@@ -1,6 +1,7 @@
 ﻿title: PrologueIntro
 ---
 <<ShowCutsceneIndex 0>>
+<<declare $suspicion = 0>> //tracker for reeves goes from 0-10 or 0-5 and above 5 is bad endings 
 ???: ...
 <<ShowLennox Question>>
 <<ShowSprite Pharmacist Sus>>

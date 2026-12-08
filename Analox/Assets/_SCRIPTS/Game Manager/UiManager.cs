@@ -456,7 +456,7 @@ public class UiManager : MonoBehaviour
         _pillmanager.SetSanity(-1);
         scanInfoTMP.text = _npcDataCache.scanDesc;
         npcScanDesc.alpha = 1; // make it visible
-        scanNpcButton.SetActive(false); //get rid of button
+        //scanNpcButton.SetActive(false); //get rid of button
         _npcDataCache.hasScannedNPC = true;
 
     }
@@ -495,6 +495,7 @@ public class UiManager : MonoBehaviour
         else
         {
             npcScanDesc.alpha = 0;
+            scanNpcButton.SetActive(true);
         }
 
 
@@ -505,6 +506,7 @@ public class UiManager : MonoBehaviour
 
     public void CloseNPCPanel()
     {
+        scanNpcButton.SetActive(true);
         _npcDataCache = null;
         npcInspectPanel.gameObject.SetActive(false);
         reportInfoTMP.text = "";

@@ -176,6 +176,8 @@ public class NpcInteract : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (PlayerController.instance.currentState == PlayerController.playerState.isDisabled) return;
+
         if (canInteract)
         {
             Debug.Log("ran first");

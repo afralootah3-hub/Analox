@@ -1,28 +1,17 @@
-﻿title: VossstartDay1
----
-
-<<jump VOSSintro>>
-===
-title: VOSSintro
----
-
--> *Approach.*
-    VOSS: Hm? Can I help you?
-    LENNOX: Considering this an investigation, I assume we can help each other, actually.
-    VOSS: Oh? Are you the new investigator? 
-    LENNOX: For the remainder of this case, yes.
-    VOSS: How delightful. I hope you aren't as incompetent as the others.
--> *Move on.*
-    LENNOX: Let's move on.
-    //<<jump ActOneSceneTwoDashTwo>>
-===
-
-title: VossSpeakstartDay1
+﻿title: VossSpeakstartDay1
 ---
 <<ShowSprite Voss Monotone>>
 VOSS: I see you're done with your snooping around, Lysander.
 <<ShowLennox Neutral>>
 VOSS: In which case I suppose I'm next on the chopping block?
+    -> I have some questions for you
+        <<jump VossQuestions>>
+    -> nevermind.
+        <<jump Voss_leave>>
+===
+title: VossQuestions
+---
+...
 -> *Present item*
     <<ShowSprite Voss Neutral>>
     <<ShowLennox Question>>
@@ -40,6 +29,7 @@ VOSS: In which case I suppose I'm next on the chopping block?
         <<ShowSprite Voss Neutral>>
         VOSS: Eldest Daughter of Nova Axiom, PR rep, planning, syncing. 
         VOSS: There’s nothing special to it. I’m just a woman who keeps up with her job.
+         <<jump VossQuestions>>
     -> *Let up.*
         <<ShowSprite Voss Monotone>>
         VOSS: That's what I figured.
@@ -70,6 +60,7 @@ VOSS: In which case I suppose I'm next on the chopping block?
                 <<ShowSprite Voss Monotone>>
                 VOSS: I didn't stay for "an afterwards".
                 VOSS: I just, left.
+                 <<jump VossQuestions>>
 -> *Ask about the victim.*
     <<ShowLennox Question>>
     LENNOX: Tell me abourt Cipher.
@@ -101,7 +92,9 @@ VOSS: In which case I suppose I'm next on the chopping block?
             <<ShowSprite Voss Monotone>>
             VOSS: It feels as if him having a big heart got him targeted and killed.
             VOSS: As stupid as he was…Cipher didn’t deserve that. At all.
-
+             <<jump VossQuestions>>
+-> Nevermind.
+    <<jump Voss_leave>>
 
 ===
         //LENNOX: Classic life you have there.
@@ -207,7 +200,7 @@ LENNOX: what we’re here to find out.
 <<HideLennox>>
 
 ===
-title: Voss_showBlueprints // DINING ROOM (draughting plans)
+title: Voss_showBlueprints
 ---
 <<ShowSprite Voss Neutral>>
 <<ShowLennox Neutral>>
@@ -233,7 +226,7 @@ LENNOX:  see. Noted.
 <<HideLennox>>
 
 ===
-title: Voss_showBroken_glass // DINING ROOM
+title: Voss_showBroken_glass
 ---
 <<ShowSprite Voss Monotone>>
 <<ShowLennox Question>>
@@ -265,7 +258,7 @@ VOSS: …i-i think I need a moment…
 <<HideLennox>>
 
 ===
-title: Voss_showMiscellaneous_documents // DINING ROOM COPIES OF HOSPITAL INVOICES FOR RUBY
+title: Voss_showMiscellaneous_documents
 ---
 <<ShowLennox Neutral>>
 <<ShowSprite Voss Monotone>>
@@ -292,7 +285,7 @@ VOSS: They're for someone who got caught in the crossfire. A family friend. He f
 <<HideLennox>>
 
 ===
-title: Voss_showLogbook //  OFFICE logboook of underground jobs
+title: Voss_showLogbook
 ---
 <<ShowSprite Voss Monotone>>
 <<ShowLennox Neutral>>
@@ -319,7 +312,7 @@ VOSS: Don’t even get me started.
 <<HideLennox>>
 
 ===
-title: Voss_showMedical_Records //OFFICE (medical records of cipher)
+title: Voss_showMedical_Records
 ---
 <<ShowLennox Neutral>>
 <<ShowSprite Voss Monotone>>
@@ -339,7 +332,7 @@ VOSS: Not that I know of? It’s not like he has any business secrets to be keep
 <<HideLennox>>
 
 ===
-title: Voss_showEmpty_alcohol_bottle //OFFICE
+title: Voss_showEmpty_alcohol_bottle
 ---
 <<ShowLennox Question>>
 
