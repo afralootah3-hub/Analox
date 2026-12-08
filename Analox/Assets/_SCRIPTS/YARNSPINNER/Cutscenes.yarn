@@ -32,7 +32,7 @@ PHARMACIST: From what I’ve been told, you can take your medication as needed. 
 LENNOX: …Is it meant to be in a container this large?
 PHARMACIST: No, it's inside the canister. 
 //
-LENNOX: Interesting system…now then, how much is it?
+LENNOX: Interesting system…how much is it?
 PHARMACIST: Sorry?
 LENNOX: Pricing. I need to pay for this, no? How many dakros do I owe you?
 <<ShowSprite Pharmacist Sus>>
@@ -65,8 +65,10 @@ REEVES: Well, the CEO just lost her eldest son.
 LENNOX: Oh, condolences.
 REEVES: You don’t mean that
 <<ShowLennox Frustrated>>
-REEVES: She wants to know who's responsible. The problem is, there were so many guests at this sweet baby boy’s party, we were strapped trying to go through all of them. 
-REEVES: We’ve finally got culprits narrowed down to four, but clients are growing impatient. So we wanna make sure this case is wrapped shut in the next 3 days. 
+REEVES: She wants to know who's responsible. 
+REEVES: The problem is, there were so many guests at this sweet baby boy’s party, we were strapped trying to go through all of them. 
+REEVES: We’ve finally got culprits narrowed down to four, but our client is growing impatient. 
+REEVES: So we wanna make sure this case is wrapped shut in the next 3 days. 
 LENNOX: Understood.
 
 <<HideReeves>>
@@ -175,8 +177,10 @@ title: vossStormOut
 VOSS: This is ridiculous.
 REEVES: Madame, please. We’re trying our best to—
 <<ShowSprite Voss Angry>>
-VOSS: You clueless f—cks spend over a week rummaging through all of my baby brother’s belongings and now you spend four more days accosting me? And on top of that, you have the nerve to rifle through his bedroom like it means nothing?!
-REEVES: Mrs.Axiom I assure you; we’re following the proper procedures. There was crucial evidence in that room. It will be extremely helpful for the process of finalizing the case…
+VOSS: You clueless f—cks spend over a week rummaging through all of my baby brother’s belongings and now you spend four more days accosting me? 
+VOSS: And on top of that, you have the nerve to rifle through his bedroom like it means nothing?!
+REEVES: Mrs.Axiom I assure you; we’re following the proper procedures. There was crucial evidence in that room. 
+REEVES: It will be extremely helpful for the process of finalizing the case…
 VOSS: This is just…you all are disgusting! Your questions, your careless “rifling”, all of it! We should’ve just called the police.
 REEVES: Are you sure you would want that? Theres more freedom and obligation with us then there is with law enforcement. Don’t—
 VOSS: You know what? You’re right; there is freedom here.
@@ -190,7 +194,7 @@ VOSS: I don’t have to sit here and take this.
 <<RemoveNPC MAINHOUSE_MANAGER "VOSS">>
 <<ShowLennox Neutral>>
 LENNOX: …well that went great.
-REEVES: Better than you would’ve handled it. You get aggressive when other people do.
+REEVES: Better than you would’ve handled it. You get aggressive when other people don't play along.
 LENNOX: You won’t see me disagreeing with that
 <<HideReeves>>
 <<HideLennox>>
