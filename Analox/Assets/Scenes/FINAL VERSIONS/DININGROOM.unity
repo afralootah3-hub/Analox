@@ -10298,7 +10298,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 662e2e92b5096dd4799a0ff18a9bfa37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableObj
-  itemdata: {fileID: 11400000, guid: 4320e2aa18bd85441809e01a3102837c, type: 2}
+  itemdata: {fileID: 11400000, guid: 8d296ada34bff4841b288bdfdbcf7d90, type: 2}
   closedRot: {x: 0, y: 0, z: 0, w: 0}
   itemRenderer: {fileID: 6276792824268593745}
   drawerPivotPoint: {fileID: 0}
@@ -10892,7 +10892,7 @@ GameObject:
   - component: {fileID: 3098316234233754119}
   - component: {fileID: 5042893110631343901}
   m_Layer: 6
-  m_Name: Documents
+  m_Name: Miscellaneous_documents
   m_TagString: iObj
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

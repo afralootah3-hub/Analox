@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 058ee9514bf2fa84bb25fc45f19d47a6, type: 3}
-  m_Name: ModdingRecordsClue
+  m_Name: Logbook
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   objtype: 0
-  ItemName: Miscellaneous_documents
-  ItemDescription: "Leftover records of Cipher\u2019s underground modding business"
+  ItemName: Logbook
+  ItemDescription: empty. but clearly used.
   ScanInformation: 
   wasScanned: 0
   imageTexture: {fileID: 2800000, guid: 589d09c897312c84298185c4712f921a, type: 3}

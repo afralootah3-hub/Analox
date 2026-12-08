@@ -78,6 +78,11 @@ title: openday1
 ---
 <<ShowReeves>>
 <<ShowLennox Question>>
+<<AddNPC "VOSS">>
+<<AddNPC "DRACO">>
+<<AddNPC "ECHO">>
+<<AddNPC "RIDDICK">>
+
 LENNOX: Colorful cast.
 REEVES: My thoughts exactly. How do you want to proceed
 <<jump opend1pt2>>

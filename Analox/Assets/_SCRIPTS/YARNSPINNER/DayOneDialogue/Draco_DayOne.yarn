@@ -1,80 +1,351 @@
-﻿
-title: DRACOintrostartDay1
+﻿title: DracostartDay1
 ---
-REEVES: Dragomir “Draco” Drift, 35.
-LENNOX: …Please tell me the name is a joke?
-REEVES: Lysen.
-LENNOX: Sorry, proceed.
-REEVES: …They’re listed as a freelancer, though there isn’t any info for what. Originally from the anvil. They were pretty high on the invite list, though not being from any type of money.
-LENNOX: So…the victim invited a street rat off the street to a party of elites. How…generous.
-REEVES: LENNOX.
-LENNOX: …moving on.
--> *Approach.*
-    DRACO: Well howdy there.
-    LENNOX: ...hello to you to. I'll be taking over the case for the next few days.
-    DRACO: Cool. Pleasure to see the new face.
-    DRACO: And a handsome one at that.
-    LENNOX: ...moving on.
-    //<<jump ActOneSceneTwoDashTwo>>
--> *Move on.*
-    //<<jump ActOneSceneTwoDashTwo>>
-    LENNOX: Let's move on.
-===
-
-title: DracoSpeakstartDay1
----
-LENNOX:
--> *Ask about them.*
-    DRACO: Ah, the hotshot wants to know about little ‘ol me now?
+<<ShowSprite Draco Neutral>>
+<<ShowLennox Neutral>>
+DRACO: Ah, the hotshot wants to know about little ‘ol me now?
+    -> Present item
+        <<jump DracoQuestions>>
     -> *Persist*
+        <<ShowLennox Question>>
         LENNOX: I’m going to ask you to please cut the act and just answer the question.
+        <<ShowSprite Draco Sigh>>
         DRACO: Me oh my. Sure, pretty boy.
-        DRACO: I’m what you might call a…free spirit. Working for my hide and my hide only.
+        <<ShowSprite Draco Neutral>>
+        DRACO: I’m what you might call a… free spirit. Working for my hide and my hide only.
+        <<ShowSprite Draco Sigh>>
         DRACO: Unless, of course, someone is willing to put in a little risk for a maaajor reward~
+        <<ShowSprite Draco Neutral>>
         DRACO: In which case, I’m your guy!
     -> *Stop*
+        <<ShowLennox Frustrated>>
         LENNOX: You know, never mind. Maybe I don’t want to know.
+        <<ShowSprite Draco Sigh>>
         DRACO: Suit yourself.
 
 -> *Ask about the party.*
+    <<ShowLennox Question>>
     LENNOX: Where were you during the party?
     DRACO: I was out front, smoking a pipe. 
     -> That it?
+        <<ShowLennox Neutral>>
+        <<ShowSprite Draco Sigh>>
         DRACO: Hey, a guy can't enjoy a smoke by their lonesome?
         -> Did you see Cipher when they died?
+            <<ShowSprite Draco Question>>
             DRACO: Naw. I heard the commotion inside, bust the door open and walked in to see him on the ground. 
+            <<ShowSprite Draco Sigh>>
             DRACO: It was pretty painful stuff.
+            <<ShowLennox Frustrated>>
             -> Really? You seem to not be that concerned.
                 DRACO: He ain't the first dead body I've seen in this biz.
                 DRACO: But I've already said too much.
 -> *Ask about the victim.*
+    <<ShowLennox Question>>
     LENNOX: Who was Cipher, in your opinion?
+    <<ShowSprite Draco Neutral>>
     DRACO: He was one ambitious guy. 
     DRACO: Helped me out a ton when I started freelancing. He's pretty respectable in that regard. 
     DRACO: However...
+    <<ShowLennox Neutral>>
     LENNOX: ..however?
+    <<ShowSprite Draco Sigh>>
     DRACO: Lets just say trouble was extremely attracted to 'im.
     DRACO: He could never get away no matter how much he tried.
 
-
+<<HideSprite>>
+<<HideLennox>>
 ===
-
 title: DracoQuestions
 ---
-<<if HasItem("Wrist Watch")>>
--> *Pull out the wrist watch.*
-    DRACO: Oi! That’s my precious girl!! Didn’t realize I left her in the bedroom after my nap.
-    -> Oh? Why would she be there?
-        DRACO: Ah. I got hammered a few hours into the party then passed out somewhere in the bathroom. 
-        DRACO: Woke up in the bed so I assume Ci tucked me in all nice n sweet…though...
-        DRACO: the bottle I was sippin’ from went missin’ before I could finish it.
-        -> Do you remember what it was you were drinking?
-            DRACO: Considerin it basically burnt my liver wide open, ‘course I do.  
-            –> ...well?
-                DRACO: OH! You actually want the name of it. It was a brand called ‘Fairy Dust’. 
-                DRACO: They make a mean absinthe. Asked Ci if I could take it off his hands and he didn’t care less.
-                DRACO: It should probably be around somewhere but don't take my word for that.
+<<ShowLennox Neutral>>
+<<ShowSprite Draco Question>>
+DRACO: Something for me?
+<<showDropdown GAMEMANAGER "Draco">>
+<<jump {$next_node}>>
+===
+//Interrogations (interrogations for ALL days live here :) //
+title: Draco_showChip_Dr1ve // BEDROOM
+---
+<<ShowSprite Draco Neutral>>
 
-<<endif>>
+DRACO: Woah-how’d you manage to get your hands on that?
+<<ShowLennox Frustrated>>
+
+LENNOX: You realize I’m meant to be asking the questions, no?
+<<ShowSprite Draco Question>>
+
+
+DRACO: Yeah, but, considerin’ thats a medical support drive, its typically bad practice to have your hands on such a beaut.
+<<ShowLennox Question>>
+
+LENNOX: Medical, you say?
+<<ShowSprite Draco Sigh>>
+
+
+DRACO: yeah. It’s how we met, actually. Deal for a deal.
+<<ShowLennox Neutral>>
+
+LENNOX: Deal for what, exactly?
+<<ShowSprite Draco Neutral>>
+
+DRACO: That', sweetheart,' is for me to know, and for you to mind your business about.
+
+<<HideSprite>>
+<<HideLennox>>
+
 ===
 
+title: Draco_showWrist_Watch // BEDROOM
+---
+<<ShowSprite Draco Neutral>>
+
+
+DRACO: Oi! That’s my precious girl!! Didn’t realize I left her in the bedroom after my nap.
+LENNOX: Excuse me?
+<<ShowSprite Draco Sigh>>
+DRACO: Ah. I got hammered a few hours into the party then passed out somewhere in the bathroom. 
+DRACO: Woke up in the bed so I assume Ci tucked me in all nice n sweet… though the bottle I was sippin’ from went missin’ before I could finish it.
+<<ShowSprite Draco Neutral>>
+
+
+LENNOX: Do you remember what it was you were drinking?
+
+DRACO: Considerin it basically burnt my liver wide open, ‘course I do.
+
+LENNOX: ...well?
+<<ShowSprite Draco Question>>
+DRACO: OH! You actually want the name of it. It was a brand called ‘Fairy Dust’. They make a mean absinthe. Asked Ci if I could take it off his hands and he didn’t care less.
+
+<<HideSprite>>
+<<HideLennox>>
+
+===
+title: Draco_showEmptied_pill_bottle // BEDROOM
+---
+<<ShowSprite Draco Sigh>>
+
+
+DRACO: Odd. Don’t know why he still has those..
+<<ShowLennox Question>>
+
+LENNOX: Is he not meant to?
+<<ShowSprite Draco Question>>
+
+
+DRACO: Not that I know of. I have no clue as to why he would keep the thing considerin’ it aint necessary no longer. 
+
+LENNOX: Interesting
+<<HideSprite>>
+<<HideLennox>>
+===
+title: Draco_showBlueprints // DINING ROOM (draughting plans)
+---
+<<ShowSprite Draco Neutral>>
+
+
+DRACO: OOO, those are some fancy lookin documents 
+<<ShowLennox Frustrated>>
+
+LENNOX: aren’t for you to put your grubby mitts on. 
+<<ShowSprite Draco Sigh>>
+
+
+DRACO: Yeesh. Can’t a guy admire good lookin plans when they see em? I’m hurt.
+<<ShowLennox Question>>
+
+LENNOX: Do you know what they are?
+<<ShowSprite Draco Neutral>>
+
+
+DRACO: Not personally, no. But given my expertise, I can tell that the one who made these are extremely skilled. I’m rather impressed by it, at least.
+<<ShowLennox Neutral>>
+
+LENNOX: What’s so impressive about it all?
+
+DRACO: Well, let's just say the one who made it knows what they’re doin’
+<<HideSprite>>
+<<HideLennox>>
+===
+title: Draco_showBroken_glass // DINING ROOM
+---
+<<ShowLennox Neutral>>
+
+<<ShowSprite Draco Question>>
+DRACO: Is that Ci’s glass?
+
+LENNOX: I assume so.
+
+DRACO: It reeks.
+<<ShowLennox Question>>
+
+<<ShowSprite Draco Question>>
+LENNOX: Do you recognize what might’ve been in it?
+
+DRACO: …mind if I take a sniff?
+
+LENNOX: Of the glass?
+<<ShowSprite Draco Sigh>>
+
+DRACO: I meant the crusty cloth with it, but sure.
+<<ShowLennox Frustrated>>
+
+LENNOX: ...sure?
+
+DRACO: …
+<<ShowLennox Neutral>>
+
+LENNOX: ...Well?
+<<ShowSprite Draco Question>>
+
+
+DRACO: Huh. It had to be something strong. Bad call.
+
+LENNOX: Why’s that?
+DRACO: With that chip in his neck, he ain’t suppose to drink nothin’ too pressing. 
+
+LENNOX: And if he did? 
+<<ShowSprite Draco Sigh>>
+
+
+DRACO: His body would probably go into shock for a few hours while it reboots. But it shouldn’t kill him. Less it were corrupted. And I know it wasn’t.
+<<ShowLennox Question>>
+
+LENNOX: I see. Noted. 
+<<HideSprite>>
+<<HideLennox>>
+===
+title: Draco_showMiscellaneous_documents //DIING ROOM COPIES OF RUBY INVOICES
+---
+<<ShowLennox Question>>
+
+LENNOX: Do you know who these are for?
+<<ShowSprite Draco Neutral>>
+
+
+DRACO: Not a clue. Care to share?
+<<ShowSprite Draco Sigh>>
+
+
+DRACO: What? I don’t know what the man does with all of his extra allowance money.
+<<ShowLennox Neutral>>
+
+LENNOX: So they aren’t Ciphers?
+<<ShowSprite Draco Neutral>>
+
+
+DRACO: Maybe in terms of ownership, given the amount of moolah it says he paid. 
+
+LENNOX: Do you have any clue who they might be for?
+<<ShowSprite Draco Sigh>>
+DRACO: I don't usually meddle in his personal biz, so not really. BUUUT, I do recall him sayin he felt guilty about someone getting hurt. ‘S why he resigned from my business.
+<<HideSprite>>
+<<HideLennox>>
+===
+title: Draco_showLogbook //  OFFICE
+---
+<<ShowSprite Draco Question>>
+
+<<ShowLennox Neutral>>
+
+LENNOX: You and Cipher seem to have been busy.
+<<ShowSprite Draco Sigh>>
+
+
+DRACO: What do you-
+DRACO: That IDIOT! I told him not to keep logs of jobs!
+<<ShowLennox Frustrated>>
+
+LENNOX: Drift.
+
+DRACO: So WHAT? You are in the middle of a murder case n you’re gonna detain me for unrelated nonsense?!
+
+LENNOX: No, actually.
+<<ShowSprite Draco Question>>
+
+
+DRACO: …what?
+<<ShowLennox Question>>
+
+LENNOX: That’s police business. Our contract doesn't oblige us to report anything unless it's related to the case itself. 
+<<ShowSprite Draco Neutral>>
+
+
+DRACO: Huh.
+
+<<ShowSprite Draco Sigh>>
+<<ShowLennox Neutral>>
+
+LENNOX: So long as he didn’t die on one of our little rendezvous, your filth is your own.
+
+DRACO: Wow. These rich folk are filth themselves.
+<<ShowLennox Frustrated>>
+
+LENNOX: That, we can agree on.
+<<HideSprite>>
+<<HideLennox>>
+===
+title: Draco_showMedical_Records //OFFICE medical records of cipher
+---
+<<ShowLennox Question>>
+
+LENNOX: Im just going to go and assume you know the source of these documents?
+<<ShowSprite Draco Question>>
+
+
+DRACO: The source?
+<<ShowLennox Neutral>>
+
+LENNOX: Why do these exist?
+<<ShowSprite Draco Neutral>>
+
+
+DRACO: Yeah I know that much. I actually visited him.
+
+LENNOX: How was he?
+
+DRACO: Is that relevant?
+<<ShowLennox Question>>
+
+LENNOX: Could be.
+<<ShowSprite Draco Sigh>>
+
+
+DRACO: he suffered a gunshot wound. Recovered pretty okay, but solidified his opinion of quitting.
+<<HideSprite>>
+<<HideLennox>>
+===
+title: Draco_showEmpty_alcohol_bottle //OFFICE
+---
+<<ShowSprite Draco Neutral>>
+
+<<ShowLennox Neutral>>
+
+DRACO: Oh hey, my bottle.
+<<ShowLennox Question>>
+
+LENNOX: Oh?
+<<ShowSprite Draco Sigh>>
+
+
+DRACO: Yeah, some 'Fairy Dust'. They make a mean absinthe.
+<<ShowLennox Neutral>>
+
+LENNOX: So this was your drink?
+<<ShowSprite Draco Neutral>>
+
+
+DRACO: Yep, but it wasn’t empty last I saw it.
+
+LENNOX: How can you be so sure if you were drunk.
+<<ShowSprite Draco Sigh>>
+
+
+DRACO: Because Cipher wasn’t. I trust his word.
+<<ShowSprite Draco Neutral>>
+DRACO: Kinda looks like the one I had earlier.
+
+===
+title: Draco_leave
+---
+LENNOX: Nevermind.
+===
