@@ -17,8 +17,8 @@ MonoBehaviour:
   ItemDescription: Invoices from one of the best hospitals in the Furnace.
   ScanInformation: "I can\u2019t read it accurately, save for the name Ruby Vector
     as the patient."
-  wasScanned: 0
-  imageTexture: {fileID: 2800000, guid: 589d09c897312c84298185c4712f921a, type: 3}
+  wasScanned: 1
+  imageTexture: {fileID: 2800000, guid: 45b1cd7a132988a478f9664523b391a6, type: 3}
   clueTitle: 
   doorPivot: {fileID: 0}
   isOpen: 0

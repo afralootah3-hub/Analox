@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::npcData
   npcName: Draco
   imageTexture: {fileID: 2800000, guid: 98560949795c72344b8d8d0f4f531376, type: 3}
-  inspectSprite: {fileID: 2800000, guid: 98560949795c72344b8d8d0f4f531376, type: 3}
+  inspectSprite: {fileID: 2800000, guid: 6eb9ac405899b3b4483f7742ca461aab, type: 3}
   basicDesc: Draco Drift
   scanDesc: 'A freelancer from the anvil. They seemingly trace back to an LLC known
     as Night Wire. While the business itself branches out into a variety of different
