@@ -24,8 +24,13 @@ public class MenusManager : MonoBehaviour, IDataHandler
     4. player drags image around
     5. player can draw red lines conecting evidence (WHICH SHOULD PERSIST ACROSS SCENES) -> use logic from mail game / last year midterm (render on diff 
     */
-
-
+    [Header("PAUSE MENU")]
+    public GameObject pauseMenuHolder;
+    public Button ReturnBTN;
+    public Button SaveNQuitBTN;
+    public Button EvidenceLogBTN;
+    private bool _pauseISOpen;
+    private bool _lockedPause;
 
     [Header("CAM BUTTONS STUFF")]
     public Button leftButton;
@@ -107,6 +112,8 @@ public class MenusManager : MonoBehaviour, IDataHandler
         _reevesImg.enabled = false;
         _dialogBGIMG.enabled = false;
 
+        _pauseISOpen = false;
+
         if (instance != null && instance != this)
         {
             Destroy(this.gameObject);
@@ -125,7 +132,7 @@ public class MenusManager : MonoBehaviour, IDataHandler
 
     }
     public bool IsCorkOpen => _corkMenuOpen;
-
+    #region yarn stuff 
     private void SetReeves(bool on)
     {
         _reevesImg.enabled = true;
@@ -237,6 +244,7 @@ public class MenusManager : MonoBehaviour, IDataHandler
         }
     }
 
+    #endregion
     /// <summary>
     /// disable the raycasts of all corkboard items when drawing
     /// </summary>
@@ -256,15 +264,17 @@ public class MenusManager : MonoBehaviour, IDataHandler
         }
     }
 
-
-
-
     private void Start()
     {
         if (_playercc == null) _playercc = FindFirstObjectByType<PlayerController>();
 
         leftButton.onClick.AddListener(() => _playercc.CamButtonLeft());
         rightButton.onClick.AddListener(() => _playercc.CamButtonRight());
+
+
+        SaveNQuitBTN.onClick.AddListener(() => instance.saveNQuit());
+        EvidenceLogBTN.onClick.AddListener(() => instance.OpenCork());
+        ReturnBTN.onClick.AddListener(() => instance.ClosePauseMenu());
 
         corkBoardHolder.SetActive(false);
         _corkMenuOpen = false;
@@ -282,6 +292,12 @@ public class MenusManager : MonoBehaviour, IDataHandler
         _canDraw = false;
         _playercc = FindFirstObjectByType<PlayerController>();
        // drawingHolder.SetActive(false);
+    }
+
+    public void saveNQuit()
+    {
+        ClosePauseMenu();
+        DataManager.instance.SaveAndQuitToMain();
     }
 
     // placeholder, using id as display name (will change to smth else -> id is messy and holds _scan)
@@ -310,14 +326,69 @@ public class MenusManager : MonoBehaviour, IDataHandler
             if (_playercc == null) _playercc = FindFirstObjectByType<PlayerController>();
         }
 
+
+        if (Keyboard.current.escapeKey.wasPressedThisFrame && !_lockedPause)
+        {
+            
+            if(!_pauseISOpen && PlayerController.instance.currentState == PlayerController.playerState.isDisabled)
+            {
+                Debug.Log("UNABLE TO OPEN PAUSE MENU PLAYER IS CURRENTLY IN INTERACTION");
+                return;
+            }
+            CloseCork();
+            TogglePauseMenu();
+
+        }
+
         if(notifCanvasGrp == null || notifTMP == null)
         {
             notifTMP = GameObject.FindGameObjectWithTag("notif").GetComponent<TextMeshProUGUI>();
             //notifCanvasGrp.alpha = 0;
             notifCanvasGrp = GameObject.FindGameObjectWithTag("notifGrp").GetComponent<CanvasGroup>();
+            if (notifCanvasGrp || notifTMP == null)
+            {
+                return;
+            }
             return;
         }
 
+    }
+
+    public void LockPause(bool locked)
+    {
+        if (locked) _lockedPause = true;
+        else _lockedPause = false;
+    }
+
+    public void TogglePauseMenu()
+    {
+        if (_pauseISOpen)
+        {
+            PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
+            Debug.Log(_pauseISOpen + "closing pause");
+            ClosePauseMenu();
+        }
+        else
+        {
+            Debug.Log(_pauseISOpen + "opening pause");
+            OpenPauseMenu();
+            PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
+        }
+
+
+    }
+
+    public void OpenPauseMenu()
+    {
+        pauseMenuHolder.SetActive(true);
+        //CloseCork();
+    }
+
+    public void ClosePauseMenu()
+    {
+        PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);
+        pauseMenuHolder.SetActive(false);
+        //CloseCork();
     }
 
     public void ToggleMenu()
@@ -397,6 +468,7 @@ public class MenusManager : MonoBehaviour, IDataHandler
 
     public void OpenCork()
     {
+        pauseMenuHolder.SetActive(false);
         corkBoardHolder.SetActive(true);
         if (drawingCam == null) drawingCam = GameObject.FindGameObjectWithTag("drawCam").GetComponent<Camera>();
         drawingCam.enabled = true;
@@ -411,6 +483,8 @@ public class MenusManager : MonoBehaviour, IDataHandler
 
     public void CloseCork()
     {
+        //pauseMenuHolder.SetActive(false);
+        //pauseMenuHolder.SetActive(false);
         PillManager.instance.uiToHide.SetActive(true);
         Debug.Log(this.name + "set player as idle");
         if (_playercc == null) _playercc = FindFirstObjectByType<PlayerController>();

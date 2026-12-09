@@ -16,16 +16,13 @@ MonoBehaviour:
   imageTexture: {fileID: 2800000, guid: 116059764657e6c45866c6ac28093c59, type: 3}
   inspectSprite: {fileID: 2800000, guid: 82448f683cda4604b88bd13fc7cd535b, type: 3}
   basicDesc: Voss Axiom
-  scanDesc: 'Voss has a husband and two children she has kept out of the eyes of
-    the media.
-
-
-    There is a record stating how she feels about becoming CEO for
-    AN. Her answer was rather negative.
-
-
-    There is also records of her discrediting
-    or  responding somewhat hostile for subjects related to her brother.'
+  scanDesc: "The eldest daughter to Nova and the late Nano Axiom. She took on the
+    role as COO following the passage of her father two decades ago. Publicly, she
+    keeps all knowledge of her family under discreet wraps, and has no public appearances
+    outside of business. This is due to an illusionary model her family all get installed
+    to have their true faces remain secret to the public. Even her husband and two
+    children\u2014Surge and Ion\u2014have these enhancements. The source of the install
+    is seemingly from another country, and cannot be traced back to the Aegis.\r\n"
   reportInfoDesc: "Axiom, Voss. \n42 years old\nCOO for Axiom Networks\nOriginally
     from The Furnace.\n\nA guest at the party, and the victim's older sister.\n\nTestimonies
     claim she was present in the dining room speaking with the mother of the deceased

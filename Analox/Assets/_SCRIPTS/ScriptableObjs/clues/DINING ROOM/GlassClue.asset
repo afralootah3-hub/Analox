@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   objtype: 0
   ItemName: Broken_glass
-  ItemDescription: 
-  ScanInformation: 
+  ItemDescription: A broken glass.
+  ScanInformation: It has traces of alcohol on it. And it reeks.
   wasScanned: 0
   imageTexture: {fileID: 2800000, guid: 589d09c897312c84298185c4712f921a, type: 3}
   clueTitle: 

@@ -15,9 +15,8 @@ MonoBehaviour:
   objtype: 0
   ItemName: Chip_Dr1ve
   ItemDescription: Looks identical to the one the victim had.
-  ScanInformation: Wait...is this the original driver....if so, then...was the one
-    inside Cipher a virus..? More importantly, why does it have the same signiature
-    as mine...?
+  ScanInformation: "Given the serialization on it..this seems to be the real drive,
+    unlike the one in Cipher\u2019s neck.\r\nWhy does it resemble mine so closely..?"
   wasScanned: 0
   imageTexture: {fileID: 2800000, guid: 4e5da96148154e540816a724a0452fca, type: 3}
   clueTitle: 

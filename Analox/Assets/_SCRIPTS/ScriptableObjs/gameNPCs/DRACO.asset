@@ -16,11 +16,11 @@ MonoBehaviour:
   imageTexture: {fileID: 2800000, guid: 98560949795c72344b8d8d0f4f531376, type: 3}
   inspectSprite: {fileID: 2800000, guid: 98560949795c72344b8d8d0f4f531376, type: 3}
   basicDesc: Draco Drift
-  scanDesc: "Draco runs an underground LLC recognized as \"Night Wire.\" The business
-    focuses on a variety of media, including illegal biomodifications and chip modding/install
-    software.\n\nThey recommended Cipher his doctor for the install he had. The contact
-    was referred to as \"a friend of a friend\".\n\nThe source was supposedly claimed
-    to be safe. \nAny wider knowledge does not argue against this."
+  scanDesc: 'A freelancer from the anvil. They seemingly trace back to an LLC known
+    as Night Wire. While the business itself branches out into a variety of different
+    businesses, the most popular strand is biomodding. This seemingly includes installs,
+    enhancements to prosthetics, and deeper, more dangerous surgeries that cut as
+    deep as the organs. '
   reportInfoDesc: "Drift, Dragomir \"Draco\" \n35 years old\n\"Freelancer\"\nOriginally
     from the Anvil\n\nA guest at the party. Claims to be a 'friend' of the victim.\ntestimonies
     state they were outside the building smoking a pipe nearby another attendee during

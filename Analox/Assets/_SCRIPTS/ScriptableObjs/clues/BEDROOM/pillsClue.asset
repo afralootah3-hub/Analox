@@ -16,8 +16,8 @@ MonoBehaviour:
   ItemName: Emptied_pill_bottle
   ItemDescription: A well used bottle of pills. The capsules seem to have been present
     for some time.
-  ScanInformation: Acetomenaphine..in an identical fashion to my own. Why does Cipher
-    have these?
+  ScanInformation: "The pills that are dropped look\u2026real similar to mine. They
+    must also be Series Cobalite."
   wasScanned: 0
   imageTexture: {fileID: 2800000, guid: 7324661cf97b1234ebb1d5375292400b, type: 3}
   clueTitle: 

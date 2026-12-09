@@ -1,5 +1,6 @@
 ﻿title: EchostartDay3
 ---
+<<ShowSprite Echo Neutral>>
 ECHO: ...um 
     -> What's your opinion on..
         <<jump EchoD3Opinion>>
@@ -10,29 +11,42 @@ ECHO: ...um
 ===
 title: EchoD3Opinion
 ---
+<<ShowLennox Question>>
 LENNOX: What's your opinion on..
     -> Voss
         LENNOX: What’s your opinion on Voss?
         ECHO: Ms.Axiom strikes me as a g-generous woman. A-at least, with all things considered. 
+        <<ShowLennox Neutral>>
         LENNOX: Is that opinion based on the party or public opinion?
         ECHO: Both? I mean, from how little we interacted, she was just very respectful. A-and kind. I feel horrible for her family having to experience this.
         <<jump EchostartDay3>>
     -> Draco
         LENNOX: What’s your opinion on Draco?
+        <<ShowSprite Echo Shock>>
         ECHO: …they make me uncomfortable.
+        <<ShowLennox Neutral>>
         LENNOX: Huh. Any particular reason?
+        <<ShowSprite Echo Upset>>
         ECHO: I don’t know…they just give me really…really bad vibes. I don’t think I like them..
         LENNOX: Hm. I see.
+        <<ShowSprite Echo Neutral>>
         ECHO: I-is that bad?
+        <<ShowLennox Question>>
         LENNOX: You’re a grown woman entitled to your opinion. So I'd say no.
         <<jump EchostartDay3>>
     -> Riddick
+        <<ShowLennox Neutral>>
         LENNOX: What’s your opinion on Riddick?
+        <<ShowSprite Echo Neutral>>
         ECHO: He’s a good teacher…
+        <<ShowLennox Question>>
         LENNOX: That’s it?
+        <<ShowSprite Echo Shock>>
         ECHO: Well, personally, he remains rather closed off. It’s hard to approximate anything about him beyond his work. 
         LENNOX: How long have you been his mentee?
+        <<ShowSprite Echo Neutral>>
         ECHO: 2 years.
+        <<ShowLennox Neutral>>
         LENNOX: But you don;’t have much to say about him?
         ECHO: W-with all due respect, he doesn’t give me much to be a-able to   
         <<jump EchostartDay3>>
