@@ -15,8 +15,8 @@ MonoBehaviour:
   characterName: Pharmacist
   expressions:
   - name: Neutral
-    sprite: {fileID: 21300000, guid: 405652dddb66bf943ae5c635dcc96092, type: 3}
+    sprite: {fileID: 21300000, guid: 36a5cd222f5ae5142bd69f97f7fe9447, type: 3}
   - name: HoldingPill
-    sprite: {fileID: 21300000, guid: 1293833fdf622154e8fd2be436552083, type: 3}
+    sprite: {fileID: 21300000, guid: 195826c838f5f3a42b50bdd6d2166711, type: 3}
   - name: Sus
-    sprite: {fileID: 21300000, guid: de4e7a3069ff3d446bf049739a4441d1, type: 3}
+    sprite: {fileID: 21300000, guid: 7194b1fa28f593448bf462ca00c05eb5, type: 3}
