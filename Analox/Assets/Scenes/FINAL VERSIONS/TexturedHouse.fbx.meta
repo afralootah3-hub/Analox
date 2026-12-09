@@ -1,0 +1,565 @@
+fileFormatVersion: 2
+guid: 4fe65398c84be834dbac352e23cdf0f4
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BlackPlasticRend
+    second: {fileID: 2100000, guid: 4f39e7fa537f60f409acb7253c504ab0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BooksRend
+    second: {fileID: 2100000, guid: a73c871f07532e8419c01027755a557d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Carpet6
+    second: {fileID: 2100000, guid: e09661279c054d54681d8ee75d942368, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ClothRend
+    second: {fileID: 2100000, guid: 5578d5187771d2b418a7e3597b8fb344, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CluesMat
+    second: {fileID: 2100000, guid: e6d260291d04d8f4e96d1dfd775815de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CusionsRend
+    second: {fileID: 2100000, guid: 4d67222a60d636d4f9e6f68e7342884f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Default_Material
+    second: {fileID: 2100000, guid: 9055f4e430faa4c4f91027ee45f0d0e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DoorsRend
+    second: {fileID: 2100000, guid: 8c025cbc72fa34b428dcd438a4eaecc6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: EvidenceRibbRend
+    second: {fileID: 2100000, guid: 77e3b1da5f4e19149abbb8771b1df82d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GlassRend
+    second: {fileID: 2100000, guid: 6544a854cf6daab40b519a39d4960995, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KnickKnacks1
+    second: {fileID: 2100000, guid: 2f8d9c98e98f1bc46a95464acdc9d42e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Led1
+    second: {fileID: 2100000, guid: e3f3996a02eccff43bb4973ff97fc00c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MetalDetails
+    second: {fileID: 2100000, guid: 06eb988f4bd269b4ba4c5baf58496209, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plant6
+    second: {fileID: 2100000, guid: d6837f9128901dd4ebc7429780262a7b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WallsRend1
+    second: {fileID: 2100000, guid: 5dd6a73400da08b44b142e833ff1668e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WhitePlastic1
+    second: {fileID: 2100000, guid: bb2dc7ff41dab0348bbe023207ae0559, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WoodRend
+    second: {fileID: 2100000, guid: 68f5673647a6a06428b185855550ab8d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: anotherBrokenAISURFIthink
+    second: {fileID: 2100000, guid: fc4dfd8088de594469e6222c7e90f6e1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: smthBrokenOpenRBSHADERsmth
+    second: {fileID: 2100000, guid: e5595d40cae44b147b421fb82dda3108, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_BlackPlastic_Emissive
+    second: {fileID: 2800000, guid: a5ae0106dc8ea6f4ab8f24f9ea9d76ab, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_BlackPlastic_Metallic
+    second: {fileID: 2800000, guid: b58280b4736c4034089954b6e2d96903, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_BlackPlastic_Normal
+    second: {fileID: 2800000, guid: cd3d885a436f47b4a9bbca8fa6b6d9f1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_BlackPlastic_Roughness
+    second: {fileID: 2800000, guid: 9a135943852021849a4d51268d83aca8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Books2_Emissive
+    second: {fileID: 2800000, guid: 598900bf0b01abd458b106867a767801, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Books2_Metallic
+    second: {fileID: 2800000, guid: 47f4ad79438c1ef4286b184bb9634a00, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Books2_Normal
+    second: {fileID: 2800000, guid: af16585d7ef038e44aad8a5dc8404a62, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Books2_Roughness
+    second: {fileID: 2800000, guid: b3be264e0fb672246bda146c78b1fe14, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Carpet5_Emissive
+    second: {fileID: 2800000, guid: f2323b73b4f520b4689ddc578740ccdc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Carpet5_Metallic
+    second: {fileID: 2800000, guid: cfc1a4c256ad2dc4f852438e91bd281d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Carpet5_Normal
+    second: {fileID: 2800000, guid: 5deccf6cb7abc80479036026fa33c530, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Carpet5_Roughness
+    second: {fileID: 2800000, guid: 7f2c69a798fcfdb46b57c6a26525fbaf, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Cloth_Emissive
+    second: {fileID: 2800000, guid: 5274788d0968ce940903b33cf7bd03f9, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Cloth_Metallic
+    second: {fileID: 2800000, guid: 9186192fb3395044d8612c1c22e237dc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Cloth_Normal
+    second: {fileID: 2800000, guid: 484c8681226129c428568ed5de937a1b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Cloth_Roughness
+    second: {fileID: 2800000, guid: 9c375e77d0b3998489795f0e649df6b1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Clues2_Emissive
+    second: {fileID: 2800000, guid: ffe8d1a2b11846244985bd54ba8e36a2, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Clues2_Metallic
+    second: {fileID: 2800000, guid: 5a73535ca4b9b5d43bb71df02faa8eab, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Clues2_Normal
+    second: {fileID: 2800000, guid: 0a2ada76fae77e047a2c5af58ffca327, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Clues2_Roughness
+    second: {fileID: 2800000, guid: b41a50aa6d70ecb488cb8077fcb0560b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Cushions8_Emissive
+    second: {fileID: 2800000, guid: 68fdf9aa29a7c4d4eb5f52d645216589, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Cushions8_Metallic
+    second: {fileID: 2800000, guid: 6e37593a665223e43b37e8950e04d19c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Cushions8_Normal
+    second: {fileID: 2800000, guid: 70830856a124e274f8ae7f48dcf588f4, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Cushions8_Roughness
+    second: {fileID: 2800000, guid: 2842a74308c63b9489011ac80a01b89a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Default_Material_Emissive
+    second: {fileID: 2800000, guid: 476209c605204d44c8bb365fb5fda70d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Default_Material_Metallic
+    second: {fileID: 2800000, guid: 23372880d17489948b7c85c671d25d6b, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Default_Material_Normal
+    second: {fileID: 2800000, guid: e5d0263db1cd18f49a846a22a45d1af8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Default_Material_Roughness
+    second: {fileID: 2800000, guid: d2b285edda064ed49bcc544f80779808, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Doors2_Emissive
+    second: {fileID: 2800000, guid: 01262f61c5f991b44a52ff82fb0512d1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Doors2_Metallic
+    second: {fileID: 2800000, guid: f671c009853d925479b3396eeff7de4f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Doors2_Normal
+    second: {fileID: 2800000, guid: ad744413dcec8b44bbee490c390ab88d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Doors2_Roughness
+    second: {fileID: 2800000, guid: 114b0aa60abf71d43b4b32e4fd3b7b13, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_EvidenceRibbbon_Emissive
+    second: {fileID: 2800000, guid: 86eac4b47eeaa0141b9b40874ef7e431, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_EvidenceRibbbon_Metallic
+    second: {fileID: 2800000, guid: 7676a7a5e13973d4cbfb76474f1df347, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_EvidenceRibbbon_Normal
+    second: {fileID: 2800000, guid: aa489ba22149fe049b70833030fe6510, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_EvidenceRibbbon_Roughness
+    second: {fileID: 2800000, guid: eb55b0950e1ccb242b35a291dab298ab, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Glass_Emissive
+    second: {fileID: 2800000, guid: ef2ab4cff945f234c991e2605a853e57, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Glass_Metallic
+    second: {fileID: 2800000, guid: 8ed231629fc1bf0459e85795ec7486e1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Glass_Normal
+    second: {fileID: 2800000, guid: 0cc9b3d2d1788df4485f81db684c84c8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Glass_Roughness
+    second: {fileID: 2800000, guid: b18955db31902d74db2a44d851e35311, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_KnickKnacks_Emissive
+    second: {fileID: 2800000, guid: 07e30f503a236104cb586e6f0f54eeef, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_KnickKnacks_Metallic
+    second: {fileID: 2800000, guid: bc632edd375d2ee49a22684013f0a884, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_KnickKnacks_Normal
+    second: {fileID: 2800000, guid: 72d2ed8e9a622954f914d1b4c4ba4bcc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_KnickKnacks_Roughness
+    second: {fileID: 2800000, guid: 175fcacfddcae9d48b499815fbb2e8bb, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Led_Emissive
+    second: {fileID: 2800000, guid: 7f2ff2ce481157a4b95502f7f8e4a660, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Led_Metallic
+    second: {fileID: 2800000, guid: cbe3ea057ce98cc44aafc61d6b7ea37e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Led_Normal
+    second: {fileID: 2800000, guid: 1d45318a9f1f6ce4eac5e8a3c5ff90e8, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Led_Roughness
+    second: {fileID: 2800000, guid: 755bc83829781a942b2e10c9ac14c462, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_MetalMostlyFurnitureDetails_Emissive
+    second: {fileID: 2800000, guid: 55ad2b9aad4650944800ed44db79f2e4, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_MetalMostlyFurnitureDetails_Metallic
+    second: {fileID: 2800000, guid: 1ccff0bea705c804ea66c958e24d7794, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_MetalMostlyFurnitureDetails_Normal
+    second: {fileID: 2800000, guid: 631bbb353a550b247969e289518ec502, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_MetalMostlyFurnitureDetails_Roughness
+    second: {fileID: 2800000, guid: fd2d3f96c4519b545b8e5ddec4d0ed69, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Plant5_Emissive
+    second: {fileID: 2800000, guid: 8e6b4b855cff5f546bef4614fe6548ab, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Plant5_Metallic
+    second: {fileID: 2800000, guid: 854affcf0a9a01648ba12751ce96f82d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Plant5_Normal
+    second: {fileID: 2800000, guid: fab6c82226032a649a48ea0a41dde711, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Plant5_Roughness
+    second: {fileID: 2800000, guid: c5b35f2bc3d709c499205b520fe13fe3, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Walls_Emissive
+    second: {fileID: 2800000, guid: d6c7727def79ec24080005867ce738d0, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Walls_Metallic
+    second: {fileID: 2800000, guid: 6bb7adc8d855b6f4da8b2781a2c7f263, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Walls_Normal
+    second: {fileID: 2800000, guid: f25a99e59b4b82445a333d3941882d47, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Walls_Roughness
+    second: {fileID: 2800000, guid: 7af76f48d8d05d141abef50f9f603838, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_WhitePlastic_Emissive
+    second: {fileID: 2800000, guid: acfe06dc9e469ae498a863a6ad368780, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_WhitePlastic_Metallic
+    second: {fileID: 2800000, guid: fcd9de74179bf7e40b8a209ad6584b06, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_WhitePlastic_Normal
+    second: {fileID: 2800000, guid: e5a6640fc7fab3e4faae8f53836b1c92, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_WhitePlastic_Roughness
+    second: {fileID: 2800000, guid: e3fd17d8e4b25464d82b1f4029f2022d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Wood1_Emissive
+    second: {fileID: 2800000, guid: a7a0e722b5709f9438ccab42f183f54f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Wood1_Metallic
+    second: {fileID: 2800000, guid: d472447e51b53e7499750724ba1dd139, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Wood1_Normal
+    second: {fileID: 2800000, guid: abafc9886c73afe428d88a2016e61b46, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_Wood1_Roughness
+    second: {fileID: 2800000, guid: f3c2b91e04c4e614bab5bec432e297c1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_openPBR_shader1_Emissive
+    second: {fileID: 2800000, guid: 84c47a2e4798173478ae019b47f96612, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_openPBR_shader1_Metallic
+    second: {fileID: 2800000, guid: 7898c5ed4fb071c408bb8c3f2f5c05a1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_openPBR_shader1_Normal
+    second: {fileID: 2800000, guid: cb036d4657b070b46b9aac624f04cf93, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: HouseBaseMAt_openPBR_shader1_Roughness
+    second: {fileID: 2800000, guid: c41647eac2b10ce4ab85e6ab2fbf4b69, type: 3}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

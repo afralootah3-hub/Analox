@@ -8,32 +8,32 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: BlackPlastic
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: 4f39e7fa537f60f409acb7253c504ab0, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Books2
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: a73c871f07532e8419c01027755a557d, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Carpet5
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: e09661279c054d54681d8ee75d942368, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Cloth
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: 5578d5187771d2b418a7e3597b8fb344, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Clues2
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: e6d260291d04d8f4e96d1dfd775815de, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Cushions8
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: 4d67222a60d636d4f9e6f68e7342884f, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -43,57 +43,57 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Doors2
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: 8c025cbc72fa34b428dcd438a4eaecc6, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: EvidenceRibbbon
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: 77e3b1da5f4e19149abbb8771b1df82d, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Glass
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: 6544a854cf6daab40b519a39d4960995, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: KnickKnacks
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: 2f8d9c98e98f1bc46a95464acdc9d42e, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Led
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: e3f3996a02eccff43bb4973ff97fc00c, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: MetalMostlyFurnitureDetails
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: 06eb988f4bd269b4ba4c5baf58496209, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Plant5
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: d6837f9128901dd4ebc7429780262a7b, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Walls
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: d35a28def277ea94baf0188838bb0299, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: WhitePlastic
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: bb2dc7ff41dab0348bbe023207ae0559, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Wood1
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: 68f5673647a6a06428b185855550ab8d, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: openPBR_shader1
-    second: {fileID: 2100000, guid: e3ab71c419db08940a6a7ebc6727f0f4, type: 2}
+    second: {fileID: 2100000, guid: e5595d40cae44b147b421fb82dda3108, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -125,7 +125,7 @@ ModelImporter:
     lODScreenPercentages: []
     globalScale: 60
     meshCompression: 0
-    addColliders: 0
+    addColliders: 1
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
     importPhysicalCameras: 1

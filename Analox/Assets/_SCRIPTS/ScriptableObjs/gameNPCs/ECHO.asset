@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::npcData
   npcName: Echo
   imageTexture: {fileID: 2800000, guid: f1da4a08cd35ade498d580166933ed56, type: 3}
-  inspectSprite: {fileID: 0}
+  inspectSprite: {fileID: 2800000, guid: 833b2d18e8974c2488784616ac2cf896, type: 3}
   basicDesc: Echo Proxy
   scanDesc: "There isn\u2019t much data to be traced from Echo. Her family is of
     average notoriety, she has no siblings, nor any notable family members. The only

@@ -19,7 +19,7 @@ MonoBehaviour:
   ScanInformation: "I can\u2019t tell too much, but it\u2019s been used semi-recently
     by the looks of it. "
   wasScanned: 0
-  imageTexture: {fileID: 2800000, guid: 589d09c897312c84298185c4712f921a, type: 3}
+  imageTexture: {fileID: 2800000, guid: caa8cb51cf2b2d84fa4e07ae591e294f, type: 3}
   clueTitle: 
   doorPivot: {fileID: 0}
   isOpen: 0

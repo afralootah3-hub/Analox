@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::npcData
   npcName: Riddick
   imageTexture: {fileID: 2800000, guid: 097eacbe07f72eb43aa0632e9b3c3dcf, type: 3}
-  inspectSprite: {fileID: 0}
+  inspectSprite: {fileID: 2800000, guid: d477c39751f3a5f43b8112af7b086a8e, type: 3}
   basicDesc: Riddick Vector
   scanDesc: "While he grew up in the steel, Riddick was born overseas in Europe.
     His family were immigrating due to \u2018unfortunate circumstances\u2019. Or,
