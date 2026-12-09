@@ -194,9 +194,6 @@ DRACO: …mind if I take a sniff?
 LENNOX: Of the glass?
 <<ShowSprite Draco Sigh>>
 
-DRACO: I meant the crusty cloth with it, but sure.
-<<ShowLennox Frustrated>>
-
 LENNOX: ...sure?
 
 DRACO: …
@@ -306,19 +303,17 @@ DRACO: The source?
 LENNOX: Why do these exist?
 <<ShowSprite Draco Neutral>>
 
+DRACO: Well if you must know, I’m the source of that procedure.
 
-DRACO: Yeah I know that much. I actually visited him.
+LENNOX: You have the medical credentials to pull such a thing off?.
+<<ShowSprite Draco Question>>
+DRACO: HAH! Hell no. I mean I gave the recommendation for the doctor and procedure.
 
-LENNOX: How was he?
+<<ShowLennox Frustrated>>
+LENNOX: Was it illegal?
 
-DRACO: Is that relevant?
-<<ShowLennox Question>>
+DRACO: Naw. The guy I know is certified. It actually helped Cipher a lot with daily functioning. Screwing with it would be…well, bad.
 
-LENNOX: Could be.
-<<ShowSprite Draco Sigh>>
-
-
-DRACO: he suffered a gunshot wound. Recovered pretty okay, but solidified his opinion of quitting.
 <<HideSprite>>
 <<HideLennox>>
 ===

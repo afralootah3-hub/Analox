@@ -14,12 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   objtype: 0
   ItemName: Medical_Records
-  ItemDescription: "Medical records regarding Cipher\u2019s drive, signed by Voss,
-    dated about 10 years ago."
-  ScanInformation: "Medical records regarding Cipher\u2019s drive, signed by Voss,
-    dated about 10 years ago.\n\nThere is a statement on the document stating that
-    the consumption of alcohol is (generally) ill advised by the doctors. If consumed,
-    it should be less than 8% to avoid any horrific damages to the body."
+  ItemDescription: A \ stack of papers, detailing some type of procedure, dated from
+    at least a decade ago.
+  ScanInformation: These contain what seem like instructions for a procedure Cipher
+    went through for an installation. They were signed off by Voss.
   wasScanned: 0
   imageTexture: {fileID: 2800000, guid: 589d09c897312c84298185c4712f921a, type: 3}
   clueTitle: 

@@ -3,10 +3,269 @@
 <<declare $stormOut = "">>
 <<ShowReeves>>
 <<ShowLennox Neutral>>
-//      SCENE IV AFTER DEBRIEF OF REEVES        //
+
 LENNOX: Is that all for the day?
 REEVES: Seems so. You’re free to return home for the day.
-LENNOX: Excellent.
+
+<<jump day1_reevesDebrief>>
+===
+title: d1_ask
+---
+    -> Talk about the suspects.
+        <<jump d1_askSuspects>>
+    -> I think I've got it covered.
+        REEVES: Very well.
+        <<jump day1_reevesDebrief>>
+===
+title: d1_askSuspects
+---
+<<ShowLennox Question>>
+REEVES: What's your read on...
+    -> Voss
+        REEVES: What’s your read on Voss?
+        <<ShowLennox Question>>
+        LENNOX: She seems like she’s one spilled glass of water away from storming out of here. 
+        REEVES: Rude.
+        <<ShowLennox Neutral>>
+        LENNOX: But you don’t disagree. 
+        REEVES: No. I don’t. 
+        LENNOX: In any case, I do think her opinions matter in this case.
+        REEVES: Because she’s related?
+        <<ShowLennox Question>>
+        LENNOX: And because unless the victim had an extremely secretive life, she’s bound to have a good approximation of what Cipher was like. And why others might want to kill him.
+        <<jump d1_ask>>
+    -> Draco
+        <<jump d1_ask>>
+    -> Echo
+        <<jump d1_ask>>
+    -> Riddick
+        <<jump d1_ask>>
+    -> Let's move on.
+        VOSS: Very well.
+        <<jump day1_reevesDebrief>>
+                
+===
+title: Reeves_Show
+---
+<<ShowSprite Reeves Neutral>>
+<<showDropdown GAMEMANAGER "Reeves">>
+<<jump {$next_node}>>
+
+===
+title: Reeves_showChip_Dr1ve
+---
+ // BEDROOM
+ <<ShowSprite Reeves Question>>
+ <<ShowLennox Question>>
+REEVES: That looks identical to the one identified on Cipher’s body. 
+LENNOX: Agreed, at least given the file.
+<<ShowLennox Neutral>>
+LENNOX: Did forensics or Token run an analysis on it? 
+<<ShowSprite Reeves Upset>>
+REEVES: No. We weren’t given permission to do an ejection. So it stayed where it was. 
+<<ShowLennox Question>>
+LENNOX: I see. 
+<<ShowSprite Reeves Neutral>>
+<<ShowLennox Neutral>>
+REEVES: My estimation? If there's two, one of them has to be a fake, and whichever it is, has to be the reason that Cipher, well, y'know.
+
+<<if HasItem("ChipDrive_scan")>>
+<<ShowLennox Frustrated>>
+LENNOX: I have reason to believe the one we found is the real one.
+REEVES: Are you positive or just making an assumption?
+<<ShowLennox Neutral>>
+LENNOX: …We’ll call it a hunch.
+<<ShowSprite Reeves Upset>>
+REEVES: Huh. Vacation must’ve really changed you if you’re making guesses.
+<<endif>>
+<<jump eof_day3>>
+===
+title: Reeves_showWrist_Watch
+---
+<<ShowSprite Reeves Question>>
+REEVES: Do you feel like the watch has any relevance?
+<<ShowLennox Question>>
+LENNOX: To the murder, no.
+<<ShowLennox Neutral>>
+<<ShowSprite Reeves Neutral>>
+LENNOX: If anything, it only serves as a testament to the relationship between Draco and Cipher. 
+LENNOX: That, and I suppose, a proof of location.
+
+<<jump eof_day3>>
+===
+title: Reeves_showEmptied_pill_bottle
+---
+<<ShowLennox Frustrated>>
+LENNOX: In another context, one could assume that Cipher attempted to overdose. 
+<<ShowSprite Reeves Upset>>
+REEVES: We both know if that was the case, he would've died much, much sooner.
+<<ShowLennox Neutral>>
+LENNOX: Right. Not to mention it looks like it was finished ages ago.
+
+
+<<jump eof_day3>>
+===
+title: Reeves_showBlueprints
+---
+REEVES: These are detailed plans.
+<<ShowLennox Neutral>>
+LENNOX: Agreed.
+REEVES: Ms.Proxy made them, no?
+LENNOX: She did. Said as much.
+<<ShowSprite Reeves Question>>
+REEVES: Interesting.
+LENNOX: If I didn’t know any better, I'd say she knows her way around a chip drive.
+<<ShowSprite Reeves Neutral>>
+REEVES: I’d agree with you there.
+
+<<jump eof_day3>>
+===
+title: Reeves_showBroken_glass
+---
+<<ShowSprite Reeves Neutral>>
+REEVES: Most of the suspects said this is the glass that Cipher was drinking out of?
+<<ShowLennox Neutral>>
+LENNOX: Yes. It had traces of alcohol on it. 
+LENNOX: At least, given the initial report, no?
+LENNOX: Yet he couldn’t have had something this strong. It could cause a crash.
+<<ShowSprite Reeves Question>>
+
+REEVES: So the question is, who tampered with the glass?
+<<if HasItem("Absinthe_scan")>>
+<<ShowLennox Neutral>>
+LENNOX: According to Drift, it smelled similar to the drink they were having much earlier into the party.
+<<ShowSprite Reeves Neutral>>
+REEVES: Yet it somehow made its way into Cipher’s glass.
+<<endif>>
+
+<<if HasItem("Medical_Records_scan")>>
+<<ShowSprite Reeves Neutral>>
+LENNOX: Yet he couldn’t have had something this strong. It could cause a crash.
+<<ShowLennox Question>>
+REEVES: So the question is, who tampered with the glass?
+<<endif>>
+<<jump eof_day3>>
+===
+title: Reeves_showMiscellaneous_documents
+---
+REEVES: Paying for someone else’s medical bills is a kindness not frequently found in this city. 
+<<ShowLennox Neutral>>
+LENNOX: Agreed. Can you read anything on it?
+<<ShowSprite Reeves Upset>>
+REEVES: For all the years you live here, you can’t read Greenlandic?
+<<ShowLennox Frustrated>>
+LENNOX: I’m no linguist. 
+<<ShowSprite Reeves Question>>
+REEVES: That means nothing.
+<<ShowLennox Question>>
+LENNOX: Just read it, please.
+<<ShowSprite Reeves Neutral>>
+REEVES: yes yes.
+REEVES: …
+REEVES: The invoices are for a ‘Ruby Vector.
+<<ShowLennox Frustrated>>
+LENNOX: Hm. A relative of Riddick…
+<<ShowSprite Reeves Question>>
+REEVES: who is currently in a coma after an “incident”.
+<<ShowLennox Question>>
+LENNOX: Incident?
+<<ShowSprite Reeves Neutral>>
+REEVES: It’s redacted.
+LENNOX: How helpful
+
+<<jump eof_day3>>
+===
+title: Reeves_showLogbook //  OFFICE logboook of underground jobs
+---
+<<ShowSprite Reeves Neutral>>
+REEVES: That is one, thick notebook.
+<<ShowLennox Question>>
+LENNOX: Right? 
+LENNOX: Cipher’s logging skills are extremely impressive. 
+REEVES: The entries stopped six months ago, no?
+<<ShowLennox Neutral>>
+LENNOX: They did. Would you be able to read the last entry out?
+<<ShowSprite Reeves Upset>>
+REEVES: You really need to brush up on your Greenlandic, Lysen.
+<<ShowLennox Frustrated>>
+LENNOX: Yeah, yeah.
+<<ShowSprite Reeves Question>>
+REEVES: Hm…
+<<ShowSprite Reeves Neutral>>
+REEVES: In short, he was doing a final job after Riddick begged him to, for his sister’s sake. But their location got compromised. 
+REEVES: Cipher saved her from getting shot, but the sister was still injured. 
+<<ShowLennox Neutral>>
+Lennox: How heroic. 
+REEVES: Very. 
+
+<<if HasItem("Miscellaneous_documents_scan")>>
+<<ShowSprite Reeves Question>>
+LENNOX: I’ll assume that’s why Cipher is paying for her medical bills?
+REEVES: Most likely.
+<<ShowSprite Reeves Neutral>>
+<<endif>>
+<<jump eof_day3>>
+===
+title: Reeves_showMedical_Records  //OFFICE (medical records of cipher)
+---
+<<ShowSprite Reeves Question>>
+REEVES: These are old. 
+<<ShowLennox Neutral>>
+LENNOX: But crucial. 
+<<ShowLennox Frustrated>>
+LENNOX: There's stipulations to Cipher having the chip he does, more likely than not.
+<<ShowSprite Reeves Neutral>>
+REEVES: That being?
+<<ShowLennox Question>>
+LENNOX: For one, as Ms.Proxy said, forcing an ejection would be bad. 
+LENNOX: Which means, it would have to be taken out either by him or a trusted party. 
+<<ShowSprite Reeves Upset>>
+REEVES: Meaning, someone would have to wait for Cipher to have taken out his drive to replace it with a fake. 
+<<ShowLennox Neutral>>
+LENNOX: Exactly.
+<<ShowSprite Reeves Question>>
+REEVES: The only question now is who.
+<<ShowSprite Reeves Neutral>>
+<<jump eof_day3>>
+===
+title: Reeves_showEmpty_alcohol_bottle //OFFICE
+---
+<<ShowLennox Neutral>>
+LENNOX: Tiny bottle, isn’t it.
+<<ShowSprite Reeves Neutral>>
+REEVES: Tiny, but strong. 
+REEVES: It has an ABV of 48%
+<<ShowLennox Frustrated>>
+LENNOX: That’s disgusting.
+REEVES: You just don’t like to drink.
+LENNOX: And it’s gross that you do. 
+<<ShowSprite Reeves Upset>>
+REEVES: Considering the bottle is empty, I’d say I'm not the only one who thinks so.
+<<ShowLennox Question>>
+LENNOX: Yeah yeah.
+<<ShowLennox Neutral>>
+LENNOX: When I spoke to Draco, they said the bottle wasn’t fully empty when Cipher took it from them.
+<<ShowSprite Reeves Question>>
+REEVES: So someone had to have finished the rest.
+
+<<if HasItem("BrokenGlass_scan")>>
+LENNOX: And honestly, if we’re being realistic, it probably wasn’t Cipher’s choice to finish it himself.
+<<endif>>
+<<jump eof_day3>>
+
+===
+title: Reeves_leave
+---
+// DAY 3 ONLY
+<<ShowLennox Neutral>>
+<<ShowSprite Reeves Neutral>>
+LENNOX: Nevermind. Let's move on. 
+<<jump eof_day3>>
+===
+title: day1_reevesDebrief
+---
+//      SCENE IV AFTER DEBRIEF OF REEVES        //
+
 <<HideReeves>>
 <<ShowLennox Frustrated>>
 <<ShowSprite Token Neutral>>
@@ -81,8 +340,6 @@ title: eof_day2
 <<if $stormOut is "Echo">>
 <<jump day2Echo>>
 <<endif>>
-
-
 
 ===
 title: day2Voss
@@ -217,6 +474,8 @@ DRACO: All I'm suggesting is that you use your little cheat sheet wisely. Consid
 LENNOX: …Go to hell.
 DRACO: You forget you’ve decided to be down here with me.
 DRACO: Good luck with the rest of your case, handsome.
+
+
 <<jump day3morningDialog>>
 
 <<HideLennox>>
@@ -276,11 +535,45 @@ TOKEN: Takuss’(See you)...and good luck.
 <<HideSprite>>
 <<EndDay GAMEMANAGER>>
 ===
+title: day3_askSuspects
+---
+LENNOX: Let's go over the suspects
+
+===
 title: eof_day3
 ---
 //      PART 1  FINAL DECISION      //
 
-The culprit is.
+<<ShowSprite Reeves Neutral>>
+<<ShowLennox Neutral>>
+REEVES: Let’s go over what we know.
+    -> Let's go over the clues.
+        <<jump Reeves_Show>>
+    -> I've made my decision.
+        LENNOX: OK. Final shakedown.
+        LENNOX: Eve, what do we know from start to finish?
+        <<jump ChooseCulprit>>
+
+===
+title: ChooseCulprit
+---
+<<HideLennox>>
+<<ShowSprite Reeves Neutral>>
+REEVES: According to all sources;
+The party began at 19:00 thirteen days ago.
+At some point during the initial party—supposedly during the toast—Cipher had removed his chip, which was switched out with a fake that he later inserted.
+During the switch, CIPHER, VOSS, and ECHO were in the same room around 21:00. DRACO was asleep in the master bedroom after drinking too much. RIDDICK’s location was unknown. 
+During the after party, past 00:00, the bottle that DRACO was drinking from was at some point emptied or finished. More likely than not, this was used to spike Cipher’s drink.
+Around an hour into the afterparty, Cipher took a sip of his drink. Moments later, he crashed, and later died. 
+When he collapsed, VOSS and ECHO were in the dining room, DRACO was outside smoking, and RIDDICK was in the grand room nearby.
+REEVES: That’s the jist of it. 
+LENNOX: Got it.
+<<ShowSprite Reeves Question>>
+REEVES: So, that being said.
+<<ShowLennox Neutral>>
+REEVES: Who do you think killed him?
+
+The murderer is...
     -> DRACO DRIFT
         <<jump badEnd_Draco>>
     -> VOSS AXIOM
@@ -289,12 +582,15 @@ The culprit is.
         <<jump goodEnd_Riddick>>
     -> ECHO PROXY
         <<jump badEnd_Echo>>
-
-
-
+    -> Can we go over everything again
+        REEVES: Very well, but you need to make a decision.
+        <<jump eof_day3>>
 ===
 title: goodEnd_Riddick
 ---
+<<HideReeves>>
+<<HideLennox>>
+
 After nearly two weeks, a culprit was decided on;
 RIDDICK VECTOR, 37
 
@@ -308,35 +604,42 @@ RIDDICK won’t be leaving prison for a long time.
 ===
 title: badEnd_Voss
 ---
+<<HideReeves>>
+<<HideLennox>>
 After nearly two weeks, a culprit was decided on;
 VOSS AXIOM, 42
-Whilst detained, VOSS refused to speak on anything without the presence of her lawyer. 
-When said lawyer arrived, she proceeded to press charges to Gamma Intelligence for being wrongfully detained. 
+Whilst detained, VOSS refused to speak on anything without the presence of her lawyer. When said lawyer arrived, she proceeded to press charges to Gamma Intelligence for being wrongfully detained. Who else to take the fall, but the past hotshot Lennox Lysander. 
+It was the first time people got to see them for who they were, face to face. Man to fool. 
 
 <<jump finalReevesConvo>>
-
 ===
 title: badEnd_Echo
 ---
+<<HideReeves>>
+<<HideLennox>>
 After nearly two weeks, a culprit was decided on; 
 ECHO PROXY, 26
-The young girl, in her distress, pleaded for her freedom to no avail. It wasn’t until court, and her lawyer making a case, that the evidence was brought into question. 
+The young girl, in her distress, pleaded for her freedom to no avail. It wasn’t until court, and her lawyer making a case, that the evidence was brought into question. Some argued that her knowledge as well as the blueprints of chip drives make her capable of committing such a crime. However, with a lack of motive in place, she was eventually freed. When the situation made a headline in the Local Logs, many looked to G.I. with scrutiny for their accuracy within their work.
 
 <<jump finalReevesConvo>>
 
 ===
 title: badEnd_Draco
 ---
-
+<<HideReeves>>
+<<HideLennox>>
 After nearly two weeks, a culprit was decided on; 
 DRAGOMIR DRIFT, 35
-DRACO chose to remain silent all throughout being detained. They seemed to be deeply uninterested in questioning and only grinned at law enforcement when questioned.
+DRACO chose to remain silent all throughout being detained. 
+They seemed to be deeply uninterested in questioning and only grinned at law enforcement when questioned. When the court date came around, a red herring was presented; their personal footage. An implant installed for DRACO, by DRACO, to log everything going on in their life. Said footage showed that they were nowhere near Cipher personally for the party.
+This footage was used to bring Lysander in for questioning for wrongful detainment. While no arrest was made, Lysander was quick to lose their position.
 
 <<jump finalReevesConvo>>
 
 ===
 title: finalReevesConvo
 ---
+
 //      PART 3 REEVES CONVO         //
 <<ShowLennox Neutral>>
 LENNOX: Well, that wraps things up.

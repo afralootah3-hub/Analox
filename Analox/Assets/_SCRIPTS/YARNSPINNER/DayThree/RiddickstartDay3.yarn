@@ -1,7 +1,9 @@
 ﻿title: RiddickstartDay3
 ---
+<<ShowSprite Riddick Neutral>>
 RIDDICK: ...
     -> What's your opinion on..
+        <<ShowLennox Question>>
         <<jump RiddickOpinion>>
     -> Present item
         <<jump RiddickItem>>
@@ -14,22 +16,32 @@ title: RiddickOpinion
 LENNOX: What's your opinion on...
     -> Voss
         LENNOX: What’s your opinion on Voss?
+        <<ShowSprite Riddick Ask>>
         RIDDICK: She's a reliable woman. Even when she's sick of someone, she’ll go out of her way to help in some fashion. I can see where Cipher got the inclination from.
+        <<ShowLennox Neutral>>
         LENNOX: Oh?
+        <<ShowSprite Riddick Neutral>>
         RIDDICK: He looked up to her a lot. While I think she’d deny it, a lot of her good qualities, Cipher took up. She's just a good person who cares about her family.
         <<jump RiddickstartDay3>>
     -> Draco
        LENNOX: What’s your opinion on Draco?
-        RIDDICK: They…do I have to answer that?
+       <<ShowSprite Riddick Upset>>
+        RIDDICK: They… I have to answer that?
+        <<ShowLennox Frustrated>>
         LENNOX: I’d prefer if you did. 
+        <<ShowSprite Riddick Neutral>>
         RIDDICK: …they seem…I don’t know what to make of them to be honest. Not bad but, they rub me the wrong way. 
+        <<ShowLennox Neutral>>
         LENNOX: How come?
         RIDDICK: They just seem…shady.
         <<jump RiddickstartDay3>>
     -> Echo
         LENNOX: What’s your opinion on Echo?
+        <<ShowSprite Riddick Ask>>
         RIDDICK: She’s brilliant. An excellent mentee with a lot ahead of her. 
+        <<ShowLennox Question>>
         LENNOX: You seem to hold her in high regard.
+        <<ShowSprite Riddick Neutral>>
         RIDDICK: Why wouldn't I? She learned from the best. She deserves success. 
         LENNOX: Assuming she isn’t found guilty, I hope she gets that success you believe she's owed.
         <<jump RiddickstartDay3>>

@@ -16,17 +16,14 @@ MonoBehaviour:
   imageTexture: {fileID: 2800000, guid: 097eacbe07f72eb43aa0632e9b3c3dcf, type: 3}
   inspectSprite: {fileID: 0}
   basicDesc: Riddick Vector
-  scanDesc: 'Riddick has a younger sister known as Ruby. There has not been any significantly
-    documented contact between the two over the past decade.
-
-
-    Public records
-    show Ruby is in the hospital comatose, and her billing is taken care of by an
-    "Anonymous Benefactor".
-
-
-    Before working at Axiom Networks, it seems as if
-    Riddick has extensive experience working with installs. '
+  scanDesc: "While he grew up in the steel, Riddick was born overseas in Europe.
+    His family were immigrating due to \u2018unfortunate circumstances\u2019. Or,
+    more accurately, crimes they had committed. All legal sources that covered the
+    case do not state themselves whether they were found guilty or not, but one states
+    the parents never showed up to court. Similarly, when Riddick found himself in
+    legal trouble as a teen, his record and all evidence was seemingly scrubbed,
+    and it has never been mentioned since. As of now, Riddick is a skilled technician
+    and IT worker in Axiom Networks, working on some of their most secretive projects."
   reportInfoDesc: 'Vector, Riddick
 
     37 years old
@@ -46,5 +43,5 @@ MonoBehaviour:
 
 '
   startingNode: Riddick
-  currentPhase: 0
+  currentPhase: 1
   hasScannedNPC: 0

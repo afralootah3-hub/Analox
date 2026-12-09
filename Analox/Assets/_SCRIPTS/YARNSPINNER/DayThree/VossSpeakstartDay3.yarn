@@ -8,6 +8,9 @@ VOSS: When will this end..
         <<jump VossD3_Questions>>
     -> nevermind.
         <<jump Voss_leave>>
+    -> Your children... <<if $scannedVoss is true>>
+        <<jump VossScan>>
+
 ===
 title: VossD3_Questions
 ---

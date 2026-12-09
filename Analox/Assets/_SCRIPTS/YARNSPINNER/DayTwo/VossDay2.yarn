@@ -52,11 +52,8 @@ VOSS: Need something from me?
         <<jump VossD2_Questions>>
     -> nevermind.
         <<jump Voss_leave>>
-
-<<if $scannedVoss == true>>
-    -> Your children...
+    -> Your children... <<if $scannedVoss is true>>
         <<jump VossScan>>
-<<endif>>
 ===
 title: VossD2_Questions
 ---

@@ -84,7 +84,7 @@ ECHO: Ah..
 LENNOX: Ring any bells?
 
 ECHO: No, not personally at least
-
+<<ShowLennox Neutral>>
 LENNOX: Nothing at all?
 
 ECHO: Well, I only saw a glimpse of it on one of the other guests…though I honestly couldn’t tell if it was a pawn shop purchase or not.

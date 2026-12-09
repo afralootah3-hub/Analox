@@ -1,33 +1,47 @@
 ﻿title: DracostartDay3
 ---
+<<ShowSprite Draco Neutral>>
 DRACO: Hm..
     -> What's your opinion on...
         <<jump DracoD3Opinion>>
     -> Present item
+        <<ShowLennox Question>>
         <<jump DracoQuestions>>
     -> Nevermind.
         <<jump Draco_leave>>
 ===
 title: DracoD3Opinion
 ---
+<<ShowSprite Draco Neutral>>
+<<ShowLennox Question>>
 LENNOX: What's your opinion on..
     -> Voss
         LENNOX: What’s your opinion on Voss?
+        <<ShowSprite Draco Sigh>>
         DRACO: Meh. She’s ok, I guess. I wouldn’t say she's a favorite of mine.
+        <<ShowLennox Frustrated>>
         LENNOX: Would it matter if she were?
+        <<ShowSprite Draco Neutral>>
         DRACO: Naw. I mean, she was just a safety net for Ci, in my opinion. Not much to say about that.
         <<jump DracostartDay3>>
     -> Echo
+        <<ShowLennox Neutral>>
         LENNOX: What’s your opinion on Echo?
+        <<ShowSprite Draco Question>>
         DRACO: The little one? 
         LENNOX: ...the…little one…?
+        <<ShowSprite Draco Neutral>>
         DRACO: She seems good. I haven’t spoken to her at all so I don’t think there's much to say beyond that.
         <<jump DracostartDay3>>
     -> Riddick
         LENNOX: What’s your opinion on Riddick?
+        <<ShowSprite Draco Question>>
         DRACO: Whossat?
+        <<ShowLennox Frustrated>>
         LENNOX: …sorry?
+        <<ShowSprite Draco Sigh>>
         DRACO: I dunno who that is. I only remember those who are relevant.
+        <<ShowLennox Neutral>>
         LENNOX: …I see.
         <<jump DracostartDay3>>
 ===

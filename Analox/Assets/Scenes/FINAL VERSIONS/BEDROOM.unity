@@ -3076,6 +3076,54 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 50
       objectReference: {fileID: 0}
+    - target: {fileID: 674081413956385088, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 674081413956385088, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 5ac31f11af4f2b84f937bb71f737ed3d, type: 3}
+    - target: {fileID: 674081413956385088, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 674081413956385088, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 674081413956385088, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 674081413956385088, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 674081413956385088, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1023407118345827555, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1023407118345827555, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 397819b5bd9443647936e9d8c38f98c6, type: 3}
+    - target: {fileID: 1023407118345827555, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1023407118345827555, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1023407118345827555, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1197792801709750418, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3216,6 +3264,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 5012179681596386028, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_Alpha
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7769096217289408485, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -3247,6 +3299,34 @@ PrefabInstance:
     - target: {fileID: 7826125855141985472, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
       propertyPath: m_Name
       value: RoomCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 8635077763780929236, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.6922296
+      objectReference: {fileID: 0}
+    - target: {fileID: 8635077763780929236, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.3964758
+      objectReference: {fileID: 0}
+    - target: {fileID: 8635077763780929236, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5383905
+      objectReference: {fileID: 0}
+    - target: {fileID: 8635077763780929236, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 299.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8635077763780929236, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 184
+      objectReference: {fileID: 0}
+    - target: {fileID: 9102104608003543558, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 324.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 9102104608003543558, guid: dcbf80aa7576dbc4eac04ebb858f714e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 163.9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

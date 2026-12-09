@@ -52,6 +52,7 @@ public class GameController : MonoBehaviour, IDataHandler
     public npcData victimNPCDATA;
     public dayState currentDay;
 
+    public AudioSource audioSource;
 
     [Header("Default spawn for MAINHOUSE upon first entry")]
     public Vector3 spawnPlayerPos; //where we load the player on sceneload
@@ -78,14 +79,7 @@ public class GameController : MonoBehaviour, IDataHandler
 
     private void Update()
     {
-        //                  DEBUG COMMANDS              //
-        if (Keyboard.current.yKey.wasPressedThisFrame)
-        {
-            OnSceneLoad(transition.cutScene);
-        }
-
-
-
+       
         //if (!TryGetPlayerCC()) return;
         if(_playerCC == null) _playerCC = PlayerController.instance;
 
@@ -152,6 +146,13 @@ public class GameController : MonoBehaviour, IDataHandler
             //ad scene manager stuff here 
 
             DontDestroyOnLoad(this);
+
+            audioSource.loop = true;
+            if(!audioSource.isPlaying && audioSource.clip != null)
+            {
+                audioSource.Play();
+            }
+
         }
     }
 
