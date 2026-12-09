@@ -25,6 +25,8 @@ public class MenusManager : MonoBehaviour, IDataHandler
     5. player can draw red lines conecting evidence (WHICH SHOULD PERSIST ACROSS SCENES) -> use logic from mail game / last year midterm (render on diff 
     */
 
+
+
     [Header("CAM BUTTONS STUFF")]
     public Button leftButton;
     public Button rightButton;
@@ -180,6 +182,7 @@ public class MenusManager : MonoBehaviour, IDataHandler
     {
         if (instance == null) return;
         instance.SetPortrait(instance._charPortraitIMG, character, expression);
+        
     }
 
     [YarnCommand("ShowReeves")]
@@ -214,6 +217,7 @@ public class MenusManager : MonoBehaviour, IDataHandler
     {
         if (instance == null) return;
         instance.SetPortrait(instance._lennoxPortraitIMG, LennoxName, expression);
+        
     }
 
     [YarnCommand("HideSprite")]

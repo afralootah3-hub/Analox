@@ -68,7 +68,6 @@ LENNOX: You know a lot about these things, huh?
 ECHO: I'm.. in grad school for these things…
 
 
-<<jump EchoQuestions>>
 ===
 
 title: Echo_showWrist_Watch
@@ -96,7 +95,6 @@ LENNOX: What did said person look like?
 
 ECHO: T-they were rather tall, and large in frame, but that's all I can recall…im sorry
 
-<<jump EchoQuestions>>
 ===
 title: Echo_showEmptied_pill_bottle
 ---
@@ -112,7 +110,6 @@ ECHO: W-well, given my background , they’re to manage potential psychedelic af
 <<ShowLennox Frustrated>>
 LENNOX: Hm. 
 
-<<jump EchoQuestions>>
 ===
 title: Echo_showBlueprints
 ---
@@ -147,7 +144,6 @@ LENNOX: –And what made you think it’d be wise to do that?
 ECHO: Mr.V-Vector said he knew someone in a-attendance that could take a look. The f-feedback would’ve helped g-greatly with my studies..
 
 
-<<jump EchoQuestions>>
 
 ===
 title: Echo_showBroken_glass
@@ -182,7 +178,6 @@ LENNOX: Did you say anything to the host?
 ECHO: Since I was u-unsure, I hadn’t
 <<ShowLennox Neutral>>
 
-<<jump EchoQuestions>>
 ===
 title: Echo_showMiscellaneous_documents
 ---
@@ -201,7 +196,6 @@ ECHO: Yes. Her name is Ruby…shes actually Riddick’s younger sister. I heard 
 <<ShowLennox Neutral>>
 LENNOX: ...I see. Im sorry for your hardship.
 
-<<jump EchoQuestions>>
 
 ===
 title: Echo_showLogbook
@@ -221,7 +215,6 @@ LENNOX: What happened to her?
 
 ECHO: She's currently comatose…and her doctors refuse.. to help her outright. If not for Cipher, she’d still be forced into a struggle, o-or worse…
 
-<<jump EchoQuestions>>
 
 ===
 title: Echo_showMedical_Records
@@ -238,7 +231,6 @@ ECHO: F-from what I understand, these usually are just a simple direct insertion
 <<ShowSprite Echo Upset>>
 ECHO: Along with that, forced ejections can be extremely.. harmful... unless you know how to do one. 
 
-<<jump EchoQuestions>>
 
 ===
 title: Echo_showEmpty_alcohol_bottle
@@ -269,7 +261,6 @@ ECHO: S-sorry, should I know them?
 
 LENNOX: Oh, no it's fine ma’am
 
-<<jump EchoQuestions>>
 
 ===
 title: Echo_leave

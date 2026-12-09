@@ -4103,7 +4103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f757b95cb30ac64ea4ca9650fd21f04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  loadTo: OFFICE
+  loadTo: DININGROOM
   spawnPoint: {fileID: 822336123}
   returnSpawn: {fileID: 1431904136}
   doorChoiceHolder: {fileID: 1825621378}
@@ -6845,8 +6845,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   Voss: {fileID: 4764809217967637816}
   Draco: {fileID: 1506814269}
-  Echo: {fileID: 0}
-  Riddick: {fileID: 0}
+  Echo: {fileID: 1881877102}
+  Riddick: {fileID: 1606527323}
   vossSTR: VOSS
   dracoSTR: DRACO
   echoSTR: ECHO

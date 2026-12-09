@@ -8,6 +8,65 @@ VOSS: In which case I suppose I'm next on the chopping block?
         <<jump VossQuestions>>
     -> nevermind.
         <<jump Voss_leave>>
+    -> Your children... <<if $scannedVoss is true>>
+        <<jump VossScan>>
+
+   
+
+===
+title: VossScan
+---
+<<if $pesterVoss == true>>
+<<ShowSprite Voss Angry>>
+    VOSS: I'm not talking to you about this. Fuck off.
+    <<jump Voss_leave>>
+<<endif>>
+<<ShowSprite Voss Monotone>>
+
+<<ShowLennox Question>>
+
+LENNOX: Classic life you have there.
+<<ShowSprite Voss Neutral>>
+
+
+VOSS: What are you saying?
+LENNOX: Husband, two children. Good job. I’d assume you’re the breadwinner, given that it's a family business n all.
+<<ShowSprite Voss Ask>>
+<<set $suspicion += 1>>
+
+VOSS: …I’m positive I never mentioned my children to you at any point, detective. And even if I had, in no way are they relevant to the conversation.
+    -> Give up
+        LENNOX: ...nevermind me.
+        <<ShowSprite Voss Monotone>>
+        VOSS: ...
+        <<HideSprite>>
+        REEVES: What the hell was that, Lysen?
+        <<ShowLennox Frustrated>>
+        LENNOX: ...just experimenting a bit with my approach.
+        <<jump Voss_leave>>
+    -> Pester
+        LENNOX:  Being the pride and joy of such a large company must be extremely taxing for you.
+        <<set $pesterVoss = true>>
+        <<ShowLennox Frustrated>>
+        <<ShowSprite Voss Angry>>
+        VOSS: You are being extremely uncalled for.
+        <<ShowSprite Voss Ask>>
+        VOSS: How do you even know any of these things?
+        <<ShowLennox Question>>
+        LENNOX: Just keeping myself informed.
+        LENNOX: Would it not be easier to admit your wrong now and take a plea deal.
+        LENNOX: I’d assume most children would prefer to have their mother in their life.
+        VOSS: H-How dare you…! Who do you think you are, accusing me then threatening the wellbeing of my children?
+        <<ShowSprite Voss Angry>>
+        VOSS: I have no clue who the fuck you think you are, but I promise you, you will have so, so many more problems if you don’t fix your act. 
+        VOSS: I’m done talking to you.
+        <<HideSprite>>
+        REEVES: Lysen, I'm with her. That wasn't information provided in the file. 
+        <<ShowLennox Frustrated>>
+        LENNOX: Don't worry about it Eve.
+
+
+ 
 ===
 title: VossQuestions
 ---
@@ -63,7 +122,7 @@ title: VossQuestions
                  <<jump VossQuestions>>
 -> *Ask about the victim.*
     <<ShowLennox Question>>
-    LENNOX: Tell me abourt Cipher.
+    LENNOX: Tell me about Cipher.
     <<ShowSprite Voss Ask>>
     <<ShowLennox Frustrated>>
     VOSS: Don't you have a file for that?
@@ -81,6 +140,7 @@ title: VossQuestions
         <<ShowLennox Question>>
         LENNOX: Beyond being your brother; What did he mean to you?
         <<ShowSprite Voss Neutral>>
+        VOSS: …He was…reckless. Often made impulsive decisions for no other reason than to just see what would happen.
         VOSS: Sometimes, it's done him a lot of good, others, not so much. 
         VOSS: The last stupid thing he did…he was trying to make up for it. 
         -> Stupid thing?
@@ -97,34 +157,6 @@ title: VossQuestions
     <<jump Voss_leave>>
 
 ===
-        //LENNOX: Classic life you have there.
-        //VOSS: What are you saying?
-        //LENNOX: Husband, two children. Good job. 
-        //LENNOX: I’d assume you’re the breadwinner, given that it's a family business n all.
-        //LENNOX: You even keep them out of the public eye, To prevent harrassment?
-        //VOSS: …I’m positive I never mentioned my children to you at any point, detective. 
-        //VOSS: And even if I had, in no way are they relevant to the conversation.
-        //-> *Proceed* //-1 Sanity
-        //    LENNOX:  Being the pride and joy of such a large company must be extremely taxing for you.
-        //    VOSS: You are being extremely uncalled for.
-        //    VOSS: How do you even know any of these things?
-        //    LENNOX: Just keeping myself informed.
-        //    REEVES: Lysen, I'm with her. That wasn't information provided in the file. 
-        //    LENNOX: Don't worry about it Eve.
-
-   // -> *Stop*
-       // LENNOX: ...nevermind me.
-        //VOSS: ...
-       // VOSS: sure
-       // REEVES: What the hell was that, Lysen?
-       // LENNOX: ...just experimenting a bit with my approach.
-
-   // -> *Threaten* [-1 Sanity]
-       // LENNOX: Would it not be easier to admit your wrong now and take a plea deal.
-       // LENNOX: I’d assume most children would prefer to have their mother in their life.
-       // VOSS: H-How dare you…! Who do you think you are, accusing me then threatening the wellbeing of my children?
-       // VOSS: I have no clue who the fuck you think you are, but I promise you, you will have so, so many more problems if you don’t fix your act. 
-       // VOSS: I’m done talking to you.
 title: Voss_showWrist_Watch
 ---
 <<ShowSprite Voss Monotone>>
@@ -186,7 +218,7 @@ LENNOX: We don’t have the means to eject media from a person.
 <<ShowSprite Voss Angry>>
 VOSS: Then HOW.
 
-<<if HasItem("ChipDrive_scan")>>
+<<if HasItem("ChipDr1ve_scan")>>
 <<ShowLennox Question>>
 LENNOX: It’s the original.
 VOSS: What? What do you mean?
@@ -221,7 +253,7 @@ LENNOX: When was this?
 
 VOSS: During the main party. Say, just before 9 if i had to recall specifics.
 
-LENNOX:  see. Noted.
+LENNOX: I see. Noted.
 <<HideSprite>>
 <<HideLennox>>
 
@@ -363,7 +395,7 @@ VOSS: Something that strong? Easily
 ===
 title: Voss_leave
 ---
-LENNOX: Nevermind.
+LENNOX: hm.
 <<HideSprite>>
 <<HideLennox>>
 
