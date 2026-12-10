@@ -362,6 +362,9 @@ public class MenusManager : MonoBehaviour, IDataHandler
 
     public void TogglePauseMenu()
     {
+        if (GameController.instance.lockPauseMenu && !_pauseISOpen) return;
+
+
         if (_pauseISOpen)
         {
             PlayerController.instance.setPlayerState(PlayerController.playerState.isIdle);

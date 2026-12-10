@@ -175,7 +175,7 @@ LENNOX: How helpful
 
 <<jump eof_day3>>
 ===
-title: Reeves_showLogbook //  OFFICE logboook of underground jobs
+title: Reeves_showLogbook
 ---
 <<ShowSprite Reeves Neutral>>
 REEVES: That is one, thick notebook.

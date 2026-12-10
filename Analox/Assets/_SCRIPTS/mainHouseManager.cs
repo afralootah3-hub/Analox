@@ -14,7 +14,14 @@ public class mainHouseManager : MonoBehaviour, IDataHandler
 
     private void Start()
     {
+        if (GameController.instance.removedNPCCACHE_STR != null) removeNPCFromScene(GameController.instance.removedNPCCACHE_STR);
+    }
+
+    public void RemoveNPC()
+    {
         if (removedNPC != null) removedNPC.SetActive(false);
+       
+        Debug.Log("REMOVING NPC " + removedNPC);
     }
 
     [YarnCommand("RemoveNPC")]
@@ -29,13 +36,15 @@ public class mainHouseManager : MonoBehaviour, IDataHandler
         data.removedNPC = removedNPC;
     }
 
-    private void removeNPCFromScene(string name)
+    public void removeNPCFromScene(string name)
     {
         if (name == vossSTR) removedNPC = Voss;
         if (name == dracoSTR) removedNPC = Draco;
         if (name == echoSTR) removedNPC = Echo;
 
-        removedNPC.SetActive(false);
+        GameController.instance.removedNPCCACHE_STR = name;
+
+       removedNPC.SetActive(false);
         Debug.Log("removing" + name + "from scene");
     }
 
