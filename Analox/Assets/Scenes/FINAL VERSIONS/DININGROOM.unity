@@ -14822,6 +14822,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f757b95cb30ac64ea4ca9650fd21f04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  clues:
+  - {fileID: 5560361515809101375}
+  - {fileID: 310953645}
+  - {fileID: 1419039731}
+  currentScene: 
   loadTo: MAINHOUSE
   spawnPoint: {fileID: 5247685496212454733}
   returnSpawn: {fileID: 3260778875204722787}

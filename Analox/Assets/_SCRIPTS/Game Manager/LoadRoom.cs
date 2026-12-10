@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.Design;
 using TMPro;
 using Unity.VisualScripting;
@@ -8,6 +9,9 @@ using UnityEngine.UI;
 
 public class LoadRoom : MonoBehaviour
 {
+    public List<GameObject> clues;
+    public string currentScene;
+
     public string loadTo;
     [Header("This is where the player SPAWNS when they \n enter this room.")]
     public Transform spawnPoint;
@@ -47,7 +51,7 @@ public class LoadRoom : MonoBehaviour
 
     public DoorType doorTo;
 
-    private bool isLocked => IsRoomDoor && (HasBeenEntered() 
+    public bool isLocked => IsRoomDoor && (HasBeenEntered() 
         || GameController.instance.roomsLocked);
 
     private void Awake()
@@ -84,11 +88,17 @@ public class LoadRoom : MonoBehaviour
 
     public void OpenDoorMenu()
     {
-        
+        Debug.Log(isLocked);
+        if (isLocked || HasBeenEntered())
+        {
+            //PillManager.instance.beginDialogLine("lockedDoors");
+            Debug.Log("door locked" + doorTo);
+            return;
+        }
         // if its an entrance door play a dialog line if player
         // hasn't enetered any of the rooms but is trying to leave 
 
-        if(doorTo == DoorType.EntranceDoor && !GameController.instance.roomsLocked)
+        if (doorTo == DoorType.EntranceDoor && !GameController.instance.roomsLocked)
         {
             Debug.Log("Unable to leave, no room entered today");
             if(!string.IsNullOrEmpty(_blockedExitNode))
@@ -98,11 +108,6 @@ public class LoadRoom : MonoBehaviour
              return;
         }
 
-        if (isLocked)
-        {
-            Debug.Log("door locked" + doorTo);
-            return;
-        }
 
         if (_playercc == null) _playercc = PlayerController.instance;
 
@@ -124,6 +129,13 @@ public class LoadRoom : MonoBehaviour
    
     public void EnterDoor()
     {
+        foreach(GameObject obj in clues)
+        {
+            Destroy(obj);
+            
+        }
+
+
 
         if (_activeDoor != this) return;
         _activeDoor = null;

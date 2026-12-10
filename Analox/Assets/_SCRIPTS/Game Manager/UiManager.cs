@@ -301,6 +301,8 @@ public class UiManager : MonoBehaviour
         camSpaceCanvas.worldCamera = Camera.main;
         camSpaceCanvas.planeDistance = holdpoint.localPosition.z + 0.5f;
 
+        
+
         HidePrompt();
         if (_isInspecting) return;
 
@@ -458,6 +460,8 @@ public class UiManager : MonoBehaviour
 
     public void OnViewNPCInfo(npcData nData)
     {
+        PillManager.instance.uiToHide.SetActive(false);
+
         _npcOpenFrame = Time.frameCount;
         // viewing the info
         // save cache for running OnScan

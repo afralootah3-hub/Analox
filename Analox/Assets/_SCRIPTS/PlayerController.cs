@@ -377,6 +377,8 @@ public class PlayerController : MonoBehaviour, IDataHandler
             LoadRoom room = loadHit.collider.GetComponentInParent<LoadRoom>();
             Debug.Log("HIT" + room);
 
+           
+
             if(room != null)
             {   if (room != _loadRoom)
                 {
@@ -384,6 +386,8 @@ public class PlayerController : MonoBehaviour, IDataHandler
                 }
                 else
                 {
+                    
+
                     room.OpenDoorMenu();
                     room = null;
                     //agent.ResetPath();

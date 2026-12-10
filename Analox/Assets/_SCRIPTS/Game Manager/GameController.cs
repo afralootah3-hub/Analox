@@ -17,6 +17,8 @@ public enum dayState { prologue ,day1, day2, day3, gameEnd}
 public class GameController : MonoBehaviour, IDataHandler
 {
     public static GameController instance { get; set; }
+
+    public string removedNPCCACHE_STR;
     
     //public GameObject playerRig;
     [Serializable]
@@ -69,7 +71,7 @@ public class GameController : MonoBehaviour, IDataHandler
     public bool roomsLocked;
     public void LockRooms() => roomsLocked = true;
     public void UnlockRooms() => roomsLocked = false;
-
+    public bool lockPauseMenu;
 
     public string MainHouse, Prologue, Apartment, Bedroom, Office, DiningRoom, MainMenu, Credits;
 
@@ -90,6 +92,8 @@ public class GameController : MonoBehaviour, IDataHandler
         }
 
     }
+
+   
 
     public void OnScannedNPC(string name)
     {
@@ -287,13 +291,19 @@ public class GameController : MonoBehaviour, IDataHandler
         if(scene.name ==  transition.cutScene)
         {
             // depending on what day it is invoke method ?
+            removedNPCCACHE_STR = null;
+            lockPauseMenu = true;
             PlayerController.instance.setPlayerState(PlayerController.playerState.isDisabled);
             playedOpeningLine = false;
             PillManager.instance.beginDialogLine(transition.nodePrefix + currentDay.ToString());
             return;
         }
+        else
+        {
+            lockPauseMenu = false;
+        }
 
-       
+        
 
 
 
@@ -329,13 +339,17 @@ public class GameController : MonoBehaviour, IDataHandler
 
         if(scene.name == MainHouse)
         {
-
+            mainHouseManager mainHouseM = FindFirstObjectByType<mainHouseManager>();
             MovePlayerTo(_hasSavedPosition ? lastPlayerSpawn : spawnPlayerPos);
+
+            //if(currentDay == dayState.day2)
+            //{
+            //    mainHouseM.removeNPCFromScene(removedNPCCACHE_STR);
+            //}
 
 
             if (currentDay == dayState.day3)
             {
-                mainHouseManager mainHouseM = FindFirstObjectByType<mainHouseManager>();
                 mainHouseM.ReturnNPC();
             }
             if (playedOpeningLine == false)

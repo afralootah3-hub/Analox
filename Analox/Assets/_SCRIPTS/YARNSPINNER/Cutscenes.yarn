@@ -89,7 +89,7 @@ title: openday1
 <<declare $scannedEcho = false>>
 <<declare $scannedDraco = false>>
 <<declare $scannedRiddick = false>>
-
+<<declare $sawSanityCutscene = false>>
 
 //whether u asked her abt her children
 <<declare $pesterVoss = false>>
@@ -247,7 +247,6 @@ LENNOX: No, no. It makes sense. I just didn’t expect such a display.
 <<ShowLennox Frustrated>>
 REEVES: Do you think you’ll go after her?
     -> Absolutely not. She can go cry by her lonesome. 
-        // 
         REEVES: How heartless of you; get started. I’ll try to contact her.
         <<HideReeves>>
         <<HideLennox>>
@@ -290,4 +289,22 @@ REEVES: Get to work, Lysen.
 title: openday3
 ---
 opening line for day 3
+===
+title: LockedDoors
+---
+It's getting late.. I should start wrapping up.
+===
+title: Lennox_4Sanity
+---
+<<set $sawSanityCutscene = true>>
+REEVES: Lennox? Whats going on over there?
+LENNOX: W-What do you mean?
+REEVES: Your hands are shaking. Are you sure you'll be alright??
+LENNOX: It's fine. I'll be fine.
+===
+title: Lennox_3Sanity
+---
+REEVES: Is everything okay over there?
+LENNOX: ...
+LENNOX: Yeah.
 ===

@@ -2133,7 +2133,7 @@ Transform:
   m_GameObject: {fileID: 1037748629}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.54450417, z: -0, w: 0.8387581}
-  m_LocalPosition: {x: -21.533, y: 1.78, z: 26.209}
+  m_LocalPosition: {x: -22.26, y: 1.78, z: 26.69}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -13195,7 +13195,7 @@ Transform:
   m_GameObject: {fileID: 323929143169867295}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.54450417, z: -0, w: 0.8387581}
-  m_LocalPosition: {x: -0.43, y: -1.0095, z: 2.19}
+  m_LocalPosition: {x: -0.63, y: -1.0095, z: 1.5}
   m_LocalScale: {x: 2.0267594, y: 2.0267591, z: 2.0267594}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -17356,6 +17356,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f757b95cb30ac64ea4ca9650fd21f04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  clues:
+  - {fileID: 5560361515809101375}
+  - {fileID: 1419039731}
+  - {fileID: 1037748629}
+  currentScene: 
   loadTo: MAINHOUSE
   spawnPoint: {fileID: 5247685496212454733}
   returnSpawn: {fileID: 3260778875204722787}
